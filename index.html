@@ -8,7 +8,7 @@
   <meta property="og:title" content="MatesLab · Laboratori Manipulatiu de Matemàtiques" />
   <meta property="og:description" content="8 materials manipulatius interactius en català i guia didàctica per a escoles de mestres i aules d'educació primària." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22/%3E%0A%20%20%3Crect%20x%3D%2212%22%20y%3D%2214%22%20width%3D%2216%22%20height%3D%2210%22%20rx%3D%223%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Crect%20x%3D%2232%22%20y%3D%2214%22%20width%3D%2220%22%20height%3D%2210%22%20rx%3D%223%22%20fill%3D%22%23f97316%22/%3E%0A%20%20%3Crect%20x%3D%2212%22%20y%3D%2228%22%20width%3D%2240%22%20height%3D%2210%22%20rx%3D%223%22%20fill%3D%22%2322c55e%22/%3E%0A%20%20%3Crect%20x%3D%2212%22%20y%3D%2242%22%20width%3D%2226%22%20height%3D%2210%22%20rx%3D%223%22%20fill%3D%22%23ec4899%22/%3E%0A%20%20%3Crect%20x%3D%2242%22%20y%3D%2242%22%20width%3D%2210%22%20height%3D%2210%22%20rx%3D%223%22%20fill%3D%22%23f8fafc%22/%3E%0A%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxZDRlZDgiLz4KICA8cmVjdCB4PSIxMiIgeT0iMTQiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmYWNjMTUiLz4KICA8cmVjdCB4PSIzMiIgeT0iMTQiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmOTczMTYiLz4KICA8cmVjdCB4PSIxMiIgeT0iMjgiIHdpZHRoPSI0MCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiMyMmM1NWUiLz4KICA8cmVjdCB4PSIxMiIgeT0iNDIiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNlYzQ4OTkiLz4KICA8cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmOGZhZmMiLz4KPC9zdmc+Cg==" />
   <style>
 /* ==========================================================================
    MatesLab — Sistema de disseny (CSS pur, mode clar i fosc)
@@ -2038,12 +2038,116 @@ html, body {
   gap: 8px;
 }
 
+/* ==========================================================================
+   Animació dels Daus + Generador d'Activitats i Guia de Conversa Matemàtica
+   ========================================================================== */
+
+@keyframes dieTumble {
+  0%   { transform: translateY(0) rotate(0deg) scale(1); }
+  20%  { transform: translateY(-16px) rotate(-135deg) scale(1.1); }
+  45%  { transform: translateY(2px) rotate(-250deg) scale(0.94); }
+  70%  { transform: translateY(-8px) rotate(-335deg) scale(1.04); }
+  88%  { transform: translateY(1px) rotate(-365deg) scale(0.98); }
+  100% { transform: translateY(0) rotate(-360deg) scale(1); }
+}
+
+@keyframes dieQuickShake {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25%      { transform: rotate(-16deg) scale(1.07); }
+  55%      { transform: rotate(16deg) scale(1.07); }
+  80%      { transform: rotate(-8deg) scale(1.02); }
+}
+
+.die-tumble {
+  animation: dieTumble 440ms cubic-bezier(0.25, 0.8, 0.35, 1);
+  transform-origin: center;
+}
+
+.die-quick-shake {
+  animation: dieQuickShake 260ms ease-in-out;
+  transform-origin: center;
+}
+
+.gen-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .gen-controls { grid-template-columns: 1.2fr 0.8fr 1.4fr; }
+}
+
+.gen-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gen-field label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.gen-select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.gen-output-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 768px) {
+  .gen-output-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.talk-move-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 12.5px;
+}
+.talk-move-item strong {
+  display: block;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.q-cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.conv-prompt-strip {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 
 
 
 
 
-</style>
+
+
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -2081,9 +2185,14 @@ html, body {
 
     <!-- ==================== PÀGINA D'INICI: SELECCIÓ DE MATERIAL ==================== -->
     <section id="homeView" class="stack" aria-label="Selecció de material manipulatiu">
-      <div class="home-hero">
-        <h2>Tria un material manipulatiu</h2>
-        <p>15 entorns interactius per a l'aula de primària amb tasques riques (NRICH) i fonament matemàtic (Programa Florence).</p>
+      <div class="row-between">
+        <div class="home-hero">
+          <h2>Tria un material manipulatiu</h2>
+          <p>15 entorns interactius per a l'aula de primària amb tasques riques (NRICH) i fonament matemàtic (Programa Florence).</p>
+        </div>
+        <button id="openGeneratorHomeBtn" type="button" class="btn btn-primary">
+          <span aria-hidden="true">✨</span><span>Generador d'activitats</span>
+        </button>
       </div>
 
       <div id="filterBar" class="filter-bar" aria-label="Filtres curriculars">
@@ -2146,6 +2255,7 @@ html, body {
           <button id="captureStrategyBtn" type="button" class="btn btn-sm">📸 Captura estratègia</button>
           <button id="openCompareBtn" type="button" class="btn btn-sm btn-soft">🪞 Posa en comú (0)</button>
           <button id="toggleJournalBtn" type="button" class="btn btn-sm btn-soft">📝 Abans pensava | Ara penso</button>
+          <button id="openGeneratorWorkBtn" type="button" class="btn btn-sm btn-soft">✨ Genera altra activitat</button>
         </div>
 
         <div id="challengeHintBox" class="hint-box hidden"></div>
@@ -2906,7 +3016,7 @@ html, body {
         <div class="guide-tabs" role="tablist" aria-label="Seccions de la guia docent">
           <button type="button" class="guide-tab-btn active" data-guide-tab="fonament">Fonament</button>
           <button type="button" class="guide-tab-btn" data-guide-tab="etapes">Etapes</button>
-          <button type="button" class="guide-tab-btn" data-guide-tab="gestio">Gestió</button>
+          <button type="button" class="guide-tab-btn" data-guide-tab="gestio">Conversa</button>
           <button type="button" class="guide-tab-btn" data-guide-tab="variables">Variables</button>
           <button type="button" class="guide-tab-btn" data-guide-tab="obstacles">Obstacles</button>
         </div>
@@ -2939,7 +3049,7 @@ html, body {
           </div>
         </div>
 
-        <!-- Subpanel 3: Gestió de sessió Florence + Conversa -->
+        <!-- Subpanel 3: Gestió de sessió Florence + Guia de Conversa i Bones Preguntes -->
         <div class="guide-subpanel stack hidden" data-guide-panel="gestio" style="gap:10px;">
           <div class="guide-block">
             <h3>🗓️ Estructura de sessió (Programa Florence)</h3>
@@ -2951,8 +3061,23 @@ html, body {
             </ul>
           </div>
           <div class="guide-block">
-            <h3>💬 Bones preguntes per a la pissarra</h3>
+            <h3>💬 Preguntes específiques d'aquest material</h3>
             <ul id="guideQuestions"></ul>
+          </div>
+          <div class="guide-block">
+            <h3>🗣️ 5 moviments de conversa matemàtica</h3>
+            <div id="guideTalkMoves" class="stack" style="gap:6px;margin-top:6px;"></div>
+          </div>
+          <div class="guide-block">
+            <h3>❓ Banc de bones preguntes per moment</h3>
+            <div id="guideQuestionCats" class="q-cat-tabs">
+              <button type="button" class="filter-chip q-cat-btn active" data-qcat="llancament">Llançament</button>
+              <button type="button" class="filter-chip q-cat-btn" data-qcat="desbloqueig">Desbloqueig</button>
+              <button type="button" class="filter-chip q-cat-btn" data-qcat="conjectures">Conjectures</button>
+              <button type="button" class="filter-chip q-cat-btn" data-qcat="justificacio">Justificació</button>
+              <button type="button" class="filter-chip q-cat-btn" data-qcat="extensio">Extensió</button>
+            </div>
+            <ul id="guideGoodQuestionsList"></ul>
           </div>
         </div>
 
@@ -3000,15 +3125,102 @@ html, body {
           </div>
         </div>
 
-        <p class="xs muted" style="margin:0;">
-          Compara costat per costat les diferents estratègies de l'aula. Pots posar el nom de cada alumne o grup a les etiquetes i redactar la conclusió conjunta a sota.
-        </p>
+        <div class="conv-prompt-strip">
+          <strong class="xs primary-text">💬 Guia ràpida per conduir la posa en comú (bones preguntes):</strong>
+          <ul class="xs muted" style="margin:0;padding-left:18px;">
+            <li>«En què s'assemblen aquestes dues estratègies i en què es diferencien?»</li>
+            <li>«Algú pot explicar amb les seves paraules què ha fet aquesta parella?»</li>
+            <li>«Quina d'aquestes estratègies funcionaria millor si els nombres fossin més grans? Per què?»</li>
+          </ul>
+        </div>
 
         <div id="compareGrid" class="compare-grid"></div>
 
         <div class="journal-field" style="padding-top:10px;border-top:1px solid var(--border);">
           <label for="classConclusionInput">🏛️ Conclusió del grup classe (Institucionalització — què hem après avui?)</label>
           <textarea id="classConclusionInput" placeholder="Escriu aquí la síntesi acordada amb la classe després de comparar les estratègies…"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rich Activity Generator & Conversation Guide Modal -->
+    <div id="generatorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="generatorModalTitle">
+      <div class="modal-sheet">
+        <div class="row-between" style="padding-bottom:12px;border-bottom:1px solid var(--border);">
+          <div>
+            <span class="guide-eyebrow">Generador docent · Programa Florence &amp; NRICH</span>
+            <h2 id="generatorModalTitle" style="margin:2px 0 0;font-size:18px;font-weight:750;">Generador d'activitats riques i guia de conversa</h2>
+          </div>
+          <button id="closeGeneratorBtn" type="button" class="btn btn-sm btn-soft">Tanca ✕</button>
+        </div>
+
+        <div class="gen-controls">
+          <div class="gen-field">
+            <label for="genMaterialSel">Material manipulatiu</label>
+            <select id="genMaterialSel" class="gen-select"></select>
+          </div>
+          <div class="gen-field">
+            <label for="genCycleSel">Etapa / Cicle</label>
+            <select id="genCycleSel" class="gen-select">
+              <option value="CI">Cicle Inicial (1r–2n)</option>
+              <option value="CM" selected>Cicle Mitjà (3r–4t)</option>
+              <option value="CS">Cicle Superior (5è–6è)</option>
+            </select>
+          </div>
+          <div class="gen-field">
+            <label for="genArchetypeSel">Tipus d'activitat rica</label>
+            <select id="genArchetypeSel" class="gen-select">
+              <option value="lthc">Investigació oberta (Llindar baix, sostre alt)</option>
+              <option value="sameDiff">«Què és igual i què és diferent?» (Comparació)</option>
+              <option value="alwaysNever">«Sempre, de vegades o mai?» (Conjectures)</option>
+              <option value="pairGame">Repte / Joc en parelles (Estratègia)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-between">
+          <button id="genRunBtn" type="button" class="btn btn-primary">🎲 Genera nova proposta</button>
+          <div class="toolbar-group">
+            <button id="genApplyBtn" type="button" class="btn btn-sm btn-primary">▶ Obre i aplica a l'aula</button>
+            <button id="genExportBtn" type="button" class="btn btn-sm btn-soft">📥 Desa fitxa (.txt)</button>
+          </div>
+        </div>
+
+        <div class="gen-output-grid">
+          <!-- Left: Generated Rich Activity -->
+          <div class="subcard stack" style="gap:10px;">
+            <div class="row-between">
+              <span class="guide-eyebrow">Activitat per a l'alumnat</span>
+              <span id="genMetaBadge" class="pill">CM</span>
+            </div>
+            <h3 id="genActTitle" style="margin:0;font-size:15px;font-weight:750;"></h3>
+            <div class="guide-block">
+              <h3>★ Entrada (Llindar baix)</h3>
+              <p id="genActEntry"></p>
+            </div>
+            <div class="guide-block">
+              <h3>★★ Investigació</h3>
+              <p id="genActInvestigate"></p>
+            </div>
+            <div class="guide-block">
+              <h3>★★★ Sostre alt (Extensió)</h3>
+              <p id="genActExtend"></p>
+            </div>
+          </div>
+
+          <!-- Right: Tailored Conversation Guide & Good Questions -->
+          <div class="subcard stack" style="gap:10px;">
+            <span class="guide-eyebrow">Guia de conversa per al professorat</span>
+            <ul class="phase-list">
+              <li class="phase-item"><strong>1. Llançament (Q0)</strong><span id="genConvLaunch"></span></li>
+              <li class="phase-item"><strong>2. Durant l'exploració</strong><span id="genConvExplore"></span></li>
+              <li class="phase-item"><strong>3. Posa en comú i tancament</strong><span id="genConvShare"></span></li>
+            </ul>
+            <div class="guide-block">
+              <h3>💬 Bones preguntes per a aquesta activitat</h3>
+              <ul id="genConvQuestions"></ul>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -3021,6 +3233,7 @@ html, body {
 
   <!-- Scripts modulars (funciona tant a GitHub Pages com obrint index.html localment) -->
   <script>
+/* === js/data.js === */
 /* ==========================================================================
    MatesLab — Dades pedagògiques (Programa Florence + NRICH Maths)
    Fonament matemàtic per etapes (CI, CM, CS) i tasques riques LTHC (★ / ★★ / ★★★)
@@ -4274,6 +4487,542 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/generator.js === */
+/* ==========================================================================
+   MatesLab — Generador d'Activitats Riques i Guia de Conversa Matemàtica
+   (Enfocament Programa Florence + NRICH Maths + Moviments de Conversa)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+  /* ========================================================================
+     BANC DE MOVIMENTS DE CONVERSA I BONES PREGUNTES PER AL PROFESSORAT
+     ======================================================================== */
+  ML.TALK_MOVES = [
+    {
+      name: "1. Temps d'espera silenciós",
+      tip: "Espera 5–8 segons després de fer una pregunta abans de donar torn de paraula perquè tothom pugui pensar."
+    },
+    {
+      name: "2. Reformular (Revoicing)",
+      tip: "«Aleshores, el que estàs dient és que…? Ho he entès bé?» — Clarifica una idea i dona rigor al vocabulari."
+    },
+    {
+      name: "3. Repetir amb paraules pròpies",
+      tip: "«Algú podria explicar amb les seves paraules l'estratègia que acaba de fer la Laia?» — Activa l'escolta activa."
+    },
+    {
+      name: "4. Raonar sobre la idea d'un company",
+      tip: "«Esteu d'acord o en desacord amb aquesta hipòtesi? Per què?» — Desplaça l'autoritat del docent cap als arguments matemàtics."
+    },
+    {
+      name: "5. Afegir i connectar",
+      tip: "«Algú ho ha fet d'una manera diferent que també arribi al mateix resultat? En què s'assemblen totes dues?»"
+    }
+  ];
+
+  ML.GOOD_QUESTIONS = {
+    llancament: [
+      "Què observeu abans de tocar res? Què creieu que passarà?",
+      "Com podríem començar a provar un cas senzill per entendre el problema?",
+      "Quina informació tenim i què és exactament el que volem esbrinar?"
+    ],
+    desbloqueig: [
+      "Què has provat fins ara i què n'has après, encara que no hagi funcionat?",
+      "I si provéssim primer amb un número més petit o menys peces?",
+      "Com podries dibuixar o representar això amb el manipulatiu per veure-ho més clar?"
+    ],
+    conjectures: [
+      "Notes algun patró o regularitat entre les solucions que has guardat?",
+      "Això que has descobert, passarà SEMPRE, DE VEGADES o MAI?",
+      "Si canviem una sola peça o un sol número, què predius que canviarà?"
+    ],
+    justificacio: [
+      "Com podries convèncer un company que dubta de la teva resposta?",
+      "Com podem estar segurs que hem trobat TOTES les solucions possibles i no ens en deixem cap?",
+      "Per què funciona aquesta estratègia? Funciona per sort o hi ha una raó matemàtica?"
+    ],
+    extensio: [
+      "I si ara canviéssim una regla del problema (més peces, un altre rang, una altra forma)?",
+      "Quina pregunta nova d'investigació podries inventar tu per a la resta de la classe?",
+      "On més hem vist una idea matemàtica semblant a aquesta (connexions)?"
+    ]
+  };
+
+  /* ========================================================================
+     GENERADOR PARAMÈTRIC D'ACTIVITATS RIQUES (15 Materials × 3 Cicles × 4 Formats)
+     ======================================================================== */
+  const ARCHETYPES = {
+    lthc: {
+      name: "Investigació oberta (Llindar baix, sostre alt)",
+      convLaunch: "Demana a tothom que busqui una primera solució ràpida (llindar baix) abans de buscar-ne de noves.",
+      convExplore: "Quan algú trobi una solució, evita dir «Molt bé, ja has acabat!»; pregunta: «En pots trobar una altra de ben diferent?»",
+      convShare: "Ordena les solucions trobades al tauler i pregunta com podem saber si ja les tenim totes."
+    },
+    sameDiff: {
+      name: "«Què és igual i què és diferent?» (Comparació)",
+      convLaunch: "Mostra dues construccions (o demana que en facin dues) i dona 1 minut en silenci per observar semblances i diferències.",
+      convExplore: "Recull tant observacions superficials (color, mida) com propietats matemàtiques (valor, àrea, simetria, probabilitat).",
+      convShare: "Destaca les invariants: què s'ha conservat igual malgrat els canvis?"
+    },
+    alwaysNever: {
+      name: "«Sempre, de vegades o mai?» (Conjectures)",
+      convLaunch: "Llegeix l'afirmació i demana votació inicial a «Abans pensava» abans de manipular.",
+      convExplore: "Pels casos «de vegades», demana UN exemple on sigui cert i UN contraexemple on falli!",
+      convShare: "Debat col·lectiu: un sol contraexemple n'hi ha prou per tombar un «sempre», però un exemple no basta per demostrar-lo!"
+    },
+    pairGame: {
+      name: "Repte / Joc en parelles (Estratègia)",
+      convLaunch: "Feu una ronda ràpida docent vs. classe perquè tothom entengui les regles sense llegir instruccions llargues.",
+      convExplore: "Anima les parelles a explicar en veu alta per què trien cada jugada i si descobreixen alguna estratègia guanyadora.",
+      convShare: "Comparteix tàctiques: «Aquest joc depèn només de la sort o hi ha una estratègia matemàtica per guanyar més sovint?»"
+    }
+  };
+
+  function generateActivity(materialId, cycle, archetypeKey) {
+    const g = ML.GUIDES[materialId];
+    const arch = ARCHETYPES[archetypeKey] || ARCHETYPES.lthc;
+
+    // Parametric concrete numbers tailored by cycle
+    const nSmall = cycle === "CI" ? pick([6, 8, 9, 10]) : cycle === "CM" ? pick([12, 14, 15, 16]) : pick([18, 20, 24]);
+    const b10Num = cycle === "CI" ? pick([45, 62, 84, 115]) : cycle === "CM" ? pick([130, 145, 210, 240]) : pick([305, 420, 512]);
+    const areaTarget = cycle === "CI" ? pick([4, 6]) : cycle === "CM" ? pick([6, 8, 9]) : pick([8, 10, 12]);
+    const euroTarget = cycle === "CI" ? pick(["2,50 €", "3,20 €", "4,50 €"]) : cycle === "CM" ? pick(["6,40 €", "7,85 €", "9,35 €"]) : pick(["14,65 €", "18,90 €", "23,45 €"]);
+    const clockTarget = cycle === "CI" ? pick(["dos quarts de quatre", "un quart de set", "tres quarts de nou"]) : pick(["un quart i cinc de sis", "dos quarts menys cinc d'onze", "tres quarts i cinc de tres"]);
+    const fracTarget = cycle === "CI" ? "1/2" : cycle === "CM" ? pick(["1/2", "3/4", "2/3"]) : pick(["3/4", "5/6", "7/8"]);
+
+    const TEMPLATES = {
+      reglets: {
+        lthc: {
+          title: `Murs i trens del ${nSmall}`,
+          entry: `Construeix una fila de reglets que sumi exactament ${nSmall}.`,
+          investigate: `Troba almenys 4 combinacions diferents que sumin ${nSmall} (prova amb 2, 3 o més reglets) i guarda-les.`,
+          extend: `Quants trens d'UN SOL COLOR (tots els reglets iguals) pots fer per a ${nSmall}? Quina relació té això amb els divisors de ${nSmall}?`
+        },
+        sameDiff: {
+          title: `Compara dues construccions de valor ${nSmall}`,
+          entry: `Construeix ${nSmall} en dues files diferents: una amb el mínim de reglets possibles i una altra amb 3 o més reglets.`,
+          investigate: `Què és IGUAL i què és DIFERENT entre totes dues files? (longitud, color, quantitat de peces, operació).`,
+          extend: `Si amagues els nombres («Mostra nombres»), com podries demostrar igualment que totes dues valen el mateix?`
+        },
+        alwaysNever: {
+          title: `Conjectura amb reglets: parells i senars`,
+          entry: `Afirmació: «Qualsevol longitud construïda amb 2 reglets iguals sempre és un nombre PARELL». Sempre, de vegades o mai?`,
+          investigate: `Comprova-ho construint dobles (2+2, 3+3, 5+5, 7+7…) i comparant-los amb reglets de 2 (vermells).`,
+          extend: `I si ajuntem 2 nombres SENARS diferents (ex. 3+5 o 7+9)? La suma és sempre parella? Com ho demostres amb reglets?`
+        },
+        pairGame: {
+          title: `Repte en parelles: El tren misteriós (${nSmall})`,
+          entry: `Un membre amaga els nombres i construeix un tren que valgui ${nSmall} usant exactament 3 reglets.`,
+          investigate: `L'altre membre ha d'endevinar el valor total sense comptar d'un en un i proposar un altre tren equivalent d'un altre color.`,
+          extend: `Augmenteu el repte assignant el valor «1» al reglet vermell (2): quant val ara el vostre tren?`
+        }
+      },
+      base10: {
+        lthc: {
+          title: `Les múltiples cares del ${b10Num}`,
+          entry: `Construeix el nombre ${b10Num} amb blocs Base 10 i llegeix-lo en veu alta en català.`,
+          investigate: `Desagrupa peces (clicant sobre centenes o desenes) per obtenir 2 representacions NO canòniques del mateix ${b10Num} i guarda-les.`,
+          extend: `Quin és el nombre MÀXIM i el nombre MÍNIM de peces amb què es pot representar ${b10Num}?`
+        },
+        sameDiff: {
+          title: `Representació canònica vs. desagrupada (${b10Num})`,
+          entry: `Construeix ${b10Num} de la manera més curta i apunta quantes peces té; després desagrupa una centena o desena.`,
+          investigate: `Què ha canviat i què s'ha mantingut exactament igual? Quantes desenes SENCERES hi ha dins de ${b10Num}?`,
+          extend: `Explica per què cada desagrupació fa augmentar el nombre de peces en +9 exactament.`
+        },
+        alwaysNever: {
+          title: `Conjectura Base 10: El poder del zero`,
+          entry: `Afirmació: «Un nombre de 3 xifres sempre necessita més peces Base 10 que un nombre de 2 xifres». Sempre, de vegades o mai?`,
+          investigate: `Prova amb un exemple com 100 (1 sola peça!) comparat amb 99 (18 peces!).`,
+          extend: `Quin nombre menor que 1000 necessita MÉS peces en representació canònica? I quin en necessita menys?`
+        },
+        pairGame: {
+          title: `Repte en parelles: Exactament 6 peces`,
+          entry: `Construeix un nombre fent servir exactament 6 peces (combinant C, D i U com vulguis).`,
+          investigate: `En parella, anoteu tots els nombres diferents que podeu formar amb 6 peces. Quin és el més gran i quin el més petit?`,
+          extend: `Com sabeu si heu trobat TOTS els nombres possibles amb 6 peces (sense superar 9 en cada columna)?`
+        }
+      },
+      fraccions: {
+        lthc: {
+          title: `Camins equivalents fins a ${fracTarget}`,
+          entry: `Construeix ${fracTarget} a la Fila A i busca una altra combinació equivalent a la Fila B.`,
+          investigate: `Troba almenys 3 combinacions diferents equivalents a ${fracTarget} (barrejant o no denominadors) i guarda-les.`,
+          extend: `Quins denominadors del mur NO serveixen sols per construir exactament ${fracTarget}? Per què?`
+        },
+        sameDiff: {
+          title: `Barra vs. Cercle: dues mirades de ${fracTarget}`,
+          entry: `Representa ${fracTarget} a la Fila A i una combinació equivalent a la Fila B observant alhora les barres i els cercles.`,
+          investigate: `Què t'ajuda a veure millor el model de barra i què es veu millor al model circular?`,
+          extend: `Activa «Decimals i %»: per què dues escriptures diferents (ex. 2/4 i 4/8) tenen exactament el mateix decimal i percentatge?`
+        },
+        alwaysNever: {
+          title: `Conjectura de fraccions: Denominador més gran`,
+          entry: `Afirmació: «Com més gran és el denominador d'una fracció, més gran és la quantitat». Sempre, de vegades o mai?`,
+          investigate: `Compara al mur 1/2 amb 1/8, i després compara 5/6 amb 1/2 per veure tots els matisos!`,
+          extend: `Formula una regla precisa que expliqui quan funciona i quan no funciona comparar només denominadors.`
+        },
+        pairGame: {
+          title: `Joc en parelles: Cursa fins a la unitat (1)`,
+          entry: `Per torns, cada jugador afegeix una peça diferent a la Fila A sense passar-se d'1 unitat sencera.`,
+          investigate: `Guanya qui aconsegueix completar EXACTAMENT 1 unitat sencera! Quines peces finals són les més útils?`,
+          extend: `Si comencem ja amb 1/3 posat, quines combinacions de 2 peces més completen exactament la unitat?`
+        }
+      },
+      balanca: {
+        lthc: {
+          title: `Equilibris múltiples del ${nSmall}`,
+          entry: `Equilibra la balança amb un valor total de ${nSmall} a cada plat usant peces diferents a cada costat.`,
+          investigate: `Guarda 3 equacions equilibrades diferents que sumin ${nSmall} a cada plat (o resol 2 equacions en Mode Àlgebra).`,
+          extend: `Si afegim la mateixa pesa a tots dos plats, l'equilibri es manté. Com utilitzes aquesta propietat per resoldre «x + a = b» sense provar números?`
+        },
+        sameDiff: {
+          title: `Igualtat aritmètica vs. Equació algebraica`,
+          entry: `Construeix primer 5 + 3 = 6 + 2 en mode normal, i després activa «Mode àlgebra» i equilibra la caixa x.`,
+          investigate: `En què s'assemblen i en què es diferencien les dues expressions? Què vol dir el signe «=» en tots dos casos?`,
+          extend: `Inventa una equació amb x que tingui solució x = 7 i explica a un company com resoldre-la.`
+        },
+        alwaysNever: {
+          title: `Conjectura d'equivalència`,
+          entry: `Afirmació: «Si trec una pesa de 2 del plat esquerre i dues peses d'1 del plat dret d'una balança equilibrada, continuarà equilibrada». Sempre, de vegades o mai?`,
+          investigate: `Posa-ho a prova a la balança amb diversos valors i guarda l'abans i el després.`,
+          extend: `Quina regla general explica quins canvis preserven sempre l'equilibri?`
+        },
+        pairGame: {
+          title: `Repte en parelles: Aïlla la caixa x`,
+          entry: `Activeu el «Mode àlgebra» i premeu «Nova equació». Sense revelar x, equilibreu la balança.`,
+          investigate: `Deduïu el valor de x explicant el raonament abans de clicar «Descobreix x». Qui l'encerta 3 vegades seguides?`,
+          extend: `Com canviaria l'estratègia si al plat esquerre hi hagués DUES caixes x iguals?`
+        }
+      },
+      geopla: {
+        lthc: {
+          title: `Família de polígons d'àrea ${areaTarget} u²`,
+          entry: `Construeix i tanca un polígon que tingui exactament una àrea de ${areaTarget} u².`,
+          investigate: `Construeix 3 polígons de formes diferents (rectangle, triangle, forma en L…) que tinguin tots àrea ${areaTarget} u² i compara'n els perímetres!`,
+          extend: `Quina figura d'àrea ${areaTarget} u² té el perímetre MÉS PETIT i quina el MÉS GRAN?`
+        },
+        sameDiff: {
+          title: `Quadrat recte vs. Quadrat inclinat`,
+          entry: `Dibuixa un quadrat de costats horitzontals/verticals i, al costat amb un altre color, un quadrat girat 45° (recolzat sobre un vèrtex).`,
+          investigate: `Què tenen igual (angles rectes, 4 costats iguals) i què tenen diferent (orientació, àrea, longitud del costat)?`,
+          extend: `Per què el quadrat inclinat petit té àrea 2 u² exactes i costat ~1,41 u?`
+        },
+        alwaysNever: {
+          title: `Conjectura geomètrica: Àrea i Perímetre`,
+          entry: `Afirmació: «Si augmento el perímetre d'una figura, la seva àrea també augmenta». Sempre, de vegades o mai?`,
+          investigate: `Cerca al geoplà un exemple on sigui cert i un contraexemple on el perímetre creixi mentre l'àrea es manté igual o baixa!`,
+          extend: `Com ho explicaries a algú que encara confon àrea (interior) amb perímetre (contorn)?`
+        },
+        pairGame: {
+          title: `Repte en parelles: Dictat geomètric`,
+          entry: `Un membre construeix un polígon secret al geoplà i només diu a l'altre el nom, el nombre de vèrtexs i l'àrea.`,
+          investigate: `L'altre membre ha de construir una figura que compleixi les pistes. Han sortit exactament iguals o només equivalents en àrea?`,
+          extend: `Quines pistes mínimes cal donar perquè la figura quedi determinada sense ambigüitat?`
+        }
+      },
+      rellotge: {
+        lthc: {
+          title: `Viatge pels quarts: ${clockTarget}`,
+          entry: `Situa el rellotge exactament a «${clockTarget}» i observa on queda cada agulla.`,
+          investigate: `Fes avançar el rellotge 3 quarts d'hora (+45 min) i després 1 hora i mitja (+90 min), guardant cada hora en lectura catalana i digital.`,
+          extend: `Quin angle (en quarts de volta o graus) ha recorregut el minutero i quant s'ha mogut l'agulla de les hores?`
+        },
+        sameDiff: {
+          title: `Lectura catalana de quarts vs. Lectura digital`,
+          entry: `Posa «${clockTarget}» i compara les dues lectures escrites al panell.`,
+          investigate: `Per què en català mencionem l'hora següent (ex. «de quatre» per 03:15) mentre que en format digital diem l'hora anterior?`,
+          extend: `Posa una hora aleatòria amb la lectura amagada i tradueix-la mentalment als dos sistemes!`
+        },
+        alwaysNever: {
+          title: `Conjectura del rellotge`,
+          entry: `Afirmació: «A l'hora en punt i a dos quarts, les dues agulles formen una línia recta». Sempre, de vegades o mai?`,
+          investigate: `Comprova-ho a les 6:00, a les 12:30, a les 3:00 i a les 9:30! Per què a les 12:30 NO formen una línia recta exacta?`,
+          extend: `A quina hora exacta les dues agulles es troben una damunt l'altra?`
+        },
+        pairGame: {
+          title: `Joc en parelles: Endevina l'hora amagada`,
+          entry: `Amagueu «Mostra lectura». Un jugador prem «Hora aleatòria» i l'altre llegeix l'hora en el sistema català de quarts.`,
+          investigate: `Després, el segon jugador ha de dir quina hora serà d'aquí a 35 minuts abans de comprovar-ho.`,
+          extend: `Canvieu entre matí i tarda (+12h) i practiqueu l'equivalència en format 24 hores!`
+        }
+      },
+      euros: {
+        lthc: {
+          title: `Totes les maneres de pagar ${euroTarget}`,
+          entry: `Col·loca exactament ${euroTarget} al taulell fent servir les monedes i bitllets que vulguis.`,
+          investigate: `Troba la manera que usa el MÍNIM nombre de peces i una altra manera que usi almenys el doble de peces; guarda totes dues.`,
+          extend: `Quin canvi et tornarien si paguessis ${euroTarget} amb un bitllet de 10 € (o 20 € / 50 €)? Explica l'estratègia del botiguer!`
+        },
+        sameDiff: {
+          title: `Mateix import, diferents monedes (${euroTarget})`,
+          entry: `Construeix ${euroTarget} de dues maneres diferents i captura les dues estratègies a «Posa en comú».`,
+          investigate: `Quins canvis d'equivalència (ex. 1 € = 50c + 50c) permeten passar d'una combinació a l'altra sense alterar el valor?`,
+          extend: `Com es relaciona pagar cèntims amb les centèsimes dels nombres decimals?`
+        },
+        alwaysNever: {
+          title: `Conjectura monetària`,
+          entry: `Afirmació: «Qui té més monedes a la mà sempre té més diners». Sempre, de vegades o mai?`,
+          investigate: `Construeix al taulell un contraexemple clar (ex. 10 monedes de 5c vs. 1 moneda de 2 €).`,
+          extend: `Quin és l'import més gran que pots tenir amb 3 monedes? I el més petit?`
+        },
+        pairGame: {
+          title: `Botiga en parelles: El càlcul del canvi`,
+          entry: `Activeu el «Mode Botiga». Un alumne fa de comprador (paga amb un bitllet gran) i l'altre calcula el canvi de cap.`,
+          investigate: `Comproveu el resultat a la pantalla i intercanvieu papers amb 3 productes diferents.`,
+          extend: `Si el comprador dona algunes monedes extra (ex. 10,45 € per un preu de 7,45 €), per què li tornen un canvi molt més fàcil?`
+        }
+      },
+      recta: {
+        lthc: {
+          title: `Camins de càlcul mental (+${nSmall})`,
+          entry: `Tria el rang adequat al teu cicle, fixa un punt de sortida i fes salts que sumin un desplaçament total de +${nSmall}.`,
+          investigate: `Guarda 2 camins de salts diferents que facin el mateix desplaçament (+${nSmall}), incloent-ne un que faci «pont» per la desena (o pel 0 en enters!).`,
+          extend: `Prova ara de fer un camí que combini un salt positiu i un de negatiu (compensació) per arribar al mateix destí!`
+        },
+        sameDiff: {
+          title: `Saltar endavant vs. Saltar enrere`,
+          entry: `Compara dues estratègies per anar d'un nombre a un altre: fent salts curts vs. fent un salt gran i compensant cap enrere.`,
+          investigate: `En què s'assemblen les dues expressions simbòliques i quina és més eficient per calcular mentalment?`,
+          extend: `Funciona la mateixa estratègia en el rang de decimals (0 a 2) i en el d'enters (-10 a 10)?`
+        },
+        alwaysNever: {
+          title: `Conjectura a la recta numèrica`,
+          entry: `Afirmació: «Quan fem un salt positiu cap a la dreta, el resultat sempre és més gran que el punt de sortida». Sempre, de vegades o mai?`,
+          investigate: `Comprova-ho amb naturals (0–20), amb decimals (0–2) i amb enters (-10 a 10, ex. de -6 a -2)!`,
+          extend: `Per què -2 és més gran que -6 si 6 és més gran que 2? Com ho fa evident la recta?`
+        },
+        pairGame: {
+          title: `Repte en parelles: Arriba en 3 salts exactes`,
+          entry: `Un alumne marca un punt de sortida i un destí; l'altre hi ha d'arribar fent EXACTAMENT 3 salts.`,
+          investigate: `Anoteu les equacions aconseguides. Hi ha més d'una solució en 3 salts?`,
+          extend: `Proveu el mateix joc en el rang «0 a 2 (decimals)»!`
+        }
+      },
+      ampolla: {
+        lthc: {
+          title: `Detectius d'atzar: Què hi ha dins?`,
+          entry: `Fes 20 tirades a l'ampolla oculta i formula una primera hipòtesi vàlida.`,
+          investigate: `Amplia fins a 100 tirades, guarda la teva hipòtesi abans i després i analitza si les dades confirmen o modifiquen la idea inicial.`,
+          extend: `Passa a Fase 2 (10 boles · 4 colors) i justifica quantes tirades creus que fan falta per tenir una estimació fiable.`
+        },
+        sameDiff: {
+          title: `Mostra de 10 tirades vs. Mostra de 100 tirades`,
+          entry: `Captura l'estat del gràfic quan portis 10 tirades i torna'l a capturar quan arribis a 100 tirades (sense canviar d'ampolla!).`,
+          investigate: `Compara les dues captures a «Posa en comú»: què ha canviat en els percentatges i en la confiança de la teva hipòtesi?`,
+          extend: `Per què dues parelles amb la mateixa ampolla poden obtenir percentatges lleugerament diferents?`
+        },
+        alwaysNever: {
+          title: `Conjectura d'atzar: Si un color no surt…`,
+          entry: `Afirmació: «Si faig 10 tirades i no surt cap bola verda, segur que no hi ha boles verdes dins l'ampolla». Sempre, de vegades o mai?`,
+          investigate: `Experimenta en Fase 2 (4 colors) fent sèries curtes de 10 tirades i observa si algun color tarda a aparèixer!`,
+          extend: `Quina diferència hi ha entre «poc probable» i «impossible»?`
+        },
+        pairGame: {
+          title: `Concurs d'hipòtesis fonamentades`,
+          entry: `En parelles, premeu «Nova ampolla oculta», feu exactament 50 tirades i pacteu la vostra millor hipòtesi (sense obrir l'ampolla!).`,
+          investigate: `Compareu la vostra hipòtesi amb una altra parella i argumenteu-la amb les freqüències relatives abans d'obrir l'ampolla al tancament.`,
+          extend: `Qui s'ha quedat més a prop? Ha estat per sort o per una bona anàlisi dels percentatges?`
+        }
+      },
+      tangram: {
+        lthc: {
+          title: `Equivalències d'àrea amb les 7 peces`,
+          entry: `Explora les peces i comprova quantes unitats Tp val cada peça del Tangram.`,
+          investigate: `Construeix dues figures diferents (ex. Quadrat i Casa o Triangle) usant les mateixes 7 peces i compara'n l'àrea i el perímetre.`,
+          extend: `Expressa cada peça com a fracció del quadrat sencer (1/16, 1/8, 1/4) i comprova que totes 7 sumen 1.`
+        },
+        sameDiff: {
+          title: `Quadrat (Q), Romboide (R) i Triangle mitjà (Tm)`,
+          entry: `Ajunta aquestes tres peces al centre del tauler i observa-les bé.`,
+          investigate: `Què tenen IGUAL (totes tres tenen àrea 2 Tp = 1/8 del total!) i què tenen DIFERENT (nombre de costats, angles, perímetre, simetria)?`,
+          extend: `Com demostres superposant els 2 triangles petits (Tp) que Q, R i Tm tenen exactament la mateixa superfície?`
+        },
+        alwaysNever: {
+          title: `Conjectura del Tangram`,
+          entry: `Afirmació: «Dues figures fetes amb les mateixes 7 peces del Tangram tenen sempre el mateix perímetre». Sempre, de vegades o mai?`,
+          investigate: `Compara el preset «Quadrat» amb el preset «Casa» o una figura allargada per trobar un contraexemple visual.`,
+          extend: `Què és el que SÍ es conserva SEMPRE quan reorganitzem les 7 peces sense superposar-les?`
+        },
+        pairGame: {
+          title: `Repte en parelles: Cobreix la silueta`,
+          entry: `Trieu una silueta (Quadrat, Rectangle o Triangle) i intenteu muntar-la alternant torns (una peça cadascú).`,
+          investigate: `Observeu en quin moment cal girar 45° o voltejar el romboide (R) per encaixar-lo.`,
+          extend: `Quina de les 3 siluetes té el perímetre més llarg tot i tenir totes tres exactament 16 Tp d'àrea?`
+        }
+      },
+      copdull: {
+        lthc: {
+          title: `Una imatge, múltiples mirades matemàtiques`,
+          entry: `Tria una figura del teu cicle, prem «⚡ Mostra a cop d'ull!» i pinta els grups que has reconegut.`,
+          investigate: `Escriu l'expressió numèrica de la teva mirada, guarda-la i busca 2 maneres totalment diferents d'agrupar els mateixos punts!`,
+          extend: `Quina de les vostres estratègies seria la més ràpida si la figura fos el doble de gran?`
+        },
+        sameDiff: {
+          title: `Compara dues expressions d'una mateixa figura`,
+          entry: `Pinta una mateixa figura de dues maneres diferents (ex. per files vs. per columnes, o sumant vs. restant el buit) i captura les dues a «Posa en comú».`,
+          investigate: `Què és igual (el total de punts) i què és diferent (els grups pintats i les operacions)?`,
+          extend: `Connecta la comparació amb les propietats commutativa o distributiva!`
+        },
+        alwaysNever: {
+          title: `Conjectura visual: Restar el que falta`,
+          entry: `Afirmació: «Sempre és més ràpid sumar grups petits que imaginar una figura completa i restar els punts que falten». Sempre, de vegades o mai?`,
+          investigate: `Posa-ho a prova amb «CM · Quadrat buit» (4×4 − 4) i «CS · Creu simètrica» (5×5 − 4)!`,
+          extend: `En quins tipus de configuracions resulta brillant l'estratègia de restar el que falta?`
+        },
+        pairGame: {
+          title: `Flash en parelles: Com ho has vist?`,
+          entry: `Poseu el temporitzador a 2 o 3 segons i premeu «⚡ Mostra a cop d'ull!». Sense parlar, cadascú anota quants punts ha vist.`,
+          investigate: `Obriu la imatge i pinteu per torns les vostres agrupacions comparant les expressions resultants.`,
+          extend: `Inventeu una regla general per calcular els punts d'una figura més gran amb la mateixa estructura!`
+        }
+      },
+      pitagorica: {
+        lthc: {
+          title: `Caçadors de regularitats a la taula 10×10`,
+          entry: `Tria un color i pinta un patró curiós (diagonal, múltiples d'un nombre o parelles simètriques).`,
+          investigate: `Descobreix i guarda almenys 2 regularitats (ex. quants cops apareix el 12 o el 24, o com es relaciona la fila del 6 amb les del 2 i 4).`,
+          extend: `Quins nombres de tota la taula apareixen un nombre SENAR de vegades? Per què?`
+        },
+        sameDiff: {
+          title: `Fila del 3 vs. Fila del 6 (o ×4 vs. ×8)`,
+          entry: `Pinta amb dos colors diferents els múltiples del 3 i els múltiples del 6 (o dues files relacionades).`,
+          investigate: `Quines caselles coincideixen i quina relació numèrica hi ha entre cada parella de números d'una columna?`,
+          extend: `Com t'ajuda aquesta relació a deduir la taula del 6 o del 8 en mode «Amaga productes»?`
+        },
+        alwaysNever: {
+          title: `Conjectura de la taula: Parells i Senars`,
+          entry: `Afirmació: «Si multipliques un nombre parell per qualsevol altre nombre, el resultat és PARELL». Sempre, de vegades o mai?`,
+          investigate: `Prem «Parells / Senars» i comprova on queden concentrades les 25 caselles senars de tota la taula!`,
+          extend: `Explica per què exactament 3/4 parts (75%) de la taula pitagòrica són nombres parells.`
+        },
+        pairGame: {
+          title: `Batalla de deducció: Taula buida`,
+          entry: `Activeu «Amaga productes». Un jugador assenyala una casella (ex. 7×8) i l'altre ha d'explicar COM la dedueix abans de destapar-la.`,
+          investigate: `Valen estratègies com dobles (7×4×2), descomposició (5×8 + 2×8) o simetria (8×7)!`,
+          extend: `Quina és la casella més difícil de deduir de tota la taula i quin és el millor truc per recordar-la?`
+        }
+      },
+      daus: {
+        lthc: {
+          title: `Cursa de cavalls: 1 dau vs. 2 daus`,
+          entry: `Amb 2 daus, tria el teu número favorit (2–12), fes 50 tirades i observa l'histograma.`,
+          investigate: `Arriba a 200 tirades i compara-ho amb el mode «1 dau». Quin gràfic queda pla i quin fa forma de muntanya?`,
+          extend: `Activa «Taula 6×6» i «% teòric»: per què el 7 guanya tantes vegades i el 2 o el 12 gairebé mai?`
+        },
+        sameDiff: {
+          title: `Distribució d'1 dau vs. Suma de 2 daus`,
+          entry: `Fes 200 tirades amb 1 dau, captura l'histograma a «Posa en comú», i fes-ne 200 més amb 2 daus i torna a capturar.`,
+          investigate: `Compara les dues captures costat per costat: per què en una totes les barres són semblants i en l'altra no?`,
+          extend: `Què creus que passaria si suméssim 3 daus (del 3 al 18)? Quins números guanyarien?`
+        },
+        alwaysNever: {
+          title: `Conjectura dels daus: Tots tenen la mateixa sort?`,
+          entry: `Afirmació: «Amb 2 daus, treure suma 12 és igual de probable que treure suma 7 perquè depèn de la sort». Sempre, de vegades o mai?`,
+          investigate: `Posa-ho a prova amb 200 tirades i destapa la taula 6×6 per comptar els casos favorables de cada suma.`,
+          extend: `Quines dues sumes diferents tenen exactament la mateixa probabilitat que el 4? (Resposta: el 10, totes dues 3/36!).`
+        },
+        pairGame: {
+          title: `Joc en parelles: Dissenya un joc just amb 2 daus`,
+          entry: `Jugador A guanya si surt suma 6, 7 o 8; Jugador B guanya amb la resta (2,3,4,5,9,10,11,12). És just aquest joc?`,
+          investigate: `Feu 50 tirades per comprovar qui guanya més, i després mireu la taula 6×6 (A té 5+6+5=16/36; B té 20/36!).`,
+          extend: `Modifiqueu el repartiment de números perquè els dos jugadors tinguin exactament 18/36 (50% i 50%)!`
+        }
+      },
+      ruleta: {
+        lthc: {
+          title: `Arquitectes de ruletes d'atzar`,
+          entry: `Edita els sectors de la ruleta perquè un color sigui clarament el més probable i comprova-ho amb 20 girs.`,
+          investigate: `Crea una ruleta de 6 o 8 sectors on dos colors tinguin exactament la mateixa probabilitat i un tercer en tingui el doble.`,
+          extend: `Fes 100 girs i compara la freqüència observada (%) amb la probabilitat teòrica (fracció). Per què s'hi apropa però no és exacta?`
+        },
+        sameDiff: {
+          title: `Ruleta de 4 sectors vs. Ruleta de 8 sectors`,
+          entry: `Compara una ruleta de 4 sectors (2 blaus, 2 grocs) amb una de 8 sectors (4 blaus, 4 grocs).`,
+          investigate: `Què és igual (probabilitat 1/2 = 50% cadascun!) i què és diferent (nombre de divisions)?`,
+          extend: `Si els 4 sectors blaus estan alternats (blau-groc-blau-groc…) en lloc d'estar junts, canvia la probabilitat?`
+        },
+        alwaysNever: {
+          title: `Conjectura de la ruleta justa`,
+          entry: `Afirmació: «En una ruleta justa de 4 colors (25% cadascun), si la giro 4 vegades sortirà una vegada cada color». Sempre, de vegades o mai?`,
+          investigate: `Fes diverses proves de 4 girs (i després de 50 girs) i observa la diferència entre mostres petites i grans!`,
+          extend: `Què vol dir realment que un color tingui una probabilitat del 25%?`
+        },
+        pairGame: {
+          title: `Repte en parelles: La ruleta misteriosa`,
+          entry: `Un alumne dissenya una ruleta de 8 sectors (amaguant la probabilitat teòrica) i proposa una aposta justa o injusta.`,
+          investigate: `L'altre alumne ha de calcular mentalment la fracció de cada color i posar-la a prova amb 50 girs.`,
+          extend: `Podeu dissenyar una ruleta justa per a 3 jugadors? Quants sectors necessiteu com a mínim?`
+        }
+      },
+      estadistica: {
+        lthc: {
+          title: `Equilibristes de dades (Mitjana = ${cycle === "CI" ? 3 : cycle === "CM" ? 5 : 6})`,
+          entry: `Observa el gràfic de torres i prem «⚖️ Anivella les torres» per descobrir visualment la mitjana.`,
+          investigate: `Construeix 2 conjunts DIFERENTS de 5 torres que tinguin exactament la mateixa mitjana (sense fer totes les torres iguals!) i guarda'ls.`,
+          extend: `Com pots modificar dues torres alhora sense que la línia de la mitjana es mogui ni un mil·límetre?`
+        },
+        sameDiff: {
+          title: `Mitjana vs. Mediana davant un valor extrem`,
+          entry: `Construeix 4 torres baixes (ex. 2, 2, 2, 2) i 1 torre molt alta (12), i compara la Mitjana amb la Mediana.`,
+          investigate: `Quina mesura representa millor el grup real i per què la mitjana s'ha disparat cap amunt?`,
+          extend: `Canvia al conjunt «🚲 Transport»: per què en aquest gràfic té sentit la Moda però NO té sentit la Mitjana?`
+        },
+        alwaysNever: {
+          title: `Conjectura estadística`,
+          entry: `Afirmació: «La mitjana sempre és un número que apareix en alguna de les torres del gràfic». Sempre, de vegades o mai?`,
+          investigate: `Cerca un conjunt de 5 torres on la mitjana sigui un nombre decimal (ex. 3,4) o un enter que cap torre té!`,
+          extend: `I la mitjana pot ser alguna vegada MÉS GRAN que la torre més alta o MÉS PETITA que la més baixa? Per què?`
+        },
+        pairGame: {
+          title: `Repte en parelles: Mateixa mitjana, rang oposat`,
+          entry: `Les dues parelles heu de crear 5 torres amb mitjana 4 (total = 20 blocs).`,
+          investigate: `Una parella busca el RANG més petit possible i l'altra el RANG més gran possible! Captureu els dos gràfics a «Posa en comú».`,
+          extend: `Per què dos grups amb exactament la mateixa mitjana poden ser tan diferents en realitat?`
+        }
+      }
+    };
+
+    const spec = (TEMPLATES[materialId] && TEMPLATES[materialId][archetypeKey]) || TEMPLATES.reglets.lthc;
+
+    return {
+      materialId,
+      materialName: g.title,
+      cycle,
+      archetypeName: arch.name,
+      title: spec.title,
+      entry: spec.entry,
+      investigate: spec.investigate,
+      extend: spec.extend,
+      conversation: {
+        launch: arch.convLaunch,
+        explore: arch.convExplore,
+        share: arch.convShare,
+        questions: [
+          pick(ML.GOOD_QUESTIONS.llancament),
+          pick(ML.GOOD_QUESTIONS.desbloqueig),
+          g.questions[0],
+          pick(ML.GOOD_QUESTIONS.justificacio),
+          pick(ML.GOOD_QUESTIONS.extensio)
+        ]
+      }
+    };
+  }
+
+  ML.generator = {
+    ARCHETYPES,
+    generateActivity
+  };
+})(window.MatesLab);
+
+
+/* === js/modules/reglets.js === */
 /* ==========================================================================
    Mòdul 1: Reglets de Cuisenaire
    ========================================================================== */
@@ -4512,6 +5261,7 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/modules/base10.js === */
 /* ==========================================================================
    Mòdul 2: Blocs Multibase (Base 10)
    ========================================================================== */
@@ -4624,6 +5374,7 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/modules/fraccions.js === */
 /* ==========================================================================
    Mòdul 3: Mur i Cercles de Fraccions
    ========================================================================== */
@@ -4819,6 +5570,7 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/modules/balanca.js === */
 /* ==========================================================================
    Mòdul 4: Balança d'Equivalències
    ========================================================================== */
@@ -4992,6 +5744,7 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/modules/geopla.js === */
 /* ==========================================================================
    Mòdul 5: Geoplà (Geometria i Mesura)
    ========================================================================== */
@@ -5248,6 +6001,7 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/modules/rellotge.js === */
 /* ==========================================================================
    Mòdul 6: Rellotge Analògic i Digital (Sistema Català de Quarts)
    ========================================================================== */
@@ -5480,6 +6234,7 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/modules/euros.js === */
 /* ==========================================================================
    Mòdul 7: Caixa d'Euros (Monedes, Bitllets i Mode Botiga)
    ========================================================================== */
@@ -5633,6 +6388,7 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/modules/recta.js === */
 /* ==========================================================================
    Mòdul 8: Recta Numèrica Interactiva (Càlcul Mental i Salts)
    ========================================================================== */
@@ -5834,6 +6590,7 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/modules/ampolla.js === */
 /* ==========================================================================
    Mòdul 9: Què s'amaga dins l'ampolla? (Atzar i Estadística — Guia Florence)
    ========================================================================== */
@@ -6115,6 +6872,7 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/modules/tangram.js === */
 /* ==========================================================================
    Mòdul 10: Tangram (Àrea i Perímetre — Guia Programa Florence)
    ========================================================================== */
@@ -6372,6 +7130,7 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/modules/copdull.js === */
 /* ==========================================================================
    Mòdul 11: A cop d'ull (Subitització i Recompte Estructurat — Guia Florence)
    ========================================================================== */
@@ -6598,6 +7357,7 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/modules/pitagorica.js === */
 /* ==========================================================================
    Mòdul 12: Taula Pitagòrica i Patrons (Regularitats — Florence + NRICH)
    ========================================================================== */
@@ -6807,8 +7567,9 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/modules/daus.js === */
 /* ==========================================================================
-   Mòdul 13: Laboratori de Daus (1 dau vs. Suma de 2 daus — Sentit Estocàstic)
+   Mòdul 13: Laboratori de Daus (Amb animació de moviment · Sentit Estocàstic)
    ========================================================================== */
 
 window.MatesLab = window.MatesLab || {};
@@ -6826,12 +7587,14 @@ window.MatesLab = window.MatesLab || {};
   };
 
   const state = {
-    numDice: 2, // 1 or 2
+    numDice: 2,
     lastRoll: [3, 4],
+    lastSumHighlight: null,
     counts: {},
     totalRolls: 0,
     showTheory: false,
-    showMatrix: false
+    showMatrix: false,
+    rolling: false
   };
 
   function resetCounts() {
@@ -6840,10 +7603,56 @@ window.MatesLab = window.MatesLab || {};
     const max = state.numDice * 6;
     for (let v = min; v <= max; v++) state.counts[v] = 0;
     state.totalRolls = 0;
+    state.lastSumHighlight = null;
+  }
+
+  function triggerDiceBounceClass(cls) {
+    ["dausDie1", "dausDie2"].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el || el.classList.contains("hidden")) return;
+      el.classList.remove("die-tumble", "die-quick-shake");
+      void el.offsetWidth;
+      el.classList.add(cls);
+    });
   }
 
   function roll(n) {
+    if (state.rolling) return;
+
+    if (n === 1) {
+      // Smooth animated roll: tumble + rapid face cycling before landing
+      state.rolling = true;
+      triggerDiceBounceClass("die-tumble");
+
+      let ticks = 0;
+      const totalTicks = 7;
+      const iv = setInterval(() => {
+        ticks += 1;
+        const r1 = Math.floor(Math.random() * 6) + 1;
+        const r2 = Math.floor(Math.random() * 6) + 1;
+        renderDieSvg("dausDie1", r1);
+        if (state.numDice === 2) renderDieSvg("dausDie2", r2);
+
+        if (ticks >= totalTicks) {
+          clearInterval(iv);
+          const d1 = Math.floor(Math.random() * 6) + 1;
+          const d2 = state.numDice === 2 ? Math.floor(Math.random() * 6) + 1 : 0;
+          const sum = d1 + d2;
+          state.counts[sum] = (state.counts[sum] || 0) + 1;
+          state.totalRolls += 1;
+          state.lastRoll = state.numDice === 2 ? [d1, d2] : [d1];
+          state.lastSumHighlight = sum;
+          state.rolling = false;
+          render();
+        }
+      }, 58);
+      return;
+    }
+
+    // Batch rolls (+10, +50, +200): quick lively shake + instant statistical update
+    triggerDiceBounceClass("die-quick-shake");
     let last = state.lastRoll;
+    let lastSum = null;
     for (let i = 0; i < n; i++) {
       const d1 = Math.floor(Math.random() * 6) + 1;
       const d2 = state.numDice === 2 ? Math.floor(Math.random() * 6) + 1 : 0;
@@ -6851,8 +7660,10 @@ window.MatesLab = window.MatesLab || {};
       state.counts[sum] = (state.counts[sum] || 0) + 1;
       state.totalRolls += 1;
       last = state.numDice === 2 ? [d1, d2] : [d1];
+      lastSum = sum;
     }
     state.lastRoll = last;
+    state.lastSumHighlight = lastSum;
     render();
   }
 
@@ -6865,7 +7676,7 @@ window.MatesLab = window.MatesLab || {};
     const rect = document.createElementNS(NS, "rect");
     rect.setAttribute("x", 3); rect.setAttribute("y", 3);
     rect.setAttribute("width", 54); rect.setAttribute("height", 54);
-    rect.setAttribute("rx", 10);
+    rect.setAttribute("rx", 11);
     rect.setAttribute("fill", "var(--surface)");
     rect.setAttribute("stroke", "var(--border-strong)");
     rect.setAttribute("stroke-width", "2.5");
@@ -6874,8 +7685,8 @@ window.MatesLab = window.MatesLab || {};
     (PIP_MAP[value] || PIP_MAP[1]).forEach(([cx, cy]) => {
       const c = document.createElementNS(NS, "circle");
       c.setAttribute("cx", cx); c.setAttribute("cy", cy);
-      c.setAttribute("r", 4.8);
-      c.setAttribute("fill", "var(--text)");
+      c.setAttribute("r", 4.9);
+      c.setAttribute("fill", value === 1 ? "#dc2626" : "var(--text)");
       svg.appendChild(c);
     });
   }
@@ -6947,7 +7758,6 @@ window.MatesLab = window.MatesLab || {};
     const top = mostFrequent();
     document.getElementById("dausModeReadout").textContent = top ? `${top.val} (${top.count} cops)` : "—";
 
-    // Histogram
     const hist = document.getElementById("dausHistogram");
     hist.innerHTML = "";
     const min = state.numDice;
@@ -6959,15 +7769,16 @@ window.MatesLab = window.MatesLab || {};
       const pct = state.totalRolls > 0 ? Math.round((cnt / state.totalRolls) * 1000) / 10 : 0;
       const hPct = state.totalRolls > 0 ? Math.round((cnt / maxCnt) * 100) : 0;
       const thPct = Math.round(theoreticalPct(v) * 10) / 10;
+      const isLast = v === state.lastSumHighlight;
 
       const col = document.createElement("div");
       col.className = "hist-col";
       col.innerHTML = `
-        <div class="hist-count mono tabular">${cnt > 0 ? cnt : ""}</div>
+        <div class="hist-count mono tabular" style="${isLast ? "color:var(--primary);" : ""}">${cnt > 0 ? cnt : ""}</div>
         <div class="hist-bar-track">
-          <div class="hist-bar-fill" style="height:${hPct}%;background:${v === 7 && state.numDice === 2 ? "var(--primary)" : "#3b82f6"};"></div>
+          <div class="hist-bar-fill" style="height:${hPct}%;background:${isLast ? "#16a34a" : (v === 7 && state.numDice === 2 ? "var(--primary)" : "#3b82f6")};"></div>
         </div>
-        <div class="hist-label tabular">${v}</div>
+        <div class="hist-label tabular" style="${isLast ? "color:#16a34a;" : ""}">${v}</div>
         <div class="hist-sub mono">${state.totalRolls > 0 ? `${pct}%` : ""}${state.showTheory ? `<br><span style="color:var(--primary);">T:${thPct}%</span>` : ""}</div>
       `;
       hist.appendChild(col);
@@ -7001,13 +7812,24 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("dausShowTheory").addEventListener("change", e => { state.showTheory = e.target.checked; render(); });
     document.getElementById("dausShowMatrix").addEventListener("change", e => { state.showMatrix = e.target.checked; render(); });
 
+    // Click directly on the dice to roll!
+    ["dausDie1", "dausDie2"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.style.cursor = "pointer";
+        el.title = "Fes clic sobre el dau per llançar!";
+        el.addEventListener("click", () => roll(1));
+      }
+    });
+
     render();
   }
 
-  ML.daus = { state, mostFrequent, init, render };
+  ML.daus = { state, mostFrequent, roll, init, render };
 })(window.MatesLab);
 
 
+/* === js/modules/ruleta.js === */
 /* ==========================================================================
    Mòdul 14: Ruleta d'Atzar Editable (Probabilitat Geomètrica — NRICH & Florence)
    ========================================================================== */
@@ -7189,6 +8011,7 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/modules/estadistica.js === */
 /* ==========================================================================
    Mòdul 15: Taller de Gràfics i Mitjana Visual (Estadística Descriptiva)
    ========================================================================== */
@@ -7380,6 +8203,7 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/app.js === */
 /* ==========================================================================
    MatesLab — Controlador principal (Pantalla d'Inici Catàleg + 15 Materials)
    ========================================================================== */
@@ -7414,8 +8238,10 @@ window.MatesLab = window.MatesLab || {};
   ML.roleMode = "docent";
   ML.activityDetailsOpen = false;
   ML.activeGuideTab = "fonament";
+  ML.activeQuestionCat = "llancament";
   ML.filterCycle = "all";
   ML.filterSense = "all";
+  let currentGenerated = null;
 
   ML.activeTierIdx = {};
   ML.hintLevel = {};
@@ -7541,12 +8367,15 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("homeBrandGroup").classList.toggle("hidden", isWorkspace);
     document.getElementById("activeMaterialBadge").classList.toggle("hidden", !isWorkspace);
     document.getElementById("openGuideBtn").classList.toggle("hidden", !(isWorkspace && isDocent));
+    document.getElementById("openGeneratorHomeBtn").classList.toggle("hidden", !isDocent);
+    document.getElementById("openGeneratorWorkBtn").classList.toggle("hidden", !isDocent);
   }
 
   ML.showHome = function () {
     ML.view = "home";
     document.getElementById("guideDrawer").classList.add("hidden");
     document.getElementById("compareModal").classList.add("hidden");
+    document.getElementById("generatorModal").classList.add("hidden");
     syncHeaderForView();
     renderHomeCatalog();
     if (history.replaceState) {
@@ -7589,6 +8418,7 @@ window.MatesLab = window.MatesLab || {};
 
     if (!isDocent) {
       document.getElementById("guideDrawer").classList.add("hidden");
+      document.getElementById("generatorModal").classList.add("hidden");
     }
     syncHeaderForView();
   };
@@ -7665,8 +8495,156 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("guideDUA").textContent = g.dua;
     document.getElementById("guideExtension").textContent = g.extension;
 
+    renderTalkMoves();
+    renderGoodQuestions(ML.activeQuestionCat);
     updatePrintSummary();
   };
+
+  /* -------------------- Guia de Conversa i Banc de Bones Preguntes -------------------- */
+  function renderTalkMoves() {
+    const box = document.getElementById("guideTalkMoves");
+    if (!box || !ML.TALK_MOVES) return;
+    box.innerHTML = ML.TALK_MOVES.map(m => `
+      <div class="talk-move-item">
+        <strong>${escapeHtml(m.name)}</strong>
+        <span>${escapeHtml(m.tip)}</span>
+      </div>
+    `).join("");
+  }
+
+  function renderGoodQuestions(cat) {
+    if (!ML.GOOD_QUESTIONS || !ML.GOOD_QUESTIONS[cat]) return;
+    ML.activeQuestionCat = cat;
+    document.querySelectorAll(".q-cat-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.qcat === cat);
+    });
+    const list = document.getElementById("guideGoodQuestionsList");
+    if (!list) return;
+    list.innerHTML = ML.GOOD_QUESTIONS[cat].map(q => `<li>${escapeHtml(q)}</li>`).join("");
+  }
+
+  /* -------------------- Generador d'Activitats Riques i Guia de Conversa -------------------- */
+  function populateGeneratorMaterials() {
+    const sel = document.getElementById("genMaterialSel");
+    if (!sel) return;
+    sel.innerHTML = MATERIALS.map(m => `<option value="${m.id}">${m.icon} ${m.name}</option>`).join("");
+  }
+
+  function runGenerator() {
+    if (!ML.generator) return;
+    const matId = document.getElementById("genMaterialSel").value || ML.activeTab;
+    const cycle = document.getElementById("genCycleSel").value || "CM";
+    const archetype = document.getElementById("genArchetypeSel").value || "lthc";
+
+    const act = ML.generator.generateActivity(matId, cycle, archetype);
+    currentGenerated = act;
+
+    document.getElementById("genMetaBadge").textContent = `${act.cycle} · ${act.materialName}`;
+    document.getElementById("genActTitle").textContent = act.title;
+    document.getElementById("genActEntry").textContent = act.entry;
+    document.getElementById("genActInvestigate").textContent = act.investigate;
+    document.getElementById("genActExtend").textContent = act.extend;
+
+    document.getElementById("genConvLaunch").textContent = act.conversation.launch;
+    document.getElementById("genConvExplore").textContent = act.conversation.explore;
+    document.getElementById("genConvShare").textContent = act.conversation.share;
+    document.getElementById("genConvQuestions").innerHTML = act.conversation.questions
+      .map(q => `<li>${escapeHtml(q)}</li>`)
+      .join("");
+  }
+
+  function openGenerator(defaultMaterialId) {
+    const matId = defaultMaterialId || ML.activeTab || "reglets";
+    const matSel = document.getElementById("genMaterialSel");
+    const cycSel = document.getElementById("genCycleSel");
+    if (matSel) matSel.value = matId;
+    const meta = ML.CATALOG[matId];
+    if (cycSel && meta && meta.cycles && !meta.cycles.includes(cycSel.value)) {
+      cycSel.value = meta.cycles[0];
+    }
+    runGenerator();
+    document.getElementById("generatorModal").classList.remove("hidden");
+  }
+
+  function applyGeneratedActivity() {
+    if (!currentGenerated) return;
+    const act = currentGenerated;
+    const task = ML.LTHC_TASKS[act.materialId];
+    if (task && task.tiers && task.tiers.length >= 3) {
+      task.title = act.title;
+      task.cycle = act.cycle;
+      task.tiers[0].prompt = act.entry;
+      task.tiers[0].hints = [
+        "Comença provant un cas senzill al tauler i prem «📌 Guarda troballa» quan trobis la primera solució.",
+        act.conversation.launch
+      ];
+      task.tiers[0].check = () => ML.getFindings(act.materialId).length >= 1;
+
+      task.tiers[1].prompt = act.investigate;
+      task.tiers[1].hints = [
+        "Compara dues estratègies diferents i guarda almenys 2 troballes per buscar patrons.",
+        act.conversation.explore
+      ];
+      task.tiers[1].check = () => ML.getFindings(act.materialId).length >= 2;
+
+      task.tiers[2].prompt = act.extend;
+      task.tiers[2].hints = [
+        "Anota la teva hipòtesi a «📝 Abans pensava | Ara penso» i comprova-la amb exemples i contraexemples.",
+        act.conversation.share
+      ];
+      task.tiers[2].check = () => ML.getFindings(act.materialId).length >= 3;
+    }
+
+    if (ML.GUIDES[act.materialId] && act.conversation && act.conversation.questions) {
+      ML.GUIDES[act.materialId].questions = act.conversation.questions.slice();
+    }
+
+    ML.activeTierIdx[act.materialId] = 0;
+    ML.hintLevel[act.materialId] = 0;
+    ML.findings[act.materialId] = [];
+
+    document.getElementById("generatorModal").classList.add("hidden");
+    ML.openMaterial(act.materialId);
+  }
+
+  function exportGeneratedActivity() {
+    if (!currentGenerated) return;
+    const act = currentGenerated;
+    const lines = [
+      `MATESLAB · ACTIVITAT RICA I GUIA DE CONVERSA`,
+      `============================================`,
+      `Material: ${act.materialName}`,
+      `Cicle: ${act.cycle}`,
+      `Format: ${act.archetypeName}`,
+      `Títol: ${act.title}`,
+      ``,
+      `ACTIVITAT PER A L'ALUMNAT (LLINDAR BAIX, SOSTRE ALT):`,
+      `  ★ Entrada: ${act.entry}`,
+      `  ★★ Investigació: ${act.investigate}`,
+      `  ★★★ Sostre alt: ${act.extend}`,
+      ``,
+      `GUIA DE CONVERSA PER AL PROFESSORAT:`,
+      `  1. Llançament (Q0): ${act.conversation.launch}`,
+      `  2. Durant l'exploració: ${act.conversation.explore}`,
+      `  3. Posa en comú i tancament: ${act.conversation.share}`,
+      ``,
+      `BONES PREGUNTES PER A AQUESTA ACTIVITAT:`,
+      ...act.conversation.questions.map((q, i) => `  ${i + 1}. ${q}`),
+      ``,
+      `5 MOVIMENTS DE CONVERSA MATEMÀTICA:`,
+      ...(ML.TALK_MOVES || []).map(m => `  - ${m.name}: ${m.tip}`)
+    ];
+
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `mateslab-activitat-${act.materialId}-${act.cycle.toLowerCase()}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
 
   /* -------------------- Strategy Capture & Side-by-Side Comparator -------------------- */
   function stripIds(node) {
@@ -8049,10 +9027,33 @@ window.MatesLab = window.MatesLab || {};
       updatePrintSummary();
     });
 
+    // Conversation Good Questions category tabs
+    document.querySelectorAll(".q-cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderGoodQuestions(btn.dataset.qcat));
+    });
+
+    // Activity Generator & Conversation Guide Modal
+    populateGeneratorMaterials();
+    document.getElementById("openGeneratorHomeBtn").addEventListener("click", () => openGenerator(ML.activeTab));
+    document.getElementById("openGeneratorWorkBtn").addEventListener("click", () => openGenerator(ML.activeTab));
+    document.getElementById("closeGeneratorBtn").addEventListener("click", () => {
+      document.getElementById("generatorModal").classList.add("hidden");
+    });
+    document.getElementById("generatorModal").addEventListener("click", e => {
+      if (e.target.id === "generatorModal") document.getElementById("generatorModal").classList.add("hidden");
+    });
+    document.getElementById("genRunBtn").addEventListener("click", runGenerator);
+    document.getElementById("genMaterialSel").addEventListener("change", runGenerator);
+    document.getElementById("genCycleSel").addEventListener("change", runGenerator);
+    document.getElementById("genArchetypeSel").addEventListener("change", runGenerator);
+    document.getElementById("genApplyBtn").addEventListener("click", applyGeneratedActivity);
+    document.getElementById("genExportBtn").addEventListener("click", exportGeneratedActivity);
+
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         document.getElementById("guideDrawer").classList.add("hidden");
         document.getElementById("compareModal").classList.add("hidden");
+        document.getElementById("generatorModal").classList.add("hidden");
       }
     });
 
@@ -8072,6 +9073,9 @@ window.MatesLab = window.MatesLab || {};
     ML.tangram.init();
     ML.copdull.init();
     ML.pitagorica.init();
+
+    renderTalkMoves();
+    renderGoodQuestions("llancament");
 
     const params = new URLSearchParams(window.location.search);
     ML.setRoleMode(params.get("mode") === "alumnat" ? "alumnat" : "docent");
