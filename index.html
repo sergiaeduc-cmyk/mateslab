@@ -1624,8 +1624,192 @@ html, body {
 
 .print-only-summary { display: none; }
 
+/* ==========================================================================
+   Disseny simplificat (Progressive Disclosure: menys soroll, més focus)
+   ========================================================================== */
+
+.app-shell {
+  max-width: 1120px;
+  gap: 14px;
+}
+
+.site-header {
+  padding-bottom: 12px;
+  gap: 10px;
+}
+
+.material-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 140ms ease;
+}
+
+.material-picker-btn:hover {
+  border-color: var(--primary);
+  background: var(--surface-subtle);
+}
+
+.material-picker-caret {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+/* Full-width calm workspace */
+.main-layout {
+  display: block;
+}
+
+/* Compact 1-line collapsible activity ribbon */
+.activity-ribbon {
+  padding: 12px 16px;
+  gap: 10px;
+}
+
+.activity-summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.activity-prompt-inline {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  flex: 1;
+  min-width: 220px;
+}
+
+.activity-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* Visual Catalog Modal Grid (12 Materials) */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 560px) {
+  .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 860px) {
+  .catalog-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.catalog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.catalog-card:hover {
+  border-color: var(--primary);
+  background: var(--surface);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.catalog-card.active {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+
+.catalog-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.catalog-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.catalog-card-icon {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.catalog-card-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Slide-over Teacher Guide Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawer-panel {
+  width: 100%;
+  max-width: 470px;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  padding: 20px;
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 @media print {
-  .filter-bar, .modal-backdrop { display: none !important; }
+  .filter-bar, .modal-backdrop, .site-header, #workspaceColumn, #challengePanel, .site-footer, .guide-tabs, #printGuideBtn, #closeGuideDrawerBtn, #copyStudentLinkBtn {
+    display: none !important;
+  }
+  .drawer-backdrop {
+    display: block !important;
+    position: static !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+  }
+  .drawer-panel {
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
   .print-only-summary {
     display: block !important;
     margin-top: 14px;
@@ -1637,22 +1821,22 @@ html, body {
 
 
 
+
 </style>
 </head>
 <body>
   <div class="app-shell">
 
-    <!-- Header -->
+    <!-- Clean Single-Row Header -->
     <header class="site-header">
-      <div class="brand">
-        <div class="brand-row">
-          <div class="brand-mark" aria-hidden="true">M</div>
-          <h1>MatesLab · Laboratori Manipulatiu</h1>
-          <span class="pill">Educació Primària</span>
-        </div>
-        <p class="brand-subtitle">
-          Pissarra digital de materials manipulatius i guia didàctica per a la formació de mestres.
-        </p>
+      <div class="toolbar-group" style="gap:10px;">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <h1 style="margin:0;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em;">MatesLab</h1>
+        <button id="openCatalogBtn" type="button" class="material-picker-btn" aria-haspopup="dialog">
+          <span id="currentMaterialIcon" aria-hidden="true">🧱</span>
+          <span id="currentMaterialName">Reglets de Cuisenaire</span>
+          <span class="material-picker-caret" aria-hidden="true">▾ Tots (12)</span>
+        </button>
       </div>
 
       <div class="header-actions">
@@ -1660,104 +1844,61 @@ html, body {
           <button id="roleStudentBtn" type="button"><span aria-hidden="true">🧒</span> Alumnat</button>
           <button id="roleTeacherBtn" type="button" class="active"><span aria-hidden="true">👩‍🏫</span> Docent</button>
         </div>
-        <button id="toggleChallengeBtn" type="button" class="btn btn-primary">
-          <span aria-hidden="true">🎯</span>
-          <span>Amaga activitat</span>
+        <button id="openGuideBtn" type="button" class="btn btn-primary">
+          <span aria-hidden="true">📘</span><span>Guia docent</span>
         </button>
-        <button id="themeToggleBtn" type="button" class="btn">
-          <span aria-hidden="true">🌙</span><span>Mode fosc</span>
+        <button id="themeToggleBtn" type="button" class="btn" title="Canvia entre mode clar i fosc" aria-label="Canvia tema">
+          <span aria-hidden="true">🌙</span>
         </button>
       </div>
     </header>
 
-    <!-- Curricular Filter Bar (Cicle i Sentit Matemàtic · Escola de Mestres) -->
-    <section id="filterBar" class="filter-bar" aria-label="Filtres curriculars">
-      <div class="filter-group">
-        <span class="filter-label">Cicle:</span>
-        <button type="button" class="filter-chip filter-cycle-btn active" data-cycle="all">Tots</button>
-        <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CI">CI (1r–2n)</button>
-        <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CM">CM (3r–4t)</button>
-        <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CS">CS (5è–6è)</button>
-      </div>
-      <div class="filter-group">
-        <span class="filter-label">Sentit:</span>
-        <button type="button" class="filter-chip filter-sense-btn active" data-sense="all">Tots</button>
-        <button type="button" class="filter-chip filter-sense-btn" data-sense="numeric">Numèric</button>
-        <button type="button" class="filter-chip filter-sense-btn" data-sense="mesura">Mesura</button>
-        <button type="button" class="filter-chip filter-sense-btn" data-sense="espacial">Espacial</button>
-        <button type="button" class="filter-chip filter-sense-btn" data-sense="algebraic">Algebraic</button>
-        <button type="button" class="filter-chip filter-sense-btn" data-sense="estocastic">Estocàstic</button>
-      </div>
-      <div class="filter-group">
-        <span id="filterCount" class="xs muted tabular">12 de 12 materials</span>
-        <button id="filterResetBtn" type="button" class="btn btn-sm btn-soft hidden">Restableix</button>
-      </div>
-    </section>
-
-    <!-- Navigation Tabs -->
-    <nav aria-label="Materials manipulatius" class="tabs-nav" role="tablist">
-      <button data-tab="reglets" role="tab" class="tab-btn active"><span aria-hidden="true">🧱</span> Reglets de Cuisenaire</button>
-      <button data-tab="base10" role="tab" class="tab-btn"><span aria-hidden="true">🧊</span> Blocs Base 10</button>
-      <button data-tab="fraccions" role="tab" class="tab-btn"><span aria-hidden="true">🍰</span> Mur de Fraccions</button>
-      <button data-tab="balanca" role="tab" class="tab-btn"><span aria-hidden="true">⚖️</span> Balança d'Equivalències</button>
-      <button data-tab="geopla" role="tab" class="tab-btn"><span aria-hidden="true">📐</span> Geoplà</button>
-      <button data-tab="rellotge" role="tab" class="tab-btn"><span aria-hidden="true">🕒</span> Rellotge</button>
-      <button data-tab="euros" role="tab" class="tab-btn"><span aria-hidden="true">💶</span> Caixa d'Euros</button>
-      <button data-tab="recta" role="tab" class="tab-btn"><span aria-hidden="true">📏</span> Recta Numèrica</button>
-      <button data-tab="ampolla" role="tab" class="tab-btn"><span aria-hidden="true">🧪</span> Ampolla (Atzar)</button>
-      <button data-tab="tangram" role="tab" class="tab-btn"><span aria-hidden="true">🧩</span> Tangram</button>
-      <button data-tab="copdull" role="tab" class="tab-btn"><span aria-hidden="true">👀</span> A cop d'ull</button>
-      <button data-tab="pitagorica" role="tab" class="tab-btn"><span aria-hidden="true">🔢</span> Taula Pitagòrica</button>
-    </nav>
-
-    <!-- NRICH + Florence Rich Task Panel (Low Threshold, High Ceiling) -->
-    <section id="challengePanel" class="card challenge-bar" aria-live="polite">
-      <div class="challenge-top">
-        <div class="toolbar-group">
-          <span class="guide-eyebrow">Activitat rica · Llindar baix, sostre alt</span>
-          <strong id="taskTitle" style="font-size:14px;">Els murs del 10</strong>
-          <span id="taskCycle" class="pill">CI · CM</span>
+    <!-- Calm Collapsible Activity Ribbon (LTHC NRICH + Florence) -->
+    <section id="challengePanel" class="card challenge-bar activity-ribbon" aria-live="polite">
+      <div class="activity-summary-row">
+        <div class="toolbar-group" style="flex:1;min-width:220px;">
+          <span id="taskStarBadge" class="pill" style="background:var(--primary);color:var(--primary-fg);border-color:var(--primary);">★</span>
+          <p id="challengePrompt" class="activity-prompt-inline"></p>
         </div>
         <div class="toolbar-group">
+          <div id="challengeStatus" class="pill">⏳ Explorant…</div>
+          <button id="toggleActivityDetailsBtn" type="button" class="btn btn-sm btn-soft" aria-expanded="false">
+            Més opcions ▾
+          </button>
+        </div>
+      </div>
+
+      <!-- Expanded details (hidden by default for visual calm) -->
+      <div id="activityDetails" class="activity-details hidden">
+        <div class="challenge-top">
+          <div class="toolbar-group">
+            <strong id="taskTitle" class="small">Els murs del 10</strong>
+            <span id="taskCycle" class="pill">CI · CM</span>
+          </div>
           <div id="challengeSelector" class="lthc-tiers"></div>
-          <button id="closeChallengeBtn" type="button" class="btn btn-sm btn-soft" title="Amaga el panell d'activitat">✕</button>
         </div>
-      </div>
 
-      <div class="challenge-body">
-        <p id="challengePrompt" style="margin:0;font-weight:500;flex:1;min-width:240px;"></p>
         <div class="toolbar-group">
           <button id="challengeHintBtn" type="button" class="btn btn-sm">💡 M'he encallat (Pista 1)</button>
+          <button id="saveFindingBtn" type="button" class="btn btn-sm btn-primary">📌 Guarda troballa (<span id="findingsCount" class="tabular">0</span>)</button>
+          <button id="captureStrategyBtn" type="button" class="btn btn-sm">📸 Captura estratègia</button>
+          <button id="openCompareBtn" type="button" class="btn btn-sm btn-soft">🪞 Posa en comú (0)</button>
           <button id="toggleJournalBtn" type="button" class="btn btn-sm btn-soft">📝 Abans pensava | Ara penso</button>
-          <div id="challengeStatus" class="pill">⏳ Explorant…</div>
         </div>
-      </div>
 
-      <div id="challengeHintBox" class="hint-box hidden"></div>
-
-      <!-- Multiple Solutions Collector + Visual Strategy Capture -->
-      <div class="collector-bar">
-        <div class="row-between">
-          <div class="toolbar-group">
-            <button id="saveFindingBtn" type="button" class="btn btn-sm btn-primary">📌 Guarda troballa</button>
-            <button id="captureStrategyBtn" type="button" class="btn btn-sm">📸 Captura estratègia</button>
-            <button id="openCompareBtn" type="button" class="btn btn-sm btn-soft">🪞 Posa en comú (0)</button>
-            <span class="xs muted">Troballes: <strong id="findingsCount" class="tabular" style="color:var(--text);">0</strong></span>
-          </div>
-          <span class="xs muted">Captura 2 o 3 estratègies per comparar-les en gran grup.</span>
-        </div>
+        <div id="challengeHintBox" class="hint-box hidden"></div>
         <div id="findingsTray" class="chips-wrap"></div>
-      </div>
 
-      <!-- Florence Conjecture Journal -->
-      <div id="journalBox" class="journal-grid hidden">
-        <div class="journal-field">
-          <label for="journalBefore">Abans pensava… (hipòtesi o idea inicial)</label>
-          <textarea id="journalBefore" placeholder="Ex. Pensava que dues figures d'àrea 6 sempre tindrien el mateix perímetre…"></textarea>
-        </div>
-        <div class="journal-field">
-          <label for="journalAfter">Ara penso… (què he descobert i com ho justifico)</label>
-          <textarea id="journalAfter" placeholder="Ex. Ara veig que un rectangle de 3×2 té perímetre 10 i un de 6×1 té perímetre 14…"></textarea>
+        <!-- Florence Conjecture Journal -->
+        <div id="journalBox" class="journal-grid hidden">
+          <div class="journal-field">
+            <label for="journalBefore">Abans pensava… (hipòtesi o idea inicial)</label>
+            <textarea id="journalBefore" placeholder="Ex. Pensava que dues figures d'àrea 6 sempre tindrien el mateix perímetre…"></textarea>
+          </div>
+          <div class="journal-field">
+            <label for="journalAfter">Ara penso… (què he descobert i com ho justifico)</label>
+            <textarea id="journalAfter" placeholder="Ex. Ara veig que un rectangle de 3×2 té perímetre 10 i un de 6×1 té perímetre 14…"></textarea>
+          </div>
         </div>
       </div>
     </section>
@@ -2333,19 +2474,61 @@ html, body {
         </section>
 
       </main>
+    </div>
 
-      <!-- Didactic Guide Sidebar (Programa Florence + NRICH Teacher Notes) -->
-      <aside id="guideSidebar" class="card">
+    <!-- Visual Material Catalog Modal (12 Materials + Curricular Filters) -->
+    <div id="catalogModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle">
+      <div class="modal-sheet">
+        <div class="row-between" style="padding-bottom:12px;border-bottom:1px solid var(--border);">
+          <div>
+            <span class="guide-eyebrow">Catàleg curricular · Programa Florence &amp; NRICH</span>
+            <h2 id="catalogModalTitle" style="margin:2px 0 0;font-size:18px;font-weight:750;">Tria un material manipulatiu</h2>
+          </div>
+          <button id="closeCatalogBtn" type="button" class="btn btn-sm btn-soft">Tanca ✕</button>
+        </div>
+
+        <div id="filterBar" class="filter-bar" aria-label="Filtres curriculars">
+          <div class="filter-group">
+            <span class="filter-label">Cicle:</span>
+            <button type="button" class="filter-chip filter-cycle-btn active" data-cycle="all">Tots</button>
+            <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CI">CI (1r–2n)</button>
+            <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CM">CM (3r–4t)</button>
+            <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CS">CS (5è–6è)</button>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Sentit:</span>
+            <button type="button" class="filter-chip filter-sense-btn active" data-sense="all">Tots</button>
+            <button type="button" class="filter-chip filter-sense-btn" data-sense="numeric">Numèric</button>
+            <button type="button" class="filter-chip filter-sense-btn" data-sense="mesura">Mesura</button>
+            <button type="button" class="filter-chip filter-sense-btn" data-sense="espacial">Espacial</button>
+            <button type="button" class="filter-chip filter-sense-btn" data-sense="algebraic">Algebraic</button>
+            <button type="button" class="filter-chip filter-sense-btn" data-sense="estocastic">Estocàstic</button>
+          </div>
+          <div class="filter-group">
+            <span id="filterCount" class="xs muted tabular">12 de 12 materials</span>
+            <button id="filterResetBtn" type="button" class="btn btn-sm btn-soft hidden">Restableix</button>
+          </div>
+        </div>
+
+        <div id="catalogGrid" class="catalog-grid"></div>
+      </div>
+    </div>
+
+    <!-- Slide-over Teacher Guide Drawer (Programa Florence + NRICH Teacher Notes) -->
+    <div id="guideDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <aside id="guideSidebar" class="drawer-panel">
         <div class="guide-header">
           <div>
             <span class="guide-eyebrow">Guia docent · Florence &amp; NRICH</span>
             <h2 id="guideTitle" class="guide-title">Reglets de Cuisenaire</h2>
             <div class="xs muted" style="margin-top:3px;"><strong id="guideSense" style="color:var(--text);">Sentit numèric</strong> · <span id="guideCycles">CI · CM</span></div>
           </div>
-          <div class="toolbar-group" style="gap:4px;">
-            <button id="copyStudentLinkBtn" type="button" class="btn btn-sm btn-soft" title="Copia enllaç en Mode Alumnat per a Classroom o Moodle">🔗 Enllaç alumnat</button>
-            <button id="printGuideBtn" type="button" class="btn btn-sm btn-soft" title="Imprimeix o desa la fitxa docent en PDF">🖨️ PDF</button>
-          </div>
+          <button id="closeGuideDrawerBtn" type="button" class="btn btn-sm btn-soft" title="Tanca guia docent">✕</button>
+        </div>
+
+        <div class="toolbar-group" style="gap:6px;">
+          <button id="copyStudentLinkBtn" type="button" class="btn btn-sm btn-soft" title="Copia enllaç en Mode Alumnat per a Classroom o Moodle">🔗 Enllaç alumnat</button>
+          <button id="printGuideBtn" type="button" class="btn btn-sm btn-soft" title="Imprimeix o desa la fitxa docent en PDF">🖨️ Imprimeix fitxa PDF</button>
         </div>
 
         <!-- 5 Sub-tabs -->
@@ -2429,7 +2612,6 @@ html, body {
         <!-- Print-only LTHC & Journal synthesis -->
         <div id="printTaskSummary" class="print-only-summary"></div>
       </aside>
-
     </div>
 
     <!-- Side-by-Side Strategy Comparator Modal (Conversa matemàtica · Florence) -->
@@ -6014,8 +6196,7 @@ window.MatesLab = window.MatesLab || {};
 
 
 /* ==========================================================================
-   MatesLab — Controlador principal
-   Mode Alumnat/Docent · Filtres Curriculars · LTHC NRICH · Comparador Florence
+   MatesLab — Controlador principal (Disseny simplificat · Progressive Disclosure)
    ========================================================================== */
 
 window.MatesLab = window.MatesLab || {};
@@ -6023,15 +6204,26 @@ window.MatesLab = window.MatesLab || {};
 (function (ML) {
   "use strict";
 
-  const ALL_TABS = [
-    "reglets", "base10", "fraccions", "balanca",
-    "geopla", "rellotge", "euros", "recta",
-    "ampolla", "tangram", "copdull", "pitagorica"
+  const MATERIALS = [
+    { id: "reglets",    icon: "🧱", name: "Reglets de Cuisenaire" },
+    { id: "base10",     icon: "🧊", name: "Blocs Base 10" },
+    { id: "fraccions",  icon: "🍰", name: "Mur de Fraccions" },
+    { id: "balanca",    icon: "⚖️", name: "Balança d'Equivalències" },
+    { id: "geopla",     icon: "📐", name: "Geoplà" },
+    { id: "rellotge",   icon: "🕒", name: "Rellotge" },
+    { id: "euros",      icon: "💶", name: "Caixa d'Euros" },
+    { id: "recta",      icon: "📏", name: "Recta Numèrica" },
+    { id: "ampolla",    icon: "🧪", name: "Ampolla (Atzar)" },
+    { id: "tangram",    icon: "🧩", name: "Tangram" },
+    { id: "copdull",    icon: "👀", name: "A cop d'ull" },
+    { id: "pitagorica", icon: "🔢", name: "Taula Pitagòrica" }
   ];
 
+  const ALL_TABS = MATERIALS.map(m => m.id);
+
   ML.activeTab = "reglets";
-  ML.roleMode = "docent"; // "docent" | "alumnat"
-  ML.activityOpen = true;
+  ML.roleMode = "docent";
+  ML.activityDetailsOpen = false; // Collapsed by default for a calm workspace
   ML.activeGuideTab = "fonament";
   ML.filterCycle = "all";
   ML.filterSense = "all";
@@ -6058,7 +6250,7 @@ window.MatesLab = window.MatesLab || {};
     return ML.findings[tab] || [];
   };
 
-  /* -------------------- LocalStorage Persistence (Journal) -------------------- */
+  /* -------------------- LocalStorage Persistence -------------------- */
   function loadPersistedJournal() {
     try {
       const raw = localStorage.getItem("mateslab-journal-v1");
@@ -6086,9 +6278,8 @@ window.MatesLab = window.MatesLab || {};
     try { localStorage.setItem("mateslab-theme", theme); } catch (_) {}
     const btn = document.getElementById("themeToggleBtn");
     if (btn) {
-      btn.innerHTML = theme === "dark"
-        ? '<span aria-hidden="true">☀️</span><span>Mode clar</span>'
-        : '<span aria-hidden="true">🌙</span><span>Mode fosc</span>';
+      btn.innerHTML = theme === "dark" ? '<span aria-hidden="true">☀️</span>' : '<span aria-hidden="true">🌙</span>';
+      btn.title = theme === "dark" ? "Canvia a mode clar" : "Canvia a mode fosc";
     }
   }
 
@@ -6100,26 +6291,43 @@ window.MatesLab = window.MatesLab || {};
     else applyTheme("light");
   }
 
-  /* -------------------- Curricular Filters (Millora 5) -------------------- */
-  function applyCurricularFilters() {
+  /* -------------------- Visual Material Catalog Modal -------------------- */
+  function renderCatalogModal() {
+    const grid = document.getElementById("catalogGrid");
+    grid.innerHTML = "";
     let visibleCount = 0;
-    let firstVisible = null;
-    let activeIsVisible = false;
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      const tab = btn.dataset.tab;
-      const meta = ML.CATALOG[tab];
+    MATERIALS.forEach(m => {
+      const meta = ML.CATALOG[m.id];
+      const guide = ML.GUIDES[m.id];
       const matchCycle = ML.filterCycle === "all" || (meta && meta.cycles.includes(ML.filterCycle));
       const matchSense = ML.filterSense === "all" || (meta && meta.senses.includes(ML.filterSense));
-      const show = matchCycle && matchSense;
+      if (!matchCycle || !matchSense) return;
 
-      btn.classList.toggle("hidden", !show);
-      if (show) {
-        visibleCount += 1;
-        if (!firstVisible) firstVisible = tab;
-        if (tab === ML.activeTab) activeIsVisible = true;
-      }
+      visibleCount += 1;
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `catalog-card${m.id === ML.activeTab ? " active" : ""}`;
+      card.innerHTML = `
+        <div class="catalog-card-top">
+          <span class="catalog-card-title">
+            <span class="catalog-card-icon" aria-hidden="true">${m.icon}</span>
+            <span>${m.name}</span>
+          </span>
+          <span class="pill" style="font-size:11px;padding:2px 7px;">${guide.cycles}</span>
+        </div>
+        <div class="catalog-card-meta">${guide.sense}</div>
+      `;
+      card.onclick = () => {
+        ML.setTab(m.id);
+        document.getElementById("catalogModal").classList.add("hidden");
+      };
+      grid.appendChild(card);
     });
+
+    if (visibleCount === 0) {
+      grid.innerHTML = `<p class="small muted" style="grid-column:1/-1;text-align:center;padding:24px 0;">Cap material coincideix amb aquest filtre. Prem «Restableix» per veure'ls tots.</p>`;
+    }
 
     document.querySelectorAll(".filter-cycle-btn").forEach(b => {
       b.classList.toggle("active", b.dataset.cycle === ML.filterCycle);
@@ -6128,15 +6336,8 @@ window.MatesLab = window.MatesLab || {};
       b.classList.toggle("active", b.dataset.sense === ML.filterSense);
     });
 
-    const countEl = document.getElementById("filterCount");
-    countEl.textContent = `${visibleCount} de ${ALL_TABS.length} materials`;
-
-    const resetBtn = document.getElementById("filterResetBtn");
-    resetBtn.classList.toggle("hidden", ML.filterCycle === "all" && ML.filterSense === "all");
-
-    if (!activeIsVisible && firstVisible) {
-      ML.setTab(firstVisible);
-    }
+    document.getElementById("filterCount").textContent = `${visibleCount} de ${MATERIALS.length} materials`;
+    document.getElementById("filterResetBtn").classList.toggle("hidden", ML.filterCycle === "all" && ML.filterSense === "all");
   }
 
   /* -------------------- Role Mode (Alumnat vs Docent) -------------------- */
@@ -6146,22 +6347,14 @@ window.MatesLab = window.MatesLab || {};
 
     document.getElementById("roleStudentBtn").classList.toggle("active", !isDocent);
     document.getElementById("roleTeacherBtn").classList.toggle("active", isDocent);
+    document.getElementById("openGuideBtn").classList.toggle("hidden", !isDocent);
 
-    const sidebar = document.getElementById("guideSidebar");
-    const layout = document.getElementById("mainGrid");
-    sidebar.classList.toggle("hidden", !isDocent);
-    layout.classList.toggle("guide-hidden", !isDocent);
-
-    // Hide curricular filter bar in Student mode for cleaner classroom focus
-    document.getElementById("filterBar").classList.toggle("hidden", !isDocent);
-
-    if (!isDocent && !ML.activityOpen) {
-      ML.activityOpen = true;
-      ML.renderChallenges();
+    if (!isDocent) {
+      document.getElementById("guideDrawer").classList.add("hidden");
     }
   };
 
-  /* -------------------- Teacher Guide (5 Sub-tabs Florence + NRICH) -------------------- */
+  /* -------------------- Teacher Guide Drawer (5 Sub-tabs) -------------------- */
   ML.setGuideSubTab = function (sub) {
     ML.activeGuideTab = sub;
     document.querySelectorAll(".guide-tab-btn").forEach(btn => {
@@ -6171,6 +6364,14 @@ window.MatesLab = window.MatesLab || {};
       p.classList.toggle("hidden", p.dataset.guidePanel !== sub);
     });
   };
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
   function updatePrintSummary() {
     const task = ML.LTHC_TASKS[ML.activeTab];
@@ -6191,14 +6392,6 @@ window.MatesLab = window.MatesLab || {};
         </div>
       ` : ""}
     `;
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
   }
 
   ML.renderGuide = function () {
@@ -6236,7 +6429,7 @@ window.MatesLab = window.MatesLab || {};
     updatePrintSummary();
   };
 
-  /* -------------------- Strategy Capture & Side-by-Side Comparator (Millora 4) -------------------- */
+  /* -------------------- Strategy Capture & Side-by-Side Comparator -------------------- */
   function stripIds(node) {
     if (node.removeAttribute) node.removeAttribute("id");
     if (node.querySelectorAll) {
@@ -6253,12 +6446,9 @@ window.MatesLab = window.MatesLab || {};
     if (!source) return;
 
     const clone = stripIds(source.cloneNode(true));
-    let htmlMarkup = "";
-    if (meta.snapshotKind === "svg") {
-      htmlMarkup = clone.outerHTML;
-    } else {
-      htmlMarkup = `<div class="snap-html-scale">${clone.outerHTML}</div>`;
-    }
+    const htmlMarkup = meta.snapshotKind === "svg"
+      ? clone.outerHTML
+      : `<div class="snap-html-scale">${clone.outerHTML}</div>`;
 
     const list = ML.snapshots[tab];
     const summary = (task && task.capture()) || ML.GUIDES[tab].title;
@@ -6279,8 +6469,7 @@ window.MatesLab = window.MatesLab || {};
 
   function updateCompareButton() {
     const list = ML.snapshots[ML.activeTab] || [];
-    const btn = document.getElementById("openCompareBtn");
-    btn.textContent = `🪞 Posa en comú (${list.length})`;
+    document.getElementById("openCompareBtn").textContent = `🪞 Posa en comú (${list.length})`;
   }
 
   function renderCompareModal() {
@@ -6296,7 +6485,7 @@ window.MatesLab = window.MatesLab || {};
       grid.innerHTML = `
         <div class="subcard" style="text-align:center;padding:28px;">
           <p style="margin:0;font-weight:600;">Encara no hi ha cap estratègia capturada per a aquest material.</p>
-          <p class="xs muted" style="margin:6px 0 0;">Tanca aquesta finestra, construeix una estratègia al tauler i prem <strong>«📸 Captura estratègia»</strong> per comparar-les aquí costat per costat!</p>
+          <p class="xs muted" style="margin:6px 0 0;">Construeix una estratègia al tauler, obre «Més opcions» i prem <strong>«📸 Captura estratègia»</strong> per comparar-les aquí!</p>
         </div>
       `;
       return;
@@ -6384,16 +6573,15 @@ window.MatesLab = window.MatesLab || {};
     URL.revokeObjectURL(url);
   }
 
-  /* -------------------- LTHC Rich Tasks + Progressive Hints + Collector -------------------- */
+  /* -------------------- Collapsible LTHC Activity Ribbon -------------------- */
   ML.evaluateChallenge = function () {
-    if (!ML.activityOpen) return;
     const task = ML.LTHC_TASKS[ML.activeTab];
     if (!task) return;
     const tier = task.tiers[ML.activeTierIdx[ML.activeTab] || 0];
     const ok = tier.check();
     const badge = document.getElementById("challengeStatus");
     if (ok) {
-      badge.textContent = "✅ Objectiu assolit!";
+      badge.textContent = "✅ Assolit!";
       badge.className = "pill pill-success";
     } else {
       badge.textContent = "⏳ Explorant…";
@@ -6406,13 +6594,7 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("findingsCount").textContent = list.length;
     const tray = document.getElementById("findingsTray");
     tray.innerHTML = "";
-    if (list.length === 0) {
-      const empty = document.createElement("span");
-      empty.className = "xs muted";
-      empty.textContent = "Encara no has guardat cap solució. Prem «Guarda troballa» o «Captura estratègia» per comparar camins.";
-      tray.appendChild(empty);
-      return;
-    }
+    tray.classList.toggle("hidden", list.length === 0);
     list.forEach((text, idx) => {
       const chip = document.createElement("span");
       chip.className = "finding-chip pop-in";
@@ -6455,20 +6637,20 @@ window.MatesLab = window.MatesLab || {};
   }
 
   ML.renderChallenges = function () {
-    const panel = document.getElementById("challengePanel");
-    panel.classList.toggle("hidden", !ML.activityOpen);
-    document.getElementById("toggleChallengeBtn").innerHTML = ML.activityOpen
-      ? '<span aria-hidden="true">🎯</span><span>Amaga activitat</span>'
-      : '<span aria-hidden="true">🎯</span><span>Activitat rica</span>';
-
-    if (!ML.activityOpen) return;
-
     const task = ML.LTHC_TASKS[ML.activeTab];
     const idx = ML.activeTierIdx[ML.activeTab] || 0;
     const tier = task.tiers[idx];
 
+    document.getElementById("taskStarBadge").textContent = tier.stars;
     document.getElementById("taskTitle").textContent = task.title;
     document.getElementById("taskCycle").textContent = task.cycle;
+    document.getElementById("challengePrompt").textContent = tier.prompt;
+
+    const det = document.getElementById("activityDetails");
+    det.classList.toggle("hidden", !ML.activityDetailsOpen);
+    const tBtn = document.getElementById("toggleActivityDetailsBtn");
+    tBtn.textContent = ML.activityDetailsOpen ? "Menys ▴" : "Més opcions ▾";
+    tBtn.setAttribute("aria-expanded", String(ML.activityDetailsOpen));
 
     const sel = document.getElementById("challengeSelector");
     sel.innerHTML = "";
@@ -6485,13 +6667,11 @@ window.MatesLab = window.MatesLab || {};
       sel.appendChild(b);
     });
 
-    document.getElementById("challengePrompt").textContent = tier.prompt;
     renderHints(tier);
     renderFindings();
     updateCompareButton();
 
-    const jBox = document.getElementById("journalBox");
-    jBox.classList.toggle("hidden", !ML.journalOpen);
+    document.getElementById("journalBox").classList.toggle("hidden", !ML.journalOpen);
     document.getElementById("journalBefore").value = ML.journal[ML.activeTab].before;
     document.getElementById("journalAfter").value = ML.journal[ML.activeTab].after;
 
@@ -6505,11 +6685,9 @@ window.MatesLab = window.MatesLab || {};
     const target = document.getElementById(`panel-${tab}`);
     if (target) target.classList.remove("hidden");
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      const active = btn.dataset.tab === tab;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
+    const mat = MATERIALS.find(m => m.id === tab) || MATERIALS[0];
+    document.getElementById("currentMaterialIcon").textContent = mat.icon;
+    document.getElementById("currentMaterialName").textContent = mat.name;
 
     if (history.replaceState) {
       history.replaceState(null, "", `${window.location.search}#${tab}`);
@@ -6532,27 +6710,41 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("roleStudentBtn").addEventListener("click", () => ML.setRoleMode("alumnat"));
     document.getElementById("roleTeacherBtn").addEventListener("click", () => ML.setRoleMode("docent"));
 
-    // Curricular filter bindings
+    // Material Catalog Modal
+    document.getElementById("openCatalogBtn").addEventListener("click", () => {
+      renderCatalogModal();
+      document.getElementById("catalogModal").classList.remove("hidden");
+    });
+    document.getElementById("closeCatalogBtn").addEventListener("click", () => {
+      document.getElementById("catalogModal").classList.add("hidden");
+    });
+    document.getElementById("catalogModal").addEventListener("click", e => {
+      if (e.target.id === "catalogModal") document.getElementById("catalogModal").classList.add("hidden");
+    });
+
+    // Curricular filter buttons inside Catalog Modal
     document.querySelectorAll(".filter-cycle-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        ML.filterCycle = btn.dataset.cycle;
-        applyCurricularFilters();
-      });
+      btn.addEventListener("click", () => { ML.filterCycle = btn.dataset.cycle; renderCatalogModal(); });
     });
     document.querySelectorAll(".filter-sense-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        ML.filterSense = btn.dataset.sense;
-        applyCurricularFilters();
-      });
+      btn.addEventListener("click", () => { ML.filterSense = btn.dataset.sense; renderCatalogModal(); });
     });
     document.getElementById("filterResetBtn").addEventListener("click", () => {
       ML.filterCycle = "all";
       ML.filterSense = "all";
-      applyCurricularFilters();
+      renderCatalogModal();
     });
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => ML.setTab(btn.dataset.tab));
+    // Slide-over Teacher Guide Drawer
+    document.getElementById("openGuideBtn").addEventListener("click", () => {
+      ML.renderGuide();
+      document.getElementById("guideDrawer").classList.remove("hidden");
+    });
+    document.getElementById("closeGuideDrawerBtn").addEventListener("click", () => {
+      document.getElementById("guideDrawer").classList.add("hidden");
+    });
+    document.getElementById("guideDrawer").addEventListener("click", e => {
+      if (e.target.id === "guideDrawer") document.getElementById("guideDrawer").classList.add("hidden");
     });
 
     document.querySelectorAll(".guide-tab-btn").forEach(btn => {
@@ -6564,7 +6756,6 @@ window.MatesLab = window.MatesLab || {};
       window.print();
     });
 
-    // Share clean Student Mode link (Moodle / Classroom)
     document.getElementById("copyStudentLinkBtn").addEventListener("click", () => {
       const base = window.location.href.split("?")[0].split("#")[0];
       const url = `${base}?mode=alumnat#${ML.activeTab}`;
@@ -6582,12 +6773,9 @@ window.MatesLab = window.MatesLab || {};
       }
     });
 
-    document.getElementById("toggleChallengeBtn").addEventListener("click", () => {
-      ML.activityOpen = !ML.activityOpen;
-      ML.renderChallenges();
-    });
-    document.getElementById("closeChallengeBtn").addEventListener("click", () => {
-      ML.activityOpen = false;
+    // Collapsible Activity Ribbon Details
+    document.getElementById("toggleActivityDetailsBtn").addEventListener("click", () => {
+      ML.activityDetailsOpen = !ML.activityDetailsOpen;
       ML.renderChallenges();
     });
 
@@ -6613,7 +6801,7 @@ window.MatesLab = window.MatesLab || {};
       }
     });
 
-    // Strategy Capture & Comparator modal bindings
+    // Strategy Comparator Modal
     document.getElementById("captureStrategyBtn").addEventListener("click", captureBoardStrategy);
     document.getElementById("openCompareBtn").addEventListener("click", () => {
       renderCompareModal();
@@ -6641,7 +6829,6 @@ window.MatesLab = window.MatesLab || {};
       ML.journalOpen = !ML.journalOpen;
       document.getElementById("journalBox").classList.toggle("hidden", !ML.journalOpen);
     });
-
     document.getElementById("journalBefore").addEventListener("input", e => {
       ML.journal[ML.activeTab].before = e.target.value;
       savePersistedJournal();
@@ -6651,6 +6838,15 @@ window.MatesLab = window.MatesLab || {};
       ML.journal[ML.activeTab].after = e.target.value;
       savePersistedJournal();
       updatePrintSummary();
+    });
+
+    // Escape closes any open modal/drawer cleanly
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        document.getElementById("catalogModal").classList.add("hidden");
+        document.getElementById("guideDrawer").classList.add("hidden");
+        document.getElementById("compareModal").classList.add("hidden");
+      }
     });
 
     // Init all 12 manipulative modules
@@ -6667,11 +6863,9 @@ window.MatesLab = window.MatesLab || {};
     ML.copdull.init();
     ML.pitagorica.init();
 
-    // Support URL params ?mode=alumnat and hash #tab
     const params = new URLSearchParams(window.location.search);
     ML.setRoleMode(params.get("mode") === "alumnat" ? "alumnat" : "docent");
     ML.setGuideSubTab("fonament");
-    applyCurricularFilters();
 
     const hashTab = (window.location.hash || "").replace("#", "");
     ML.setTab(ALL_TABS.includes(hashTab) ? hashTab : "reglets");
