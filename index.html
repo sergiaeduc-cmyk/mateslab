@@ -1297,6 +1297,345 @@ html, body {
   }
 }
 
+/* ==========================================================================
+   Modules 9-12: Ampolla, Tangram, A cop d'ull i Taula Pitagòrica
+   ========================================================================== */
+
+.amp-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (min-width: 768px) {
+  .amp-layout { grid-template-columns: 220px 1fr; }
+}
+
+.amp-bottle-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+@keyframes bottleShake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-10deg); }
+  45% { transform: rotate(10deg); }
+  70% { transform: rotate(-6deg); }
+}
+.bottle-shake { animation: bottleShake 320ms ease-in-out; transform-origin: center; }
+
+.amp-freq-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.amp-bar-bg {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  overflow: hidden;
+}
+
+.amp-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 260ms ease;
+}
+
+.amp-hyp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.amp-hyp-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+/* Tangram */
+.tan-board-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.tan-select {
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+}
+
+/* A cop d'ull */
+.cop-board-wrap {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  padding: 8px;
+}
+
+.text-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.text-input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* Taula Pitagòrica */
+.pit-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pit-table {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: separate;
+  border-spacing: 3px;
+  table-layout: fixed;
+}
+
+.pit-head {
+  height: 36px;
+  border-radius: 6px;
+  background: var(--surface-muted);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms ease;
+}
+.pit-head:hover { background: var(--border-strong); }
+.pit-corner { background: var(--primary); color: var(--primary-fg); cursor: default; }
+.pit-corner:hover { background: var(--primary); }
+.pit-axis-hl { background: var(--primary); color: var(--primary-fg); }
+
+.pit-cell {
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 80ms ease, background-color 120ms ease;
+}
+.pit-cell:hover { transform: scale(1.06); }
+.pit-sel { outline: 2.5px solid var(--text); outline-offset: -2px; font-weight: 800; }
+.pit-mirror { outline: 2px dashed var(--primary); outline-offset: -2px; }
+
+/* ==========================================================================
+   Millora 4 & 5: Filtres Curriculars i Comparador d'Estratègies (Posa en comú)
+   ========================================================================== */
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.filter-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.filter-chip:hover {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+}
+
+.filter-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
+  font-weight: 600;
+}
+
+/* Strategy Comparator Modal (Conversa matemàtica · Posa en comú) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 1040px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 768px) {
+  .compare-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+}
+
+.snap-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.snap-preview {
+  width: 100%;
+  min-height: 165px;
+  max-height: 220px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.snap-preview svg {
+  max-width: 100%;
+  max-height: 190px;
+  width: auto !important;
+  height: auto !important;
+}
+
+.snap-html-scale {
+  width: 100%;
+  transform-origin: top left;
+  font-size: 11px;
+}
+
+.snap-html-scale .rod-canvas {
+  min-width: 0 !important;
+  width: 608px;
+  height: 300px;
+  transform: scale(0.46);
+  transform-origin: top left;
+  margin-bottom: -150px;
+}
+
+.snap-html-scale .pit-table {
+  min-width: 0 !important;
+  font-size: 10px;
+}
+.snap-html-scale .pit-head,
+.snap-html-scale .pit-cell {
+  height: 18px;
+  font-size: 9px;
+}
+
+.snap-label-input {
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.print-only-summary { display: none; }
+
+@media print {
+  .filter-bar, .modal-backdrop { display: none !important; }
+  .print-only-summary {
+    display: block !important;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #cccccc;
+  }
+}
+
+
+
 
 </style>
 </head>
@@ -1331,6 +1670,30 @@ html, body {
       </div>
     </header>
 
+    <!-- Curricular Filter Bar (Cicle i Sentit Matemàtic · Escola de Mestres) -->
+    <section id="filterBar" class="filter-bar" aria-label="Filtres curriculars">
+      <div class="filter-group">
+        <span class="filter-label">Cicle:</span>
+        <button type="button" class="filter-chip filter-cycle-btn active" data-cycle="all">Tots</button>
+        <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CI">CI (1r–2n)</button>
+        <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CM">CM (3r–4t)</button>
+        <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CS">CS (5è–6è)</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Sentit:</span>
+        <button type="button" class="filter-chip filter-sense-btn active" data-sense="all">Tots</button>
+        <button type="button" class="filter-chip filter-sense-btn" data-sense="numeric">Numèric</button>
+        <button type="button" class="filter-chip filter-sense-btn" data-sense="mesura">Mesura</button>
+        <button type="button" class="filter-chip filter-sense-btn" data-sense="espacial">Espacial</button>
+        <button type="button" class="filter-chip filter-sense-btn" data-sense="algebraic">Algebraic</button>
+        <button type="button" class="filter-chip filter-sense-btn" data-sense="estocastic">Estocàstic</button>
+      </div>
+      <div class="filter-group">
+        <span id="filterCount" class="xs muted tabular">12 de 12 materials</span>
+        <button id="filterResetBtn" type="button" class="btn btn-sm btn-soft hidden">Restableix</button>
+      </div>
+    </section>
+
     <!-- Navigation Tabs -->
     <nav aria-label="Materials manipulatius" class="tabs-nav" role="tablist">
       <button data-tab="reglets" role="tab" class="tab-btn active"><span aria-hidden="true">🧱</span> Reglets de Cuisenaire</button>
@@ -1341,6 +1704,10 @@ html, body {
       <button data-tab="rellotge" role="tab" class="tab-btn"><span aria-hidden="true">🕒</span> Rellotge</button>
       <button data-tab="euros" role="tab" class="tab-btn"><span aria-hidden="true">💶</span> Caixa d'Euros</button>
       <button data-tab="recta" role="tab" class="tab-btn"><span aria-hidden="true">📏</span> Recta Numèrica</button>
+      <button data-tab="ampolla" role="tab" class="tab-btn"><span aria-hidden="true">🧪</span> Ampolla (Atzar)</button>
+      <button data-tab="tangram" role="tab" class="tab-btn"><span aria-hidden="true">🧩</span> Tangram</button>
+      <button data-tab="copdull" role="tab" class="tab-btn"><span aria-hidden="true">👀</span> A cop d'ull</button>
+      <button data-tab="pitagorica" role="tab" class="tab-btn"><span aria-hidden="true">🔢</span> Taula Pitagòrica</button>
     </nav>
 
     <!-- NRICH + Florence Rich Task Panel (Low Threshold, High Ceiling) -->
@@ -1368,14 +1735,16 @@ html, body {
 
       <div id="challengeHintBox" class="hint-box hidden"></div>
 
-      <!-- Multiple Solutions Collector -->
+      <!-- Multiple Solutions Collector + Visual Strategy Capture -->
       <div class="collector-bar">
         <div class="row-between">
           <div class="toolbar-group">
             <button id="saveFindingBtn" type="button" class="btn btn-sm btn-primary">📌 Guarda troballa</button>
-            <span class="xs muted">Solucions recollides: <strong id="findingsCount" class="tabular" style="color:var(--text);">0</strong></span>
+            <button id="captureStrategyBtn" type="button" class="btn btn-sm">📸 Captura estratègia</button>
+            <button id="openCompareBtn" type="button" class="btn btn-sm btn-soft">🪞 Posa en comú (0)</button>
+            <span class="xs muted">Troballes: <strong id="findingsCount" class="tabular" style="color:var(--text);">0</strong></span>
           </div>
-          <span class="xs muted">Recull diverses estratègies per comparar-les i buscar regularitats.</span>
+          <span class="xs muted">Captura 2 o 3 estratègies per comparar-les en gran grup.</span>
         </div>
         <div id="findingsTray" class="chips-wrap"></div>
       </div>
@@ -1812,6 +2181,157 @@ html, body {
           </div>
         </section>
 
+        <!-- ==================== 9. AMPOLLA (ATZAR · FLORENCE) ==================== -->
+        <section id="panel-ampolla" class="tab-panel card stack hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="segmented">
+                <button id="ampPhase1Btn" type="button" class="active">Fase 1 (5 boles · 2 colors)</button>
+                <button id="ampPhase2Btn" type="button">Fase 2 (10 boles · 4 colors)</button>
+              </div>
+              <label class="check-label"><input id="ampShowRel" type="checkbox" checked /> Freqüències relatives (%)</label>
+            </div>
+            <div class="toolbar-group">
+              <button id="ampNewBottleBtn" type="button" class="btn btn-sm btn-soft">🔀 Nova ampolla oculta</button>
+              <button id="ampRevealBtn" type="button" class="btn btn-sm">🔓 Obre ampolla (tancament)</button>
+            </div>
+          </div>
+
+          <div class="amp-layout">
+            <!-- Opaque SVG Bottle -->
+            <div class="subcard amp-bottle-card">
+              <svg id="ampBottleSvg" viewBox="0 0 180 210" style="width:155px;height:auto;display:block;" role="img" aria-label="Ampolla opaca d'experiment aleatori">
+                <!-- Bottle cap / neck window -->
+                <rect x="68" y="10" width="44" height="36" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2.5" />
+                <circle id="ampNeckBall" cx="90" cy="28" r="11" fill="var(--border-strong)" opacity="0.35" />
+                <!-- Opaque bottle body -->
+                <path d="M68 46 L42 74 Q32 84 32 102 L32 184 Q32 198 46 198 L134 198 Q148 198 148 184 L148 102 Q148 84 138 74 L112 46 Z"
+                  fill="var(--surface-muted)" stroke="var(--border-strong)" stroke-width="2.5" />
+                <g id="ampInteriorGroup"></g>
+              </svg>
+              <div id="ampLastColor" class="xs" style="font-weight:700;">Agita l'ampolla per començar</div>
+              <div id="ampMetaInfo" class="xs muted">5 boles ocultes · 2 colors</div>
+              <div class="toolbar-group" style="justify-content:center;gap:6px;">
+                <button id="ampDraw1Btn" type="button" class="btn btn-sm btn-primary">Agita (1)</button>
+                <button id="ampDraw10Btn" type="button" class="btn btn-sm btn-soft">+10</button>
+                <button id="ampDraw50Btn" type="button" class="btn btn-sm btn-soft">+50</button>
+              </div>
+              <div class="xs muted">Total tirades: <strong id="ampTotalDraws" class="mono tabular" style="color:var(--text);">0</strong></div>
+            </div>
+
+            <!-- Frequencies & Hypothesis -->
+            <div class="stack">
+              <div class="subcard stack" style="gap:10px;">
+                <div class="row-between">
+                  <strong class="small">📊 Registre d'observacions</strong>
+                  <span class="xs muted">Dades recollides a l'experiment</span>
+                </div>
+                <div id="ampFreqTable" class="stack" style="gap:10px;"></div>
+              </div>
+
+              <div class="subcard stack" style="gap:10px;">
+                <div class="row-between">
+                  <strong class="small">🧠 La meva hipòtesi sobre l'ampolla</strong>
+                  <span id="ampHypStatus" class="pill">Suma 5/5 boles</span>
+                </div>
+                <div id="ampHypControls" class="amp-hyp-grid"></div>
+                <div id="ampRevealResult" class="hint-box hidden"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 10. TANGRAM (FLORENCE) ==================== -->
+        <section id="panel-tangram" class="tab-panel card stack hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="xs muted" for="tanSilhouette">Silueta:</label>
+              <select id="tanSilhouette" class="tan-select"></select>
+              <label class="check-label"><input id="tanShowAreas" type="checkbox" checked /> Àrees en Tp</label>
+            </div>
+            <div class="toolbar-group">
+              <button id="tanRotLeftBtn" type="button" class="btn btn-sm">↺ −45°</button>
+              <button id="tanRotRightBtn" type="button" class="btn btn-sm">↻ +45°</button>
+              <button id="tanFlipBtn" type="button" class="btn btn-sm">⇄ Volteja</button>
+              <button id="tanPresetSq" type="button" class="btn btn-sm btn-soft">Quadrat</button>
+              <button id="tanPresetHouse" type="button" class="btn btn-sm btn-soft">Casa</button>
+              <button id="tanPresetSpread" type="button" class="btn btn-sm">Dispersa</button>
+            </div>
+          </div>
+
+          <div class="tan-board-wrap">
+            <svg id="tanSvg" viewBox="0 0 540 320" style="width:100%;min-width:480px;height:auto;display:block;touch-action:none;user-select:none;" role="img" aria-label="Tauler interactiu de Tangram de 7 peces"></svg>
+          </div>
+
+          <div class="row-between xs">
+            <span id="tanSelName" style="font-weight:600;">Triangle gran 1 (Tg) · Àrea = 4 Tp</span>
+            <span class="muted">Àrea total de les 7 peces = <strong>16 Tp</strong> (1 quadrat gran)</span>
+          </div>
+        </section>
+
+        <!-- ==================== 11. A COP D'ULL (FLORENCE) ==================== -->
+        <section id="panel-copdull" class="tab-panel card stack hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button id="copFlashBtn" type="button" class="btn btn-sm btn-primary">⚡ Mostra a cop d'ull!</button>
+              <select id="copDurationSel" class="tan-select" aria-label="Temps d'exposició">
+                <option value="2">2 segons</option>
+                <option value="3" selected>3 segons</option>
+                <option value="5">5 segons</option>
+                <option value="0">Sempre visible</option>
+              </select>
+              <button id="copRevealBtn" type="button" class="btn btn-sm btn-soft">🙈 Amaga imatge</button>
+            </div>
+            <div class="toolbar-group">
+              <span class="xs muted">Pinzell grups:</span>
+              <div id="copColorPicker" class="toolbar-group" style="gap:6px;"></div>
+              <button id="copResetPaintBtn" type="button" class="btn btn-sm">Neteja colors</button>
+            </div>
+          </div>
+
+          <div id="copPatternBtns" class="toolbar-group" style="gap:6px;"></div>
+
+          <div class="cop-board-wrap">
+            <svg id="copSvg" viewBox="0 0 440 280" style="width:100%;height:auto;display:block;user-select:none;" role="img" aria-label="Disposició visual de punts A cop d'ull"></svg>
+          </div>
+
+          <div class="subcard stack" style="gap:8px;">
+            <div id="copGroupSummary" class="xs" style="font-weight:600;">Clica els punts per pintar la teva manera de veure'ls.</div>
+            <div class="toolbar-group">
+              <label for="copExprInput" class="xs muted" style="font-weight:600;">Expressió de com ho veig:</label>
+              <input id="copExprInput" type="text" class="text-input" placeholder="Ex. 4×3 = 12   o   4×4 − 4 = 12" />
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 12. TAULA PITAGÒRICA (FLORENCE + NRICH) ==================== -->
+        <section id="panel-pitagorica" class="tab-panel card stack hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <span class="xs muted">Pinzell:</span>
+              <div id="pitColorPicker" class="toolbar-group" style="gap:6px;"></div>
+              <label class="check-label"><input id="pitHideProds" type="checkbox" /> Amaga productes (taula buida)</label>
+            </div>
+            <div class="toolbar-group">
+              <button id="pitPresetSq" type="button" class="btn btn-sm btn-soft">Diagonal (n²)</button>
+              <button id="pitPresetSym" type="button" class="btn btn-sm btn-soft">Simetria</button>
+              <button id="pitPresetEvens" type="button" class="btn btn-sm btn-soft">Parells / Senars</button>
+              <button id="pitPresetM3" type="button" class="btn btn-sm btn-soft">Múltiples de 3</button>
+              <button id="pitClearBtn" type="button" class="btn btn-sm">Neteja</button>
+            </div>
+          </div>
+
+          <div class="subcard row-between xs">
+            <span id="pitInfo"><strong>3 × 4 = 12</strong> · Simètric commutatiu: <strong>4 × 3</strong></span>
+            <span class="muted">Caselles pintades: <strong id="pitPaintedCount" class="tabular" style="color:var(--text);">0</strong></span>
+          </div>
+
+          <div class="pit-wrap">
+            <table id="pitTable" class="pit-table" aria-label="Taula pitagòrica interactiva del 1 al 10"></table>
+          </div>
+          <p class="xs muted" style="margin:0;">Clica qualsevol casella per pintar-la (o revelar-la en mode taula buida). Clica els números de la fila o columna blava per pintar tota la taula d'un nombre.</p>
+        </section>
+
       </main>
 
       <!-- Didactic Guide Sidebar (Programa Florence + NRICH Teacher Notes) -->
@@ -1822,7 +2342,10 @@ html, body {
             <h2 id="guideTitle" class="guide-title">Reglets de Cuisenaire</h2>
             <div class="xs muted" style="margin-top:3px;"><strong id="guideSense" style="color:var(--text);">Sentit numèric</strong> · <span id="guideCycles">CI · CM</span></div>
           </div>
-          <button id="printGuideBtn" type="button" class="btn btn-sm btn-soft" title="Imprimeix o desa la fitxa docent en PDF">🖨️ PDF</button>
+          <div class="toolbar-group" style="gap:4px;">
+            <button id="copyStudentLinkBtn" type="button" class="btn btn-sm btn-soft" title="Copia enllaç en Mode Alumnat per a Classroom o Moodle">🔗 Enllaç alumnat</button>
+            <button id="printGuideBtn" type="button" class="btn btn-sm btn-soft" title="Imprimeix o desa la fitxa docent en PDF">🖨️ PDF</button>
+          </div>
         </div>
 
         <!-- 5 Sub-tabs -->
@@ -1902,8 +2425,39 @@ html, body {
             <p id="guideExtension"></p>
           </div>
         </div>
+
+        <!-- Print-only LTHC & Journal synthesis -->
+        <div id="printTaskSummary" class="print-only-summary"></div>
       </aside>
 
+    </div>
+
+    <!-- Side-by-Side Strategy Comparator Modal (Conversa matemàtica · Florence) -->
+    <div id="compareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+      <div class="modal-sheet">
+        <div class="row-between" style="padding-bottom:12px;border-bottom:1px solid var(--border);">
+          <div>
+            <span class="guide-eyebrow">Conversa matemàtica · Programa Florence</span>
+            <h2 id="compareModalTitle" style="margin:2px 0 0;font-size:18px;font-weight:750;">Posa en comú d'estratègies</h2>
+          </div>
+          <div class="toolbar-group">
+            <button id="exportConvBtn" type="button" class="btn btn-sm btn-primary">📥 Exporta resum (.txt)</button>
+            <button id="clearSnapsBtn" type="button" class="btn btn-sm btn-danger">Neteja captures</button>
+            <button id="closeCompareBtn" type="button" class="btn btn-sm btn-soft">Tanca ✕</button>
+          </div>
+        </div>
+
+        <p class="xs muted" style="margin:0;">
+          Compara costat per costat les diferents estratègies de l'aula. Pots posar el nom de cada alumne o grup a les etiquetes i redactar la conclusió conjunta a sota.
+        </p>
+
+        <div id="compareGrid" class="compare-grid"></div>
+
+        <div class="journal-field" style="padding-top:10px;border-top:1px solid var(--border);">
+          <label for="classConclusionInput">🏛️ Conclusió del grup classe (Institucionalització — què hem après avui?)</label>
+          <textarea id="classConclusionInput" placeholder="Escriu aquí la síntesi acordada amb la classe després de comparar les estratègies…"></textarea>
+        </div>
+      </div>
     </div>
 
     <footer class="site-footer">
@@ -1955,6 +2509,24 @@ window.MatesLab = window.MatesLab || {};
       }
     }
     return parts.join(" ");
+  };
+
+  /* ========================================================================
+     CATÀLEG CURRICULAR (Filtres per Cicle i Sentit Matemàtic · Catalunya)
+     ======================================================================== */
+  ML.CATALOG = {
+    reglets:    { cycles: ["CI", "CM", "CS"], senses: ["numeric", "algebraic"], snapshotSel: "#rodBoard", snapshotKind: "html" },
+    base10:     { cycles: ["CI", "CM", "CS"], senses: ["numeric"],              snapshotSel: "#panel-base10 .b10-mat", snapshotKind: "html" },
+    fraccions:  { cycles: ["CM", "CS"],       senses: ["numeric", "mesura"],    snapshotSel: "#panel-fraccions .subcard", snapshotKind: "html" },
+    balanca:    { cycles: ["CI", "CM", "CS"], senses: ["algebraic", "numeric"], snapshotSel: "#balSvg", snapshotKind: "svg" },
+    geopla:     { cycles: ["CI", "CM", "CS"], senses: ["espacial", "mesura"],   snapshotSel: "#geoSvg", snapshotKind: "svg" },
+    rellotge:   { cycles: ["CI", "CM"],       senses: ["mesura", "numeric"],    snapshotSel: "#clkSvg", snapshotKind: "svg" },
+    euros:      { cycles: ["CI", "CM", "CS"], senses: ["numeric", "mesura"],    snapshotSel: "#panel-euros .euro-counter-area", snapshotKind: "html" },
+    recta:      { cycles: ["CI", "CM", "CS"], senses: ["numeric"],              snapshotSel: "#nlSvg", snapshotKind: "svg" },
+    ampolla:    { cycles: ["CM", "CS"],       senses: ["estocastic"],           snapshotSel: "#ampFreqTable", snapshotKind: "html" },
+    tangram:    { cycles: ["CI", "CM", "CS"], senses: ["espacial", "mesura"],   snapshotSel: "#tanSvg", snapshotKind: "svg" },
+    copdull:    { cycles: ["CI", "CM", "CS"], senses: ["numeric", "algebraic"], snapshotSel: "#copSvg", snapshotKind: "svg" },
+    pitagorica: { cycles: ["CM", "CS"],       senses: ["numeric", "algebraic"], snapshotSel: "#pitTable", snapshotKind: "html" }
   };
 
   /* ========================================================================
@@ -2215,6 +2787,134 @@ window.MatesLab = window.MatesLab || {};
       misconception: "Comptar les marques (incloent el punt de sortida) en lloc dels intervals/salts, i aplicar l'ordre dels naturals als negatius (pensar que -7 > -2).",
       dua: "Els arcs de colors (blau positiu, ambre negatiu) i l'equació dinàmica vinculen la representació visual del moviment amb l'expressió simbòlica.",
       extension: "«Com pots sumar +9 en la recta 0–100 fent només 2 salts si no tens el botó +9? I com ho faries per sumar +19 o +28?»"
+    },
+
+    ampolla: {
+      title: "Què s'amaga dins l'ampolla? (Atzar)",
+      cycles: "CM · CS",
+      sense: "Sentit estocàstic (Atzar i estadística)",
+      competencies: ["CE1 · Modelitzar", "CE3 · Conjectures", "CE6 · Hipòtesis fonamentades"],
+      foundation: "Aquesta situació oficial del Programa Florence introdueix la inferència estadística i la Llei dels Grans Nombres a primària. A diferència del càlcul clàssic de Laplace (on coneixem la població i predim el resultat), aquí treballem el camí invers: a partir d'una mostra d'observacions (freqüències absolutes i relatives en fracció, decimal i %), inferim la composició oculta de l'ampolla. El valor matemàtic no és «encertar per sort», sinó argumentar la coherència entre dades i hipòtesi.",
+      progression: {
+        ci: "Vocabulari de l'atzar (segur, possible, impossible, més probable que…) en experiments senzills de 2 colors.",
+        cm: "Fase 1 (5 boles, 2 colors): recollida sistemàtica de dades, freqüències absolutes, gràfics de barres i formulació de primeres hipòtesis revisables.",
+        cs: "Fase 2 (10 boles, 4 colors): pas de freqüències absolutes a relatives (fracció/decimal/%), càlcul de freqüències esperades i anàlisi de l'estabilitat mostral (10 vs. 50 vs. 200 tirades)."
+      },
+      sessionFlow: {
+        q0: "Qüestió inicial (Q0): «Quantes boles de cada color creieu que s'amaguen dins d'aquesta ampolla opaca? Com podem esbrinar-ho sense obrir-la?»",
+        exploration: "Comenceu amb 10 tirades (hipòtesi inicial a «Abans pensava») i amplieu progressivament a 50 i 100 tirades observant com s'estabilitzen les barres.",
+        conversation: "Contrasta hipòtesis diferents de l'aula: «Amb 10 tirades podem estar segurs? I amb 100? Per què el grup A i el grup B tenen dades lleugerament diferents per a la mateixa ampolla?»",
+        institutionalization: "En experiments aleatoris, augmentar el nombre de proves fa que la freqüència relativa s'apropi a la probabilitat real, però la incertesa mai desapareix del tot."
+      },
+      questions: [
+        "Si en 50 tirades han sortit 39 boles grogues i 11 verdes (d'un total de 5 boles), quina composició és més coherent?",
+        "Per què és important NO obrir l'ampolla massa aviat durant la investigació?",
+        "Si un color no ha sortit en les primeres 10 tirades, podem assegurar que NO n'hi ha cap a l'ampolla?"
+      ],
+      variables: [
+        { name: "Fase 1 (b=5, c=2) vs. Fase 2 (b=10, c=4)", effect: "Augmenta la complexitat de la inferència i fa imprescindible passar de freqüències absolutes a relatives." },
+        { name: "Mida de la mostra (+1, +10, +50 tirades)", effect: "Fa tangible la variabilitat en mostres petites i la convergència (Llei dels Grans Nombres) en mostres grans." },
+        { name: "Mostrar / amagar freqüències relatives (%)", effect: "Adapta la mateixa ampolla de Cicle Mitjà (recompte absolut) a Cicle Superior (proporcionalitat i percentatges)." }
+      ],
+      misconception: "Fal·làcia del jugador («com que han sortit moltes grogues seguides, ara toca que surti verda») i creure que una mostra petita de 10 tirades ja reflecteix exactament la proporció real.",
+      dua: "Les barres proporcionals dinàmiques permeten estimar visualment la proporció abans de dominar els càlculs de percentatges.",
+      extension: "«Si l'ampolla tingués 100 boles, quantes tirades creus que necessitaries per encertar la composició amb un marge d'error petit? Fes la prova i compara!»"
+    },
+
+    tangram: {
+      title: "Tangram (Superfície i Perímetre)",
+      cycles: "CI · CM · CS",
+      sense: "Sentit espacial i de la mesura",
+      competencies: ["CE2 · Resoldre problemes", "CE3 · Conjectures", "CE5 · Connexions"],
+      foundation: "Basat en la Guia Didàctica del Programa Florence de Tangram, aquest recurs articula la geometria de transformacions (translacions, girs de 45° i reflexions/simetries del romboide) amb la mesura de superfícies per equivalència. Prenent el triangle petit (Tp) com a unitat d'àrea, totes les peces tenen àrees enteres exactes (Tp=1, Q=2, Tm=2, R=2, Tg=4; Total=16 Tp = 1), permetent treballar fraccions (1/16, 1/8, 1/4) i demostrar la conservació de l'àrea davant el canvi de perímetre.",
+      progression: {
+        ci: "Nivell 0–1 de Van Hiele: composició lliure de siluetes, reconeixement de triangles, quadrat i romboide i descoberta que 2 Tp formen 1 Q o 1 Tm.",
+        cm: "Nivell 1–2 de Van Hiele: mesura de superfícies en unitats Tp, comprovació que figures amb les mateixes peces tenen igual àrea però perímetres diferents.",
+        cs: "Nivell 2–3 de Van Hiele: relacions fraccionàries exactes respecte al quadrat gran (Tg = 1/4, Q = 1/8, Tp = 1/16), similitud i càlcul de perímetres amb √2."
+      },
+      sessionFlow: {
+        q0: "Qüestió inicial (Q0): «Si construïm un quadrat gran i després una casa o un triangle fent servir les mateixes 7 peces del Tangram, quina figura té més superfície? I més perímetre?»",
+        exploration: "L'alumnat manipula les peces (arrossegar, girar 45° i voltejar el romboide) per comprovar equivalències internes (ex. cobrir un Tg amb altres peces) i construir siluetes.",
+        conversation: "Posa en comú: «Com sabem que el quadrat (Q), el romboide (R) i el triangle mitjà (Tm) tenen EXACTAMENT la mateixa àrea tot i tenir formes diferents?»",
+        institutionalization: "Dues figures equidescomposables tenen sempre la mateixa àrea (principi de conservació), però el seu perímetre depèn de quins costats queden a l'interior o al contorn."
+      },
+      questions: [
+        "Quina fracció del quadrat gran representa el quadrat petit (Q)? I un triangle gran (Tg)?",
+        "Per què el romboide (R) és l'única peça del Tangram que de vegades necessita el botó «Volteja»?",
+        "Com pots construir un quadrat fent servir exactament 2 peces? I amb 3 peces? I amb 4?"
+      ],
+      variables: [
+        { name: "Mostrar / amagar àrees relatives (en Tp)", effect: "Amagar-les afavoreix l'exploració geomètrica pura; mostrar-les facilita el raonament de mesura i fraccions." },
+        { name: "Selecció de silueta guia (Quadrat, Rectangle, Triangle, Lliure)", effect: "Regula la dificultat espacial i permet comparar directament perímetres de figures d'àrea 16 Tp." },
+        { name: "Ús d'un subconjunt de peces (2, 3 o 7 peces)", effect: "Gradua el repte des de Cicle Inicial (2–3 peces) fins a Cicle Superior (totes 7)." }
+      ],
+      misconception: "Pensar que en transformar el quadrat en un triangle allargat o una casa, la figura «es fa més gran» (confondre longitud visual/perímetre amb àrea) o creure que el romboide girat és una altra figura diferent.",
+      dua: "El gir discret de 45° i el bloqueig suau a la graella eliminen frustracions motrius i permeten centrar l'atenció en les relacions geomètriques.",
+      extension: "«Quins polígons convexos diferents es poden construir fent servir les 7 peces del Tangram? (N'hi ha exactament 13 en total — repte clàssic de geometria!)»"
+    },
+
+    copdull: {
+      title: "A cop d'ull (Subitització i Recompte)",
+      cycles: "CI · CM · CS",
+      sense: "Sentit numèric i algebraic",
+      competencies: ["CE2 · Resoldre problemes", "CE5 · Connexions", "CE6 · Comunicar"],
+      foundation: "Inspirat en l'activitat «A cop d'ull» del Programa Florence i les *Number Talks*, aquest recurs desenvolupa la subitització conceptual: la capacitat d'aprehendre quantitats estructurades sense comptar d'un en un. En pintar els grups i traduir una mateixa configuració visual a expressions diferents (ex. 4×3 + 2, 4×4 − 2, 2×5 + 4), l'alumnat construeix de manera visual les propietats distributiva, commutativa i associativa i l'equivalència d'expressions algebraiques.",
+      progression: {
+        ci: "Subitització perceptiva i conceptual fins a 12 (marcs de 5/10, daus, dobles i gairebé dobles) superant el recompte unitari.",
+        cm: "Recompte per agrupacions simètriques, matrius rectangulars (estructura multiplicativa) i estratègies de resta per excés (el tot menys el buit).",
+        cs: "Generalització d'estructures visuals (contorn d'un quadrat n×n com a 4n − 4 o 4(n−1), nombres triangulars) connectant geometria i expressions algebraiques equivalents."
+      },
+      sessionFlow: {
+        q0: "Qüestió inicial (Q0): «Només us ensenyaré la imatge 3 segons! Quants punts heu vist i, sobretot, COM els heu vist agrupats?»",
+        exploration: "Prem «Mostra a cop d'ull!». Quan s'amaga, temps de pensament individual en silenci i intercanvi en parelles.",
+        conversation: "Torna a mostrar la imatge i convida 3 alumnes a pintar els seus grups amb colors diferents i escriure l'expressió numèrica associada al col·leccionador.",
+        institutionalization: "Una mateixa quantitat es pot estructurar de múltiples maneres visuals, i totes generen expressions aritmètiques equivalents."
+      },
+      questions: [
+        "Algú ha vist els 12 punts del quadrat buit d'una manera diferent? (ex. 4+4+2+2 vs. 4×3 vs. 4×4 − 4)",
+        "Quina manera de mirar la figura seria la més fàcil si el quadrat fos de 10×10 en lloc de 4×4?",
+        "Per què expressions tan diferents (3×5 + 6 i 5×5 − 4) donen exactament el mateix resultat?"
+      ],
+      variables: [
+        { name: "Temps d'exposició (2s, 3s, 5s, o sempre visible)", effect: "Un temps breu impedeix comptar un a un i obliga el cervell a cercar estructura, simetria i grups." },
+        { name: "Tipus de disposició (CI marcs · CM matrius/buits · CS patrons)", effect: "Ajusta la demanda del recompte additiu a l'estructura multiplicativa i algebraica." },
+        { name: "Pinzells de colors + caixa d'expressió", effect: "Fa visible la correspondència exacta entre una partició visual i una expressió simbòlica." }
+      ],
+      misconception: "Pensar que només existeix «una manera bona» de comptar o creure que comptar ràpidament d'un en un és més segur que agrupar per estructures.",
+      dua: "Permet ampliar el temps a 5s o deixar la imatge fixa per a alumnat que necessita més temps de processament visual, mantenint la riquesa del debat d'estratègies.",
+      extension: "«Observa el quadrat buit 4×4 (12 punts). Quants punts tindria un quadrat buit de 5×5? I un de 10×10? I un de costat n?» (Problema estrella de Florence i NRICH)."
+    },
+
+    pitagorica: {
+      title: "Taula Pitagòrica i Patrons",
+      cycles: "CM · CS",
+      sense: "Sentit numèric i algebraic",
+      competencies: ["CE3 · Conjectures", "CE4 · Pensament computacional", "CE5 · Connexions"],
+      foundation: "La Taula Pitagòrica (Guia Florence «Regularitats a la taula pitagòrica») transforma l'aprenentatge de les taules de multiplicar d'una memorització aïllada en una investigació estructural. Permet visualitzar la propietat commutativa (simetria respecte a la diagonal), la distributivitat (la fila del 7 és la suma de la del 5 i la del 2), la paritat (per què el 75% dels productes són parells!), els nombres quadrats (diferències consecutives senars: +3, +5, +7…) i la freqüència d'aparició de cada nombre (divisors).",
+      progression: {
+        ci: "Iniciació a patrons de comptar de 2 en 2, de 5 en 5 i de 10 en 10, i observació de dobles.",
+        cm: "Descoberta de la simetria commutativa (reduint a la meitat els productes a recordar), relacions entre taules (×4 doble de ×2; ×6 = ×5 + ×1) i taula buida per deducció.",
+        cs: "Anàlisi de múltiples i divisors (quins nombres apareixen 1, 2, 3 o 4 vegades?), nombres primers vs. compostos, paritat del producte i creixement quadràtic a la diagonal."
+      },
+      sessionFlow: {
+        q0: "Qüestió inicial (Q0): «Quantes vegades apareix el número 12 dins de la taula pitagòrica? I el número 25? Per què alguns números surten una sola vegada i d'altres 4 vegades?»",
+        exploration: "L'alumnat pinta patrons (parells/senars, múltiples de 3, diagonal) o activa «Amaga productes» per deduir caselles ocultes a partir de les veïnes.",
+        conversation: "Debat col·lectiu: «Per què hi ha tants més nombres parells (75) que senars (25) a la taula? Quina regla ho explica sempre?»",
+        institutionalization: "La taula pitagòrica és una xarxa de relacions: conèixer la commutativitat i la distributivitat permet reconstruir qualsevol producte sense dependre de la memòria mecànica."
+      },
+      questions: [
+        "Si sumes cada casella de la fila del 2 amb la de la fila del 3, quina fila obtens? Per què funciona sempre?",
+        "Com canvien els salts al llarg de la diagonal dels quadrats (1 → 4 → 9 → 16 → 25…)? Quins nombres són aquests salts?",
+        "Quins nombres apareixen un nombre SENAR de vegades a tota la taula pitagòrica? (Resposta: només els quadrats perfectes!)"
+      ],
+      variables: [
+        { name: "Mode «Amaga productes» (taula buida)", effect: "Impedeix llegir el resultat i obliga a deduir-lo fent servir relacions entre files, columnes i simetries." },
+        { name: "Pinzells de colors + clic a capçaleres", effect: "Permet superposar múltiples (ex. ×2 i ×3) per descobrir visualment els múltiples comuns (×6)." },
+        { name: "Ressaltat automàtic del simètric commutatiu", effect: "Mostra en viu que a×b i b×a ocupen posicions simètriques respecte a la diagonal." }
+      ],
+      misconception: "Tractar les 100 multiplicacions com 100 fets inconnexos que s'han de recitar per ordre (ex. haver de començar des de 7×1 per recordar 7×8).",
+      dua: "Oferir l'estructura visual completa i els colors per patrons ajuda enormement l'alumnat amb dificultats de memòria verbal (discalcúlia) a recolzar-se en estratègies de càlcul.",
+      extension: "«Agafa qualsevol rectangle de 2×2 caselles dins de la taula pitagòrica i multiplica les dues diagonals en creu. Què observes? Funciona en TOTS els rectangles de la taula? Com ho demostraries?»"
     }
   };
 
@@ -2596,6 +3296,183 @@ window.MatesLab = window.MatesLab || {};
             "Guarda el recorregut decimal al col·leccionador i reflexiona sobre la idea de «fer pont a la unitat/desena»."
           ],
           check: () => ML.recta.state.rangeKey === "0-2" && Math.abs(ML.recta.state.start - 0.4) < 1e-6 && Math.abs(ML.recta.current() - 1.3) < 1e-6
+        }
+      ]
+    },
+
+    ampolla: {
+      title: "Què s'amaga dins l'ampolla? (Inferència)",
+      cycle: "CM · CS",
+      capture: () => {
+        const s = ML.ampolla.state;
+        if (s.totalDraws === 0) return null;
+        return `[${s.totalDraws} tirades] Hipòtesi: ${ML.ampolla.formatHypothesis()}`;
+      },
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "En Fase 1 (5 boles, 2 colors), fes almenys 20 tirades i ajusta una hipòtesi vàlida que sumi 5 boles.",
+          hints: [
+            "Prem «+10 tirades» dues vegades i observa quina barra de color creix molt més ràpid.",
+            "Ajusta els botons «+ / −» de la teva hipòtesi fins que sumin 5/5 boles."
+          ],
+          check: () => {
+            const s = ML.ampolla.state;
+            const cfg = ML.ampolla.PHASES[s.phase];
+            return s.totalDraws >= 20 && ML.ampolla.hypothesisSum() === cfg.totalBalls;
+          }
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Arriba a 100 tirades o més, guarda la teva hipòtesi al col·leccionador i revisa si ha canviat respecte a quan només tenies 10 tirades!",
+          hints: [
+            "Fes servir «+50 tirades» i mira el càlcul estimat «≈ X boles» al costat de cada freqüència relativa.",
+            "Prem «📌 Guarda troballa» després d'anotar les teves hipòtesis a 10 i a 100 tirades."
+          ],
+          check: () => ML.ampolla.state.totalDraws >= 100 && ML.getFindings("ampolla").length >= 1
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: passa a Fase 2 (10 boles · 4 colors), recull almenys 100 tirades i redacta a «Ara penso» per què no cal obrir l'ampolla per defensar una hipòtesi ben fonamentada!",
+          hints: [
+            "En Fase 2, cada bola representa aproximadament un 10% (1/10) de les tirades!",
+            "Fixa't en els percentatges a 100 o 150 tirades per estimar quantes boles hi ha de cada color."
+          ],
+          check: () => ML.ampolla.state.phase === "fase2" && ML.ampolla.state.totalDraws >= 100 && ML.ampolla.hypothesisSum() === 10
+        }
+      ]
+    },
+
+    tangram: {
+      title: "Conservació de l'àrea vs. perímetre",
+      cycle: "CI · CM · CS",
+      capture: () => {
+        const sil = document.getElementById("tanSilhouette");
+        const label = sil ? sil.options[sil.selectedIndex].text : "Tangram";
+        return `${label} · 7 peces (Àrea total = 16 Tp)`;
+      },
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "Explora les 7 peces del Tangram: arrossega i gira peces (45°) per comprovar quines peces tenen la mateixa àrea que el Quadrat (Q = 2 Tp).",
+          hints: [
+            "Activa «Àrees en Tp» i comprova com els 2 triangles petits (Tp) encaixen exactament sobre Q, Tm o R!",
+            "Selecciona una peça i prova els botons «↺ −45°», «↻ +45°» i «⇄ Volteja»."
+          ],
+          check: () => ML.tangram.state.movesCount >= 2 && ML.tangram.state.rotationsCount >= 1
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Compara el preset «Quadrat gran» amb el preset «Casa» (o construeix el Triangle gran): quina figura té més àrea i quina té més perímetre? Guarda 2 observacions.",
+          hints: [
+            "Totes dues figures fan servir exactament les mateixes 7 peces (16 Tp d'àrea), però com canvia el contorn exterior?",
+            "Prem «📌 Guarda troballa» amb dues configuracions diferents."
+          ],
+          check: () => ML.getFindings("tangram").length >= 2
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: expressa l'àrea de CADA peça (Tg, Tm, Q, R, Tp) com a fracció del quadrat gran (16/16) i comprova que la suma de les 7 fraccions dona exactament 1!",
+          hints: [
+            "Si el quadrat gran val 16 Tp, cada Tp és 1/16, cada peça de 2 Tp és 2/16 = 1/8, i cada Tg és 4/16 = 1/4.",
+            "Comprova-ho sumant: 1/4 + 1/4 + 1/8 + 1/8 + 1/8 + 1/16 + 1/16 = 1!"
+          ],
+          check: () => ML.getFindings("tangram").length >= 2 && (ML.journal.tangram.after.trim().length > 10 || ML.tangram.state.movesCount >= 5)
+        }
+      ]
+    },
+
+    copdull: {
+      title: "Quants n'hi ha i COM els veus?",
+      cycle: "CI · CM · CS",
+      capture: () => {
+        const pat = ML.copdull.PATTERNS[ML.copdull.state.patternIdx];
+        const expr = ML.copdull.state.expr.trim();
+        return expr ? `${pat.title}: ${expr}` : `${pat.title} (${pat.total} punts)`;
+      },
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "Prem «⚡ Mostra a cop d'ull!», observa la figura sense comptar d'un en un i després pinta els grups que has vist amb colors diferents.",
+          hints: [
+            "Després del flaix, prem «👁️ Mostra per pintar grups», tria un pinzell de color i fes clic sobre els punts.",
+            "Prova de fer grups iguals o simètrics (ex. files, columnes o cantonades)."
+          ],
+          check: () => {
+            const counts = ML.copdull.colorCounts();
+            return counts.slice(1).reduce((s, v) => s + v, 0) >= 4;
+          }
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Escriu l'expressió numèrica de la teva agrupació (ex. 4×3 o 4+4+2+2) i guarda almenys 2 maneres DIFERENTS de veure la mateixa figura!",
+          hints: [
+            "Escriu l'expressió a la caixa «Expressió de com ho veig», prem «📌 Guarda troballa», neteja els colors i busca una segona mirada!",
+            "També pots fer estratègies de resta: el quadrat complet menys els punts que falten (ex. 4×4 − 4)."
+          ],
+          check: () => ML.getFindings("copdull").length >= 2
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: tria «CS · Creu simètrica» o «CM · Quadrat buit» i explica com calcularies el nombre de punts si la figura fos molt més gran (ex. de 10×10)!",
+          hints: [
+            "En un quadrat buit de costat 4 hi ha 4×3 = 12 punts (o 4×4 − 4). I en un de costat 10? (4×9 = 36 o 4×10 − 4!).",
+            "Guarda almenys 3 estratègies al col·leccionador i escriu la regla general a «Ara penso»."
+          ],
+          check: () => ML.getFindings("copdull").length >= 3
+        }
+      ]
+    },
+
+    pitagorica: {
+      title: "Regularitats secretes a la taula pitagòrica",
+      cycle: "CM · CS",
+      capture: () => {
+        const s = ML.pitagorica.state;
+        const cnt = ML.pitagorica.paintedCount();
+        return s.selected
+          ? `${s.selected.r}×${s.selected.c}=${s.selected.r * s.selected.c} (${cnt} caselles pintades)`
+          : `${cnt} caselles pintades`;
+      },
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "Explora la diagonal dels quadrats (1, 4, 9, 16…) i comprova fent clic en una casella fora de la diagonal on apareix el seu simètric commutatiu (a×b = b×a).",
+          hints: [
+            "Fes clic en qualsevol casella com 3×7 (21) i observa el marc discontinu que apareix automàticament a 7×3!",
+            "Pinta almenys 10 caselles o prova els botons d'exploració ràpida."
+          ],
+          check: () => ML.pitagorica.paintedCount() >= 10
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Activa «Amaga productes» (taula buida) i descobreix almenys 5 caselles deduint-les a partir de les files/columnes abans de destapar-les!",
+          hints: [
+            "Marca la casella «Amaga productes» a dalt i clica cada casella només quan ja n'hagis calculat el resultat mentalment.",
+            "Per exemple, si saps 5×8 = 40 i 2×8 = 16, ja tens 7×8 = 56!"
+          ],
+          check: () => ML.pitagorica.state.hideProducts && Object.values(ML.pitagorica.state.revealed).filter(Boolean).length >= 5
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: prem «Parells vs. Senars». Per què hi ha 75 nombres parells i només 25 de senars? I quins salts separen els quadrats de la diagonal (1→4→9→16…)?",
+          hints: [
+            "Quan el producte de dos nombres és SENAR? Només quan TOTS DOS factors són senars (5×5 = 25 caselles de 100)!",
+            "Guarda almenys 2 troballes al col·leccionador i escriu la justificació a «Ara penso»."
+          ],
+          check: () => ML.getFindings("pitagorica").length >= 2
         }
       ]
     }
@@ -4164,7 +5041,7 @@ window.MatesLab = window.MatesLab || {};
 
 
 /* ==========================================================================
-   MatesLab — Controlador principal (Mode Alumnat/Docent, LTHC NRICH i Guia Florence)
+   Mòdul 9: Què s'amaga dins l'ampolla? (Atzar i Estadística — Guia Florence)
    ========================================================================== */
 
 window.MatesLab = window.MatesLab || {};
@@ -4172,38 +5049,1036 @@ window.MatesLab = window.MatesLab || {};
 (function (ML) {
   "use strict";
 
+  const COLORS = [
+    { key: "groc", name: "Groc", hex: "#eab308", text: "#422006" },
+    { key: "verd", name: "Verd", hex: "#16a34a", text: "#ffffff" },
+    { key: "blau", name: "Blau", hex: "#2563eb", text: "#ffffff" },
+    { key: "vermell", name: "Vermell", hex: "#dc2626", text: "#ffffff" }
+  ];
+
+  const PHASES = {
+    fase1: { label: "Fase 1 (5 boles · 2 colors)", totalBalls: 5, numColors: 2 },
+    fase2: { label: "Fase 2 (10 boles · 4 colors)", totalBalls: 10, numColors: 4 }
+  };
+
+  const state = {
+    phase: "fase1",
+    hiddenCounts: [4, 1],
+    obsCounts: [0, 0],
+    hypothesis: [3, 2],
+    totalDraws: 0,
+    lastColorIdx: null,
+    showRelative: true,
+    revealed: false
+  };
+
+  function generateHidden(phaseKey) {
+    const cfg = PHASES[phaseKey];
+    const counts = new Array(cfg.numColors).fill(1); // At least 1 ball of each color
+    let remaining = cfg.totalBalls - cfg.numColors;
+    while (remaining > 0) {
+      const idx = Math.floor(Math.random() * cfg.numColors);
+      counts[idx] += 1;
+      remaining -= 1;
+    }
+    state.hiddenCounts = counts;
+    state.obsCounts = new Array(cfg.numColors).fill(0);
+    state.hypothesis = new Array(cfg.numColors).fill(0);
+    state.hypothesis[0] = cfg.totalBalls;
+    state.totalDraws = 0;
+    state.lastColorIdx = null;
+    state.revealed = false;
+  }
+
+  function drawOneIndex() {
+    const cfg = PHASES[state.phase];
+    let r = Math.floor(Math.random() * cfg.totalBalls);
+    for (let i = 0; i < state.hiddenCounts.length; i++) {
+      if (r < state.hiddenCounts[i]) return i;
+      r -= state.hiddenCounts[i];
+    }
+    return 0;
+  }
+
+  function performDraws(n) {
+    let last = 0;
+    for (let i = 0; i < n; i++) {
+      last = drawOneIndex();
+      state.obsCounts[last] += 1;
+      state.totalDraws += 1;
+    }
+    state.lastColorIdx = last;
+
+    const svg = document.getElementById("ampBottleSvg");
+    if (svg) {
+      svg.classList.remove("bottle-shake");
+      void svg.offsetWidth;
+      svg.classList.add("bottle-shake");
+    }
+    render();
+  }
+
+  function hypothesisSum() {
+    return state.hypothesis.reduce((s, v) => s + v, 0);
+  }
+
+  function formatHypothesis() {
+    const cfg = PHASES[state.phase];
+    return state.hypothesis.slice(0, cfg.numColors)
+      .map((v, i) => `${v} ${COLORS[i].name.toLowerCase()}`)
+      .join(", ");
+  }
+
+  function render() {
+    const cfg = PHASES[state.phase];
+
+    // Phase toggle buttons
+    document.getElementById("ampPhase1Btn").classList.toggle("active", state.phase === "fase1");
+    document.getElementById("ampPhase2Btn").classList.toggle("active", state.phase === "fase2");
+
+    // Bottle neck ball & hidden balls visualization
+    const neckBall = document.getElementById("ampNeckBall");
+    const lastLbl = document.getElementById("ampLastColor");
+    if (state.lastColorIdx !== null) {
+      const c = COLORS[state.lastColorIdx];
+      neckBall.setAttribute("fill", c.hex);
+      neckBall.setAttribute("opacity", "1");
+      lastLbl.textContent = `Última observació: ${c.name}`;
+    } else {
+      neckBall.setAttribute("fill", "var(--border-strong)");
+      neckBall.setAttribute("opacity", "0.35");
+      lastLbl.textContent = "Agita l'ampolla per començar";
+    }
+
+    document.getElementById("ampTotalDraws").textContent = state.totalDraws;
+    document.getElementById("ampMetaInfo").textContent = `${cfg.totalBalls} boles ocultes · ${cfg.numColors} colors`;
+
+    // Hidden interior (opaque unless revealed)
+    const interior = document.getElementById("ampInteriorGroup");
+    interior.innerHTML = "";
+    const NS = "http://www.w3.org/2000/svg";
+    if (state.revealed) {
+      const balls = [];
+      state.hiddenCounts.forEach((cnt, idx) => {
+        for (let k = 0; k < cnt; k++) balls.push(COLORS[idx].hex);
+      });
+      balls.forEach((hex, idx) => {
+        const col = idx % 5;
+        const row = Math.floor(idx / 5);
+        const circ = document.createElementNS(NS, "circle");
+        circ.setAttribute("cx", 48 + col * 21);
+        circ.setAttribute("cy", 174 - row * 24);
+        circ.setAttribute("r", 9);
+        circ.setAttribute("fill", hex);
+        circ.setAttribute("stroke", "var(--surface)");
+        circ.setAttribute("stroke-width", "1.5");
+        interior.appendChild(circ);
+      });
+    } else {
+      const qTxt = document.createElementNS(NS, "text");
+      qTxt.setAttribute("x", 90);
+      qTxt.setAttribute("y", 148);
+      qTxt.setAttribute("text-anchor", "middle");
+      qTxt.setAttribute("font-size", "34");
+      qTxt.setAttribute("font-weight", "800");
+      qTxt.setAttribute("fill", "var(--text-muted)");
+      qTxt.setAttribute("opacity", "0.55");
+      qTxt.textContent = "?";
+      interior.appendChild(qTxt);
+    }
+
+    // Frequency table & bars
+    const table = document.getElementById("ampFreqTable");
+    table.innerHTML = "";
+    for (let i = 0; i < cfg.numColors; i++) {
+      const c = COLORS[i];
+      const count = state.obsCounts[i] || 0;
+      const pct = state.totalDraws > 0 ? Math.round((count / state.totalDraws) * 1000) / 10 : 0;
+      const dec = state.totalDraws > 0 ? (Math.round((count / state.totalDraws) * 100) / 100).toString().replace(".", ",") : "0";
+      const estBalls = state.totalDraws > 0 ? (Math.round((count / state.totalDraws) * cfg.totalBalls * 10) / 10).toString().replace(".", ",") : "—";
+
+      const row = document.createElement("div");
+      row.className = "amp-freq-row";
+      row.innerHTML = `
+        <div class="row-between xs">
+          <span class="toolbar-group" style="gap:6px;">
+            <span style="width:12px;height:12px;border-radius:50%;background:${c.hex};display:inline-block;"></span>
+            <strong>${c.name}</strong>
+          </span>
+          <span class="mono tabular">
+            <strong>${count}</strong>${state.showRelative && state.totalDraws > 0 ? ` · ${count}/${state.totalDraws} (${dec} · ${pct}%) · ≈${estBalls} boles` : ""}
+          </span>
+        </div>
+        <div class="amp-bar-bg">
+          <div class="amp-bar-fill" style="width:${pct}%;background:${c.hex};"></div>
+        </div>
+      `;
+      table.appendChild(row);
+    }
+
+    // Hypothesis builder
+    const hBox = document.getElementById("ampHypControls");
+    hBox.innerHTML = "";
+    for (let i = 0; i < cfg.numColors; i++) {
+      const c = COLORS[i];
+      const val = state.hypothesis[i] || 0;
+      const item = document.createElement("div");
+      item.className = "amp-hyp-item";
+      item.innerHTML = `
+        <span class="toolbar-group xs" style="gap:6px;">
+          <span style="width:11px;height:11px;border-radius:50%;background:${c.hex};display:inline-block;"></span>
+          <strong>${c.name}</strong>
+        </span>
+      `;
+      const ctrl = document.createElement("div");
+      ctrl.className = "toolbar-group";
+      ctrl.style.gap = "4px";
+      const minus = document.createElement("button");
+      minus.type = "button";
+      minus.className = "btn btn-icon";
+      minus.style.width = "26px";
+      minus.style.height = "26px";
+      minus.textContent = "−";
+      minus.onclick = () => {
+        if (state.hypothesis[i] > 0) { state.hypothesis[i] -= 1; render(); }
+      };
+      const num = document.createElement("span");
+      num.className = "mono tabular";
+      num.style.cssText = "min-width:22px;text-align:center;font-weight:700;";
+      num.textContent = val;
+      const plus = document.createElement("button");
+      plus.type = "button";
+      plus.className = "btn btn-icon";
+      plus.style.width = "26px";
+      plus.style.height = "26px";
+      plus.textContent = "+";
+      plus.onclick = () => {
+        if (state.hypothesis[i] < cfg.totalBalls) { state.hypothesis[i] += 1; render(); }
+      };
+      ctrl.append(minus, num, plus);
+      item.appendChild(ctrl);
+      hBox.appendChild(item);
+    }
+
+    const hSum = hypothesisSum();
+    const hStatus = document.getElementById("ampHypStatus");
+    if (hSum === cfg.totalBalls) {
+      hStatus.textContent = `Hipòtesi vàlida (${hSum}/${cfg.totalBalls} boles)`;
+      hStatus.className = "pill pill-success";
+    } else {
+      hStatus.textContent = `Suma ${hSum}/${cfg.totalBalls} boles`;
+      hStatus.className = "pill pill-warning";
+    }
+
+    const revBtn = document.getElementById("ampRevealBtn");
+    revBtn.textContent = state.revealed ? "🙈 Tanca ampolla" : "🔓 Obre ampolla (tancament)";
+    const revBox = document.getElementById("ampRevealResult");
+    if (state.revealed) {
+      revBox.classList.remove("hidden");
+      const realStr = state.hiddenCounts.map((v, i) => `${v} ${COLORS[i].name.toLowerCase()}`).join(", ");
+      const exactMatch = state.hiddenCounts.every((v, i) => v === state.hypothesis[i]);
+      revBox.innerHTML = `<strong>Contingut real:</strong> ${realStr}. ${exactMatch ? "🎉 Coincideix exactament amb la teva hipòtesi!" : "Compara-ho amb les teves freqüències observades: amb més tirades la freqüència relativa s'apropa a la realitat!"}`;
+    } else {
+      revBox.classList.add("hidden");
+    }
+
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    generateHidden("fase1");
+
+    document.getElementById("ampPhase1Btn").addEventListener("click", () => {
+      state.phase = "fase1";
+      generateHidden("fase1");
+      render();
+    });
+    document.getElementById("ampPhase2Btn").addEventListener("click", () => {
+      state.phase = "fase2";
+      generateHidden("fase2");
+      render();
+    });
+    document.getElementById("ampDraw1Btn").addEventListener("click", () => performDraws(1));
+    document.getElementById("ampDraw10Btn").addEventListener("click", () => performDraws(10));
+    document.getElementById("ampDraw50Btn").addEventListener("click", () => performDraws(50));
+    document.getElementById("ampNewBottleBtn").addEventListener("click", () => {
+      generateHidden(state.phase);
+      render();
+    });
+    document.getElementById("ampShowRel").addEventListener("change", e => {
+      state.showRelative = e.target.checked;
+      render();
+    });
+    document.getElementById("ampRevealBtn").addEventListener("click", () => {
+      state.revealed = !state.revealed;
+      render();
+    });
+
+    render();
+  }
+
+  ML.ampolla = { state, PHASES, hypothesisSum, formatHypothesis, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   Mòdul 10: Tangram (Àrea i Perímetre — Guia Programa Florence)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  // Unit length U = 40px (Small triangle leg = 2U = 80px, Total Tangram square = 4U = 160px)
+  // Using integer-friendly coordinate basis for exact snapping and 45-degree rotations
+  const S = 160; // Full square side in SVG units (Total area = 16 Tp)
+
+  // Base shapes centered around local origin for smooth 45° rotation
+  const PIECE_DEFS = [
+    { id: "tg1", code: "Tg", name: "Triangle gran 1", areaTp: 4, color: "#ef4444", pts: [[-80, -40], [80, -40], [0, 40]] },
+    { id: "tg2", code: "Tg", name: "Triangle gran 2", areaTp: 4, color: "#f97316", pts: [[-80, -40], [80, -40], [0, 40]] },
+    { id: "tm",  code: "Tm", name: "Triangle mitjà",  areaTp: 2, color: "#eab308", pts: [[-40, -40], [40, -40], [-40, 40]] },
+    { id: "tp1", code: "Tp", name: "Triangle petit 1", areaTp: 1, color: "#22c55e", pts: [[-40, -20], [40, -20], [0, 20]] },
+    { id: "tp2", code: "Tp", name: "Triangle petit 2", areaTp: 1, color: "#14b8a6", pts: [[-40, -20], [40, -20], [0, 20]] },
+    { id: "q",   code: "Q",  name: "Quadrat",          areaTp: 2, color: "#3b82f6", pts: [[0, -40], [40, 0], [0, 40], [-40, 0]] },
+    { id: "r",   code: "R",  name: "Romboide",         areaTp: 2, color: "#8b5cf6", pts: [[-60, -20], [20, -20], [60, 20], [-20, 20]] }
+  ];
+
+  // Classic presets to inspect Area Conservation vs Perimeter Change
+  const PRESETS = {
+    quadrat: [
+      { id: "tg1", x: 260, y: 120, rot: 0, flip: 1 },
+      { id: "tg2", x: 220, y: 160, rot: 270, flip: 1 },
+      { id: "tm",  x: 300, y: 200, rot: 180, flip: 1 },
+      { id: "tp1", x: 320, y: 120, rot: 90, flip: 1 },
+      { id: "tp2", x: 260, y: 180, rot: 180, flip: 1 },
+      { id: "q",   x: 300, y: 160, rot: 0, flip: 1 },
+      { id: "r",   x: 240, y: 220, rot: 0, flip: 1 }
+    ],
+    dispers: [
+      { id: "tg1", x: 110, y: 90,  rot: 0, flip: 1 },
+      { id: "tg2", x: 110, y: 210, rot: 180, flip: 1 },
+      { id: "tm",  x: 250, y: 100, rot: 45, flip: 1 },
+      { id: "tp1", x: 250, y: 220, rot: 0, flip: 1 },
+      { id: "tp2", x: 350, y: 220, rot: 180, flip: 1 },
+      { id: "q",   x: 360, y: 110, rot: 45, flip: 1 },
+      { id: "r",   x: 450, y: 170, rot: 0, flip: 1 }
+    ],
+    casa: [
+      { id: "tg1", x: 260, y: 95,  rot: 180, flip: 1 },
+      { id: "tg2", x: 220, y: 195, rot: 270, flip: 1 },
+      { id: "q",   x: 300, y: 195, rot: 45, flip: 1 },
+      { id: "tm",  x: 360, y: 195, rot: 180, flip: 1 },
+      { id: "tp1", x: 220, y: 255, rot: 0, flip: 1 },
+      { id: "tp2", x: 300, y: 255, rot: 0, flip: 1 },
+      { id: "r",   x: 150, y: 215, rot: 90, flip: 1 }
+    ]
+  };
+
+  const SILHOUETTES = {
+    cap: { label: "Lliure", path: "" },
+    quadrat: { label: "Quadrat gran (16 Tp)", path: "M 180 80 L 340 80 L 340 240 L 180 240 Z" },
+    rectangle: { label: "Rectangle (16 Tp)", path: "M 147 104 L 373 104 L 373 217 L 147 217 Z" },
+    triangle: { label: "Triangle gran (16 Tp)", path: "M 260 47 L 420 207 L 100 207 Z" }
+  };
+
+  const state = {
+    pieces: [],
+    selectedId: "tg1",
+    showAreas: true,
+    silhouette: "quadrat",
+    rotationsCount: 0,
+    movesCount: 0
+  };
+
+  let svgEl = null;
+
+  function loadPreset(name) {
+    const src = PRESETS[name] || PRESETS.quadrat;
+    state.pieces = src.map(p => ({ ...p }));
+    state.selectedId = state.pieces[0].id;
+    render();
+  }
+
+  function transformPoints(def, p) {
+    const rad = (p.rot * Math.PI) / 180;
+    const cos = Math.cos(rad);
+    const sin = Math.sin(rad);
+    return def.pts.map(([px, py]) => {
+      const fx = px * p.flip;
+      const rx = fx * cos - py * sin;
+      const ry = fx * sin + py * cos;
+      return [p.x + rx, p.y + ry];
+    });
+  }
+
+  function render() {
+    svgEl.innerHTML = "";
+    const NS = "http://www.w3.org/2000/svg";
+
+    // Subtle background grid
+    for (let x = 20; x < 540; x += 40) {
+      const l = document.createElementNS(NS, "line");
+      l.setAttribute("x1", x); l.setAttribute("y1", 0);
+      l.setAttribute("x2", x); l.setAttribute("y2", 320);
+      l.setAttribute("stroke", "var(--border)"); l.setAttribute("opacity", "0.45");
+      svgEl.appendChild(l);
+    }
+    for (let y = 20; y < 320; y += 40) {
+      const l = document.createElementNS(NS, "line");
+      l.setAttribute("x1", 0); l.setAttribute("y1", y);
+      l.setAttribute("x2", 540); l.setAttribute("y2", y);
+      l.setAttribute("stroke", "var(--border)"); l.setAttribute("opacity", "0.45");
+      svgEl.appendChild(l);
+    }
+
+    // Optional challenge silhouette
+    const sil = SILHOUETTES[state.silhouette];
+    if (sil && sil.path) {
+      const sp = document.createElementNS(NS, "path");
+      sp.setAttribute("d", sil.path);
+      sp.setAttribute("fill", "var(--surface-muted)");
+      sp.setAttribute("stroke", "var(--primary)");
+      sp.setAttribute("stroke-width", "2");
+      sp.setAttribute("stroke-dasharray", "6 4");
+      sp.setAttribute("opacity", "0.85");
+      svgEl.appendChild(sp);
+    }
+
+    // Draw selected piece last (on top)
+    const ordered = state.pieces.slice().sort((a, b) => (a.id === state.selectedId ? 1 : b.id === state.selectedId ? -1 : 0));
+
+    ordered.forEach(p => {
+      const def = PIECE_DEFS.find(d => d.id === p.id);
+      const pts = transformPoints(def, p);
+      const isSel = p.id === state.selectedId;
+
+      const g = document.createElementNS(NS, "g");
+      g.style.cursor = "grab";
+
+      const poly = document.createElementNS(NS, "polygon");
+      poly.setAttribute("points", pts.map(pt => `${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(" "));
+      poly.setAttribute("fill", def.color);
+      poly.setAttribute("fill-opacity", "0.86");
+      poly.setAttribute("stroke", isSel ? "var(--text)" : "var(--surface)");
+      poly.setAttribute("stroke-width", isSel ? "3" : "1.8");
+      poly.setAttribute("stroke-linejoin", "round");
+      g.appendChild(poly);
+
+      if (state.showAreas) {
+        const cx = pts.reduce((s, pt) => s + pt[0], 0) / pts.length;
+        const cy = pts.reduce((s, pt) => s + pt[1], 0) / pts.length;
+        const txt = document.createElementNS(NS, "text");
+        txt.setAttribute("x", cx);
+        txt.setAttribute("y", cy + 4);
+        txt.setAttribute("text-anchor", "middle");
+        txt.setAttribute("font-size", "12");
+        txt.setAttribute("font-weight", "800");
+        txt.setAttribute("fill", def.id === "tm" ? "#422006" : "#ffffff");
+        txt.style.pointerEvents = "none";
+        txt.textContent = `${def.code} (${def.areaTp})`;
+        g.appendChild(txt);
+      }
+
+      // Pointer drag
+      g.addEventListener("pointerdown", e => {
+        e.stopPropagation();
+        state.selectedId = p.id;
+        const rect = svgEl.getBoundingClientRect();
+        const scaleX = 540 / rect.width;
+        const scaleY = 320 / rect.height;
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const origX = p.x;
+        const origY = p.y;
+        let moved = false;
+
+        g.setPointerCapture(e.pointerId);
+        const onMove = ev => {
+          const dx = (ev.clientX - startX) * scaleX;
+          const dy = (ev.clientY - startY) * scaleY;
+          if (Math.hypot(dx, dy) > 3) moved = true;
+          p.x = Math.max(30, Math.min(510, origX + dx));
+          p.y = Math.max(30, Math.min(290, origY + dy));
+          const updatedPts = transformPoints(def, p);
+          poly.setAttribute("points", updatedPts.map(pt => `${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(" "));
+          const lbl = g.querySelector("text");
+          if (lbl) {
+            lbl.setAttribute("x", updatedPts.reduce((s, pt) => s + pt[0], 0) / updatedPts.length);
+            lbl.setAttribute("y", updatedPts.reduce((s, pt) => s + pt[1], 0) / updatedPts.length + 4);
+          }
+        };
+        const onUp = () => {
+          g.removeEventListener("pointermove", onMove);
+          g.removeEventListener("pointerup", onUp);
+          g.removeEventListener("pointercancel", onUp);
+          if (moved) {
+            p.x = Math.round(p.x / 10) * 10;
+            p.y = Math.round(p.y / 10) * 10;
+            state.movesCount += 1;
+          }
+          render();
+        };
+        g.addEventListener("pointermove", onMove);
+        g.addEventListener("pointerup", onUp);
+        g.addEventListener("pointercancel", onUp);
+      });
+
+      svgEl.appendChild(g);
+    });
+
+    // Selected piece info
+    const selPiece = state.pieces.find(p => p.id === state.selectedId);
+    const selDef = selPiece ? PIECE_DEFS.find(d => d.id === selPiece.id) : null;
+    document.getElementById("tanSelName").textContent = selDef
+      ? `${selDef.name} (${selDef.code}) · Àrea = ${selDef.areaTp} Tp · Gir ${((selPiece.rot % 360) + 360) % 360}°`
+      : "Cap peça seleccionada";
+    document.getElementById("tanFlipBtn").disabled = !selPiece;
+
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    svgEl = document.getElementById("tanSvg");
+
+    // Silhouette selector
+    const sSel = document.getElementById("tanSilhouette");
+    sSel.innerHTML = "";
+    Object.entries(SILHOUETTES).forEach(([k, v]) => {
+      const opt = document.createElement("option");
+      opt.value = k;
+      opt.textContent = v.label;
+      sSel.appendChild(opt);
+    });
+    sSel.value = state.silhouette;
+    sSel.addEventListener("change", e => { state.silhouette = e.target.value; render(); });
+
+    document.getElementById("tanShowAreas").addEventListener("change", e => { state.showAreas = e.target.checked; render(); });
+    document.getElementById("tanRotLeftBtn").addEventListener("click", () => {
+      const p = state.pieces.find(x => x.id === state.selectedId);
+      if (p) { p.rot = (p.rot - 45 + 360) % 360; state.rotationsCount += 1; render(); }
+    });
+    document.getElementById("tanRotRightBtn").addEventListener("click", () => {
+      const p = state.pieces.find(x => x.id === state.selectedId);
+      if (p) { p.rot = (p.rot + 45) % 360; state.rotationsCount += 1; render(); }
+    });
+    document.getElementById("tanFlipBtn").addEventListener("click", () => {
+      const p = state.pieces.find(x => x.id === state.selectedId);
+      if (p) { p.flip *= -1; state.rotationsCount += 1; render(); }
+    });
+    document.getElementById("tanPresetSq").addEventListener("click", () => loadPreset("quadrat"));
+    document.getElementById("tanPresetSpread").addEventListener("click", () => loadPreset("dispers"));
+    document.getElementById("tanPresetHouse").addEventListener("click", () => loadPreset("casa"));
+
+    loadPreset("quadrat");
+  }
+
+  ML.tangram = { state, PIECE_DEFS, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   Mòdul 11: A cop d'ull (Subitització i Recompte Estructurat — Guia Florence)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const GROUP_COLORS = [
+    { name: "Neutre", hex: "#475569" },
+    { name: "Blau", hex: "#2563eb" },
+    { name: "Verd", hex: "#16a34a" },
+    { name: "Taronja", hex: "#ea580c" },
+    { name: "Rosa", hex: "#db2777" }
+  ];
+
+  // Curated Florence-style visual dot arrangements (CI, CM, CS)
+  const PATTERNS = [
+    {
+      id: "ci-1", cycle: "CI", title: "Doble marc de 5 (+2)", total: 12,
+      pts: [[1,1],[2,1],[3,1],[4,1],[5,1], [1,2],[2,2],[3,2],[4,2],[5,2], [2,3.4],[4,3.4]]
+    },
+    {
+      id: "ci-2", cycle: "CI", title: "Daus en simetria", total: 9,
+      pts: [[1.5,1],[3.5,1],[5.5,1], [1.5,2.3],[3.5,2.3],[5.5,2.3], [1.5,3.6],[3.5,3.6],[5.5,3.6]]
+    },
+    {
+      id: "cm-1", cycle: "CM", title: "Quadrat buit (contorn 4×4)", total: 12,
+      pts: [[1.5,0.8],[2.7,0.8],[3.9,0.8],[5.1,0.8], [1.5,2.0],[5.1,2.0], [1.5,3.2],[5.1,3.2], [1.5,4.4],[2.7,4.4],[3.9,4.4],[5.1,4.4]]
+    },
+    {
+      id: "cm-2", cycle: "CM", title: "Matriu + ales simètriques", total: 14,
+      pts: [[2,1.2],[3,1.2],[4,1.2],[5,1.2], [2,2.4],[3,2.4],[4,2.4],[5,2.4], [2,3.6],[3,3.6],[4,3.6],[5,3.6], [0.8,2.4],[6.2,2.4]]
+    },
+    {
+      id: "cs-1", cycle: "CS", title: "Creu simètrica (5×5 sense cantonades)", total: 21,
+      pts: [
+        [2.2,0.6],[3.4,0.6],[4.6,0.6],
+        [1.0,1.6],[2.2,1.6],[3.4,1.6],[4.6,1.6],[5.8,1.6],
+        [1.0,2.6],[2.2,2.6],[3.4,2.6],[4.6,2.6],[5.8,2.6],
+        [1.0,3.6],[2.2,3.6],[3.4,3.6],[4.6,3.6],[5.8,3.6],
+        [2.2,4.6],[3.4,4.6],[4.6,4.6]
+      ]
+    },
+    {
+      id: "cs-2", cycle: "CS", title: "Escala triangular (1+2+3+4+5)", total: 15,
+      pts: [
+        [1.2,4.2],[2.3,4.2],[3.4,4.2],[4.5,4.2],[5.6,4.2],
+        [1.75,3.2],[2.85,3.2],[3.95,3.2],[5.05,3.2],
+        [2.3,2.2],[3.4,2.2],[4.5,2.2],
+        [2.85,1.2],[3.95,1.2],
+        [3.4,0.3]
+      ]
+    }
+  ];
+
+  const state = {
+    patternIdx: 2, // Start with CM Quadrat buit (iconic Florence task!)
+    durationSec: 3,
+    visible: true,
+    activeColorIdx: 1, // Blue
+    dotColors: [],
+    expr: "",
+    flashesDone: 0
+  };
+
+  let timerId = null;
+
+  function loadPattern(idx) {
+    if (timerId) { clearTimeout(timerId); timerId = null; }
+    state.patternIdx = idx;
+    state.dotColors = new Array(PATTERNS[idx].pts.length).fill(0);
+    state.visible = true;
+    state.expr = "";
+    const inp = document.getElementById("copExprInput");
+    if (inp) inp.value = "";
+    render();
+  }
+
+  function flashPattern() {
+    if (timerId) { clearTimeout(timerId); timerId = null; }
+    state.visible = true;
+    state.flashesDone += 1;
+    render();
+    if (state.durationSec > 0) {
+      timerId = setTimeout(() => {
+        state.visible = false;
+        render();
+      }, state.durationSec * 1000);
+    }
+  }
+
+  function colorCounts() {
+    const counts = new Array(GROUP_COLORS.length).fill(0);
+    state.dotColors.forEach(ci => { counts[ci] = (counts[ci] || 0) + 1; });
+    return counts;
+  }
+
+  function render() {
+    const pat = PATTERNS[state.patternIdx];
+
+    // Pattern selector pills
+    const pSel = document.getElementById("copPatternBtns");
+    pSel.innerHTML = "";
+    PATTERNS.forEach((p, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = idx === state.patternIdx ? "btn btn-sm btn-primary" : "btn btn-sm";
+      b.textContent = `${p.cycle} · ${p.title}`;
+      b.onclick = () => loadPattern(idx);
+      pSel.appendChild(b);
+    });
+
+    // Color brush buttons
+    document.querySelectorAll("#copColorPicker button").forEach((b, i) => {
+      b.style.borderColor = i === state.activeColorIdx ? "var(--text)" : "transparent";
+    });
+
+    // SVG rendering
+    const svg = document.getElementById("copSvg");
+    svg.innerHTML = "";
+    const NS = "http://www.w3.org/2000/svg";
+
+    if (!state.visible) {
+      const bg = document.createElementNS(NS, "rect");
+      bg.setAttribute("x", 16); bg.setAttribute("y", 16);
+      bg.setAttribute("width", 408); bg.setAttribute("height", 248);
+      bg.setAttribute("rx", 14);
+      bg.setAttribute("fill", "var(--surface-muted)");
+      bg.setAttribute("stroke", "var(--border-strong)");
+      bg.setAttribute("stroke-dasharray", "6 4");
+      svg.appendChild(bg);
+
+      const t1 = document.createElementNS(NS, "text");
+      t1.setAttribute("x", 220); t1.setAttribute("y", 132);
+      t1.setAttribute("text-anchor", "middle");
+      t1.setAttribute("font-size", "18");
+      t1.setAttribute("font-weight", "700");
+      t1.setAttribute("fill", "var(--text)");
+      t1.textContent = "Quants punts has vist? Com els has agrupat?";
+      svg.appendChild(t1);
+
+      const t2 = document.createElementNS(NS, "text");
+      t2.setAttribute("x", 220); t2.setAttribute("y", 160);
+      t2.setAttribute("text-anchor", "middle");
+      t2.setAttribute("font-size", "13");
+      t2.setAttribute("fill", "var(--text-muted)");
+      t2.textContent = "Comparteix la teva estratègia i prem «Mostra per pintar grups».";
+      svg.appendChild(t2);
+    } else {
+      pat.pts.forEach(([gx, gy], idx) => {
+        const cx = 36 + gx * 56;
+        const cy = 28 + gy * 48;
+        const color = GROUP_COLORS[state.dotColors[idx] || 0].hex;
+
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", cx);
+        c.setAttribute("cy", cy);
+        c.setAttribute("r", 15);
+        c.setAttribute("fill", color);
+        c.setAttribute("stroke", "var(--surface)");
+        c.setAttribute("stroke-width", "2.5");
+        c.style.cursor = "pointer";
+        c.addEventListener("click", () => {
+          state.dotColors[idx] = state.dotColors[idx] === state.activeColorIdx ? 0 : state.activeColorIdx;
+          render();
+        });
+        svg.appendChild(c);
+      });
+    }
+
+    // Group breakdown readout
+    const counts = colorCounts();
+    const parts = [];
+    counts.forEach((cnt, idx) => {
+      if (cnt > 0 && idx > 0) parts.push(`${cnt} ${GROUP_COLORS[idx].name.toLowerCase()}`);
+    });
+    const paintedSum = counts.slice(1).reduce((s, v) => s + v, 0);
+    document.getElementById("copGroupSummary").textContent = state.visible
+      ? (parts.length ? `Agrupació pintada: ${parts.join(" + ")} (${paintedSum}/${pat.total})` : `Total: ${pat.total} punts · Clica els punts per pintar la teva manera de veure'ls.`)
+      : "Imatge oculta · Moment de conversa en parelles o gran grup!";
+
+    document.getElementById("copRevealBtn").textContent = state.visible ? "🙈 Amaga imatge" : "👁️ Mostra per pintar grups";
+
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    const picker = document.getElementById("copColorPicker");
+    picker.innerHTML = "";
+    GROUP_COLORS.forEach((c, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "color-dot-btn";
+      b.style.backgroundColor = c.hex;
+      b.title = `Pinzell: ${c.name}`;
+      b.onclick = () => { state.activeColorIdx = idx; render(); };
+      picker.appendChild(b);
+    });
+
+    document.getElementById("copDurationSel").addEventListener("change", e => {
+      state.durationSec = Number(e.target.value);
+    });
+    document.getElementById("copFlashBtn").addEventListener("click", flashPattern);
+    document.getElementById("copRevealBtn").addEventListener("click", () => {
+      if (timerId) { clearTimeout(timerId); timerId = null; }
+      state.visible = !state.visible;
+      render();
+    });
+    document.getElementById("copResetPaintBtn").addEventListener("click", () => {
+      state.dotColors = new Array(PATTERNS[state.patternIdx].pts.length).fill(0);
+      render();
+    });
+    document.getElementById("copExprInput").addEventListener("input", e => {
+      state.expr = e.target.value;
+      ML.evaluateChallenge();
+    });
+
+    loadPattern(state.patternIdx);
+  }
+
+  ML.copdull = { state, PATTERNS, colorCounts, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   Mòdul 12: Taula Pitagòrica i Patrons (Regularitats — Florence + NRICH)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const PAINT_COLORS = [
+    { id: 0, name: "Esborra", bg: "", text: "" },
+    { id: 1, name: "Blau", bg: "#2563eb", text: "#ffffff" },
+    { id: 2, name: "Verd", bg: "#16a34a", text: "#ffffff" },
+    { id: 3, name: "Taronja", bg: "#ea580c", text: "#ffffff" },
+    { id: 4, name: "Lila", bg: "#9333ea", text: "#ffffff" }
+  ];
+
+  const state = {
+    activeColor: 1,
+    hideProducts: false,
+    painted: {},   // "r-c" => colorId
+    revealed: {},  // "r-c" => true (when hideProducts is active)
+    selected: { r: 3, c: 4 }
+  };
+
+  function key(r, c) { return `${r}-${c}`; }
+
+  function applyPreset(type) {
+    state.painted = {};
+    if (type === "squares") {
+      for (let i = 1; i <= 10; i++) state.painted[key(i, i)] = 3;
+    } else if (type === "symmetry") {
+      state.painted[key(3, 7)] = 1;
+      state.painted[key(7, 3)] = 1;
+      state.painted[key(4, 9)] = 2;
+      state.painted[key(9, 4)] = 2;
+      state.painted[key(2, 8)] = 4;
+      state.painted[key(8, 2)] = 4;
+      for (let i = 1; i <= 10; i++) state.painted[key(i, i)] = 3;
+    } else if (type === "mult3") {
+      for (let r = 1; r <= 10; r++) {
+        for (let c = 1; c <= 10; c++) {
+          if ((r * c) % 3 === 0) state.painted[key(r, c)] = 2;
+        }
+      }
+    } else if (type === "mult5") {
+      for (let r = 1; r <= 10; r++) {
+        for (let c = 1; c <= 10; c++) {
+          if ((r * c) % 5 === 0) state.painted[key(r, c)] = 1;
+        }
+      }
+    } else if (type === "evens") {
+      for (let r = 1; r <= 10; r++) {
+        for (let c = 1; c <= 10; c++) {
+          if ((r * c) % 2 === 0) state.painted[key(r, c)] = 1;
+          else state.painted[key(r, c)] = 3;
+        }
+      }
+    }
+    render();
+  }
+
+  function paintedCount() {
+    return Object.keys(state.painted).length;
+  }
+
+  function render() {
+    document.querySelectorAll("#pitColorPicker button").forEach((b, i) => {
+      b.style.outline = i === state.activeColor ? "2.5px solid var(--text)" : "none";
+      b.style.outlineOffset = "2px";
+    });
+
+    const table = document.getElementById("pitTable");
+    table.innerHTML = "";
+
+    // Header row
+    const thead = document.createElement("thead");
+    const hRow = document.createElement("tr");
+    const corner = document.createElement("th");
+    corner.className = "pit-head pit-corner";
+    corner.textContent = "×";
+    hRow.appendChild(corner);
+
+    for (let c = 1; c <= 10; c++) {
+      const th = document.createElement("th");
+      th.className = `pit-head${state.selected && state.selected.c === c ? " pit-axis-hl" : ""}`;
+      th.textContent = c;
+      th.title = `Pinta tota la columna del ${c}`;
+      th.onclick = () => {
+        for (let r = 1; r <= 10; r++) {
+          if (state.activeColor === 0) delete state.painted[key(r, c)];
+          else state.painted[key(r, c)] = state.activeColor;
+        }
+        render();
+      };
+      hRow.appendChild(th);
+    }
+    thead.appendChild(hRow);
+    table.appendChild(thead);
+
+    // Body rows
+    const tbody = document.createElement("tbody");
+    for (let r = 1; r <= 10; r++) {
+      const tr = document.createElement("tr");
+      const rHead = document.createElement("th");
+      rHead.className = `pit-head${state.selected && state.selected.r === r ? " pit-axis-hl" : ""}`;
+      rHead.textContent = r;
+      rHead.title = `Pinta tota la fila del ${r}`;
+      rHead.onclick = () => {
+        for (let c = 1; c <= 10; c++) {
+          if (state.activeColor === 0) delete state.painted[key(r, c)];
+          else state.painted[key(r, c)] = state.activeColor;
+        }
+        render();
+      };
+      tr.appendChild(rHead);
+
+      for (let c = 1; c <= 10; c++) {
+        const td = document.createElement("td");
+        const k = key(r, c);
+        const paintId = state.painted[k] || 0;
+        const isSel = state.selected && state.selected.r === r && state.selected.c === c;
+        const isMirror = state.selected && state.selected.r === c && state.selected.c === r && r !== c;
+        const prod = r * c;
+        const showVal = !state.hideProducts || state.revealed[k];
+
+        td.className = `pit-cell tabular${isSel ? " pit-sel" : ""}${isMirror ? " pit-mirror" : ""}`;
+        if (paintId > 0) {
+          td.style.backgroundColor = PAINT_COLORS[paintId].bg;
+          td.style.color = PAINT_COLORS[paintId].text;
+        }
+        td.textContent = showVal ? prod : "·";
+        td.title = `${r} × ${c} = ${prod}`;
+
+        td.onclick = () => {
+          state.selected = { r, c };
+          if (state.hideProducts) {
+            state.revealed[k] = !state.revealed[k];
+          } else {
+            if (state.activeColor === 0 || state.painted[k] === state.activeColor) {
+              delete state.painted[k];
+            } else {
+              state.painted[k] = state.activeColor;
+            }
+          }
+          render();
+        };
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+
+    // Selection & Commutative Insight Readout
+    const info = document.getElementById("pitInfo");
+    if (state.selected) {
+      const { r, c } = state.selected;
+      const prod = r * c;
+      const hidden = state.hideProducts && !state.revealed[key(r, c)];
+      info.innerHTML = r === c
+        ? `<strong>${r} × ${c} = ${hidden ? "?" : prod}</strong> · Nombre quadrat (a la diagonal de simetria)`
+        : `<strong>${r} × ${c} = ${hidden ? "?" : prod}</strong> · Simètric commutatiu: <strong>${c} × ${r}</strong> (ressaltat en discontinu)`;
+    }
+    document.getElementById("pitPaintedCount").textContent = paintedCount();
+
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    const picker = document.getElementById("pitColorPicker");
+    picker.innerHTML = "";
+    PAINT_COLORS.forEach(c => {
+      const b = document.createElement("button");
+      b.type = "button";
+      if (c.id === 0) {
+        b.className = "btn btn-sm";
+        b.textContent = "🧹";
+        b.title = "Esborra color";
+      } else {
+        b.className = "color-dot-btn";
+        b.style.backgroundColor = c.bg;
+        b.title = `Pinta en ${c.name}`;
+      }
+      b.onclick = () => { state.activeColor = c.id; render(); };
+      picker.appendChild(b);
+    });
+
+    document.getElementById("pitHideProds").addEventListener("change", e => {
+      state.hideProducts = e.target.checked;
+      state.revealed = {};
+      render();
+    });
+    document.getElementById("pitPresetSq").addEventListener("click", () => applyPreset("squares"));
+    document.getElementById("pitPresetSym").addEventListener("click", () => applyPreset("symmetry"));
+    document.getElementById("pitPresetEvens").addEventListener("click", () => applyPreset("evens"));
+    document.getElementById("pitPresetM3").addEventListener("click", () => applyPreset("mult3"));
+    document.getElementById("pitClearBtn").addEventListener("click", () => {
+      state.painted = {};
+      state.revealed = {};
+      render();
+    });
+
+    applyPreset("squares");
+  }
+
+  ML.pitagorica = { state, paintedCount, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   MatesLab — Controlador principal
+   Mode Alumnat/Docent · Filtres Curriculars · LTHC NRICH · Comparador Florence
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const ALL_TABS = [
+    "reglets", "base10", "fraccions", "balanca",
+    "geopla", "rellotge", "euros", "recta",
+    "ampolla", "tangram", "copdull", "pitagorica"
+  ];
+
   ML.activeTab = "reglets";
   ML.roleMode = "docent"; // "docent" | "alumnat"
   ML.activityOpen = true;
-  ML.activeGuideTab = "fonament"; // "fonament" | "etapes" | "gestio" | "variables" | "obstacles"
+  ML.activeGuideTab = "fonament";
+  ML.filterCycle = "all";
+  ML.filterSense = "all";
 
-  ML.activeTierIdx = {
-    reglets: 0, base10: 0, fraccions: 0, balanca: 0,
-    geopla: 0, rellotge: 0, euros: 0, recta: 0
-  };
-  ML.hintLevel = {
-    reglets: 0, base10: 0, fraccions: 0, balanca: 0,
-    geopla: 0, rellotge: 0, euros: 0, recta: 0
-  };
-  ML.findings = {
-    reglets: [], base10: [], fraccions: [], balanca: [],
-    geopla: [], rellotge: [], euros: [], recta: []
-  };
-  ML.journal = {
-    reglets: { before: "", after: "" },
-    base10: { before: "", after: "" },
-    fraccions: { before: "", after: "" },
-    balanca: { before: "", after: "" },
-    geopla: { before: "", after: "" },
-    rellotge: { before: "", after: "" },
-    euros: { before: "", after: "" },
-    recta: { before: "", after: "" }
-  };
+  ML.activeTierIdx = {};
+  ML.hintLevel = {};
+  ML.findings = {};
+  ML.journal = {};
+  ML.snapshots = {};
+  ML.classConclusion = {};
+
+  ALL_TABS.forEach(t => {
+    ML.activeTierIdx[t] = 0;
+    ML.hintLevel[t] = 0;
+    ML.findings[t] = [];
+    ML.journal[t] = { before: "", after: "" };
+    ML.snapshots[t] = [];
+    ML.classConclusion[t] = "";
+  });
+
   ML.journalOpen = false;
 
   ML.getFindings = function (tab) {
     return ML.findings[tab] || [];
   };
+
+  /* -------------------- LocalStorage Persistence (Journal) -------------------- */
+  function loadPersistedJournal() {
+    try {
+      const raw = localStorage.getItem("mateslab-journal-v1");
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      ALL_TABS.forEach(t => {
+        if (parsed.journal && parsed.journal[t]) ML.journal[t] = parsed.journal[t];
+        if (parsed.conclusion && typeof parsed.conclusion[t] === "string") ML.classConclusion[t] = parsed.conclusion[t];
+      });
+    } catch (_) {}
+  }
+
+  function savePersistedJournal() {
+    try {
+      localStorage.setItem("mateslab-journal-v1", JSON.stringify({
+        journal: ML.journal,
+        conclusion: ML.classConclusion
+      }));
+    } catch (_) {}
+  }
 
   /* -------------------- Theme -------------------- */
   function applyTheme(theme) {
@@ -4225,6 +6100,45 @@ window.MatesLab = window.MatesLab || {};
     else applyTheme("light");
   }
 
+  /* -------------------- Curricular Filters (Millora 5) -------------------- */
+  function applyCurricularFilters() {
+    let visibleCount = 0;
+    let firstVisible = null;
+    let activeIsVisible = false;
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      const tab = btn.dataset.tab;
+      const meta = ML.CATALOG[tab];
+      const matchCycle = ML.filterCycle === "all" || (meta && meta.cycles.includes(ML.filterCycle));
+      const matchSense = ML.filterSense === "all" || (meta && meta.senses.includes(ML.filterSense));
+      const show = matchCycle && matchSense;
+
+      btn.classList.toggle("hidden", !show);
+      if (show) {
+        visibleCount += 1;
+        if (!firstVisible) firstVisible = tab;
+        if (tab === ML.activeTab) activeIsVisible = true;
+      }
+    });
+
+    document.querySelectorAll(".filter-cycle-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.cycle === ML.filterCycle);
+    });
+    document.querySelectorAll(".filter-sense-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.sense === ML.filterSense);
+    });
+
+    const countEl = document.getElementById("filterCount");
+    countEl.textContent = `${visibleCount} de ${ALL_TABS.length} materials`;
+
+    const resetBtn = document.getElementById("filterResetBtn");
+    resetBtn.classList.toggle("hidden", ML.filterCycle === "all" && ML.filterSense === "all");
+
+    if (!activeIsVisible && firstVisible) {
+      ML.setTab(firstVisible);
+    }
+  }
+
   /* -------------------- Role Mode (Alumnat vs Docent) -------------------- */
   ML.setRoleMode = function (mode) {
     ML.roleMode = mode === "alumnat" ? "alumnat" : "docent";
@@ -4237,6 +6151,9 @@ window.MatesLab = window.MatesLab || {};
     const layout = document.getElementById("mainGrid");
     sidebar.classList.toggle("hidden", !isDocent);
     layout.classList.toggle("guide-hidden", !isDocent);
+
+    // Hide curricular filter bar in Student mode for cleaner classroom focus
+    document.getElementById("filterBar").classList.toggle("hidden", !isDocent);
 
     if (!isDocent && !ML.activityOpen) {
       ML.activityOpen = true;
@@ -4255,6 +6172,35 @@ window.MatesLab = window.MatesLab || {};
     });
   };
 
+  function updatePrintSummary() {
+    const task = ML.LTHC_TASKS[ML.activeTab];
+    const box = document.getElementById("printTaskSummary");
+    if (!box || !task) return;
+    const j = ML.journal[ML.activeTab];
+    const concl = ML.classConclusion[ML.activeTab];
+    box.innerHTML = `
+      <h3 style="margin:0 0 6px;font-size:14px;">🎯 Activitat rica LTHC: ${task.title}</h3>
+      <ul style="margin:0 0 10px;padding-left:18px;font-size:12.5px;">
+        ${task.tiers.map(t => `<li><strong>${t.stars} ${t.label}:</strong> ${t.prompt}</li>`).join("")}
+      </ul>
+      ${(j.before || j.after || concl) ? `
+        <div style="font-size:12.5px;">
+          ${j.before ? `<p style="margin:4px 0;"><strong>Abans pensava:</strong> ${escapeHtml(j.before)}</p>` : ""}
+          ${j.after ? `<p style="margin:4px 0;"><strong>Ara penso:</strong> ${escapeHtml(j.after)}</p>` : ""}
+          ${concl ? `<p style="margin:4px 0;"><strong>Institucionalització (grup classe):</strong> ${escapeHtml(concl)}</p>` : ""}
+        </div>
+      ` : ""}
+    `;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   ML.renderGuide = function () {
     const g = ML.GUIDES[ML.activeTab];
     if (!g) return;
@@ -4263,37 +6209,180 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("guideCycles").textContent = g.cycles;
     document.getElementById("guideSense").textContent = g.sense;
 
-    // 1. Fonament matemàtic + Competències
     document.getElementById("guideFoundation").textContent = g.foundation;
-    const ceBox = document.getElementById("guideCompetencies");
-    ceBox.innerHTML = g.competencies.map(c => `<span class="ce-tag">${c}</span>`).join("");
+    document.getElementById("guideCompetencies").innerHTML = g.competencies.map(c => `<span class="ce-tag">${c}</span>`).join("");
 
-    // 2. Progressió per etapes (CI / CM / CS)
     document.getElementById("guideProgCI").textContent = g.progression.ci;
     document.getElementById("guideProgCM").textContent = g.progression.cm;
     document.getElementById("guideProgCS").textContent = g.progression.cs;
 
-    // 3. Gestió Florence + Bones preguntes
     document.getElementById("guidePhaseQ0").textContent = g.sessionFlow.q0;
     document.getElementById("guidePhaseExp").textContent = g.sessionFlow.exploration;
     document.getElementById("guidePhaseConv").textContent = g.sessionFlow.conversation;
     document.getElementById("guidePhaseInst").textContent = g.sessionFlow.institutionalization;
     document.getElementById("guideQuestions").innerHTML = g.questions.map(q => `<li>${q}</li>`).join("");
 
-    // 4. Variables didàctiques
-    const vBox = document.getElementById("guideVariables");
-    vBox.innerHTML = g.variables.map(v => `
+    document.getElementById("guideVariables").innerHTML = g.variables.map(v => `
       <div class="var-item">
         <strong>${v.name}</strong>
         <p>${v.effect}</p>
       </div>
     `).join("");
 
-    // 5. Obstacles, DUA i Extensió NRICH
     document.getElementById("guideMisconception").textContent = g.misconception;
     document.getElementById("guideDUA").textContent = g.dua;
     document.getElementById("guideExtension").textContent = g.extension;
+
+    updatePrintSummary();
   };
+
+  /* -------------------- Strategy Capture & Side-by-Side Comparator (Millora 4) -------------------- */
+  function stripIds(node) {
+    if (node.removeAttribute) node.removeAttribute("id");
+    if (node.querySelectorAll) {
+      node.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+    }
+    return node;
+  }
+
+  function captureBoardStrategy() {
+    const tab = ML.activeTab;
+    const meta = ML.CATALOG[tab];
+    const task = ML.LTHC_TASKS[tab];
+    const source = meta ? document.querySelector(meta.snapshotSel) : null;
+    if (!source) return;
+
+    const clone = stripIds(source.cloneNode(true));
+    let htmlMarkup = "";
+    if (meta.snapshotKind === "svg") {
+      htmlMarkup = clone.outerHTML;
+    } else {
+      htmlMarkup = `<div class="snap-html-scale">${clone.outerHTML}</div>`;
+    }
+
+    const list = ML.snapshots[tab];
+    const summary = (task && task.capture()) || ML.GUIDES[tab].title;
+    list.push({
+      id: Date.now() + Math.random(),
+      label: `Estratègia ${list.length + 1}`,
+      summary,
+      markup: htmlMarkup
+    });
+
+    updateCompareButton();
+
+    const btn = document.getElementById("captureStrategyBtn");
+    const orig = btn.textContent;
+    btn.textContent = "✅ Capturada!";
+    setTimeout(() => { btn.textContent = orig; }, 900);
+  }
+
+  function updateCompareButton() {
+    const list = ML.snapshots[ML.activeTab] || [];
+    const btn = document.getElementById("openCompareBtn");
+    btn.textContent = `🪞 Posa en comú (${list.length})`;
+  }
+
+  function renderCompareModal() {
+    const tab = ML.activeTab;
+    const list = ML.snapshots[tab] || [];
+    document.getElementById("compareModalTitle").textContent = `Posa en comú · ${ML.GUIDES[tab].title}`;
+    document.getElementById("classConclusionInput").value = ML.classConclusion[tab] || "";
+
+    const grid = document.getElementById("compareGrid");
+    grid.innerHTML = "";
+
+    if (list.length === 0) {
+      grid.innerHTML = `
+        <div class="subcard" style="text-align:center;padding:28px;">
+          <p style="margin:0;font-weight:600;">Encara no hi ha cap estratègia capturada per a aquest material.</p>
+          <p class="xs muted" style="margin:6px 0 0;">Tanca aquesta finestra, construeix una estratègia al tauler i prem <strong>«📸 Captura estratègia»</strong> per comparar-les aquí costat per costat!</p>
+        </div>
+      `;
+      return;
+    }
+
+    list.forEach((snap, idx) => {
+      const card = document.createElement("div");
+      card.className = "snap-card pop-in";
+
+      const top = document.createElement("div");
+      top.className = "row-between";
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.className = "snap-label-input";
+      inp.style.flex = "1";
+      inp.value = snap.label;
+      inp.setAttribute("aria-label", "Nom de l'estratègia");
+      inp.addEventListener("input", e => { snap.label = e.target.value; });
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn btn-sm btn-danger";
+      del.textContent = "✕";
+      del.title = "Elimina aquesta captura";
+      del.onclick = () => {
+        list.splice(idx, 1);
+        updateCompareButton();
+        renderCompareModal();
+      };
+      top.append(inp, del);
+
+      const preview = document.createElement("div");
+      preview.className = "snap-preview";
+      preview.innerHTML = snap.markup;
+
+      const sum = document.createElement("div");
+      sum.className = "xs mono muted";
+      sum.textContent = snap.summary;
+
+      card.append(top, preview, sum);
+      grid.appendChild(card);
+    });
+  }
+
+  function exportConversationSummary() {
+    const tab = ML.activeTab;
+    const g = ML.GUIDES[tab];
+    const task = ML.LTHC_TASKS[tab];
+    const list = ML.snapshots[tab] || [];
+    const j = ML.journal[tab];
+    const findings = ML.findings[tab] || [];
+    const concl = ML.classConclusion[tab] || "";
+
+    const lines = [
+      `MATESLAB · RESUM DE CONVERSA MATEMÀTICA`,
+      `========================================`,
+      `Material: ${g.title} (${g.cycles})`,
+      `Sentit: ${g.sense}`,
+      `Activitat rica: ${task.title}`,
+      ``,
+      `ESTRATÈGIES COMPARADES (${list.length}):`,
+      ...(list.length ? list.map((s, i) => `  ${i + 1}. ${s.label}: ${s.summary}`) : ["  (Cap captura)"]),
+      ``,
+      `TROBALLES GUARDADES (${findings.length}):`,
+      ...(findings.length ? findings.map(f => `  - ${f}`) : ["  (Cap troballa)"]),
+      ``,
+      `ABANS PENSAVA:`,
+      `  ${j.before || "(Sense anotacions)"}`,
+      ``,
+      `ARA PENSO:`,
+      `  ${j.after || "(Sense anotacions)"}`,
+      ``,
+      `CONCLUSIÓ DEL GRUP CLASSE (INSTITUCIONALITZACIÓ):`,
+      `  ${concl || "(Sense anotacions)"}`
+    ];
+
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `mateslab-${tab}-conversa.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
 
   /* -------------------- LTHC Rich Tasks + Progressive Hints + Collector -------------------- */
   ML.evaluateChallenge = function () {
@@ -4320,7 +6409,7 @@ window.MatesLab = window.MatesLab || {};
     if (list.length === 0) {
       const empty = document.createElement("span");
       empty.className = "xs muted";
-      empty.textContent = "Encara no has guardat cap solució. Prem «Guarda troballa» per recollir i comparar estratègies.";
+      empty.textContent = "Encara no has guardat cap solució. Prem «Guarda troballa» o «Captura estratègia» per comparar camins.";
       tray.appendChild(empty);
       return;
     }
@@ -4354,8 +6443,7 @@ window.MatesLab = window.MatesLab || {};
       btn.disabled = false;
     } else {
       box.classList.remove("hidden");
-      const items = tier.hints.slice(0, lvl).map((h, i) => `<div><strong>Pista ${i + 1}:</strong> ${h}</div>`).join("");
-      box.innerHTML = items;
+      box.innerHTML = tier.hints.slice(0, lvl).map((h, i) => `<div><strong>Pista ${i + 1}:</strong> ${h}</div>`).join("");
       if (lvl < tier.hints.length) {
         btn.textContent = `💡 Una altra pista (${lvl + 1}/${tier.hints.length})`;
         btn.disabled = false;
@@ -4400,8 +6488,8 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("challengePrompt").textContent = tier.prompt;
     renderHints(tier);
     renderFindings();
+    updateCompareButton();
 
-    // Sync Florence Conjecture Journal fields
     const jBox = document.getElementById("journalBox");
     jBox.classList.toggle("hidden", !ML.journalOpen);
     document.getElementById("journalBefore").value = ML.journal[ML.activeTab].before;
@@ -4434,6 +6522,7 @@ window.MatesLab = window.MatesLab || {};
   /* -------------------- Bootstrap -------------------- */
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
+    loadPersistedJournal();
 
     document.getElementById("themeToggleBtn").addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme") || "light";
@@ -4443,6 +6532,25 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("roleStudentBtn").addEventListener("click", () => ML.setRoleMode("alumnat"));
     document.getElementById("roleTeacherBtn").addEventListener("click", () => ML.setRoleMode("docent"));
 
+    // Curricular filter bindings
+    document.querySelectorAll(".filter-cycle-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ML.filterCycle = btn.dataset.cycle;
+        applyCurricularFilters();
+      });
+    });
+    document.querySelectorAll(".filter-sense-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ML.filterSense = btn.dataset.sense;
+        applyCurricularFilters();
+      });
+    });
+    document.getElementById("filterResetBtn").addEventListener("click", () => {
+      ML.filterCycle = "all";
+      ML.filterSense = "all";
+      applyCurricularFilters();
+    });
+
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => ML.setTab(btn.dataset.tab));
     });
@@ -4451,7 +6559,28 @@ window.MatesLab = window.MatesLab || {};
       btn.addEventListener("click", () => ML.setGuideSubTab(btn.dataset.guideTab));
     });
 
-    document.getElementById("printGuideBtn").addEventListener("click", () => window.print());
+    document.getElementById("printGuideBtn").addEventListener("click", () => {
+      updatePrintSummary();
+      window.print();
+    });
+
+    // Share clean Student Mode link (Moodle / Classroom)
+    document.getElementById("copyStudentLinkBtn").addEventListener("click", () => {
+      const base = window.location.href.split("?")[0].split("#")[0];
+      const url = `${base}?mode=alumnat#${ML.activeTab}`;
+      const btn = document.getElementById("copyStudentLinkBtn");
+      const showCopied = () => {
+        btn.textContent = "✅ Copiat!";
+        setTimeout(() => { btn.textContent = "🔗 Enllaç alumnat"; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(showCopied).catch(() => {
+          window.prompt("Copia aquest enllaç per compartir amb l'alumnat:", url);
+        });
+      } else {
+        window.prompt("Copia aquest enllaç per compartir amb l'alumnat:", url);
+      }
+    });
 
     document.getElementById("toggleChallengeBtn").addEventListener("click", () => {
       ML.activityOpen = !ML.activityOpen;
@@ -4484,6 +6613,30 @@ window.MatesLab = window.MatesLab || {};
       }
     });
 
+    // Strategy Capture & Comparator modal bindings
+    document.getElementById("captureStrategyBtn").addEventListener("click", captureBoardStrategy);
+    document.getElementById("openCompareBtn").addEventListener("click", () => {
+      renderCompareModal();
+      document.getElementById("compareModal").classList.remove("hidden");
+    });
+    document.getElementById("closeCompareBtn").addEventListener("click", () => {
+      document.getElementById("compareModal").classList.add("hidden");
+    });
+    document.getElementById("compareModal").addEventListener("click", e => {
+      if (e.target.id === "compareModal") document.getElementById("compareModal").classList.add("hidden");
+    });
+    document.getElementById("clearSnapsBtn").addEventListener("click", () => {
+      ML.snapshots[ML.activeTab] = [];
+      updateCompareButton();
+      renderCompareModal();
+    });
+    document.getElementById("classConclusionInput").addEventListener("input", e => {
+      ML.classConclusion[ML.activeTab] = e.target.value;
+      savePersistedJournal();
+      updatePrintSummary();
+    });
+    document.getElementById("exportConvBtn").addEventListener("click", exportConversationSummary);
+
     document.getElementById("toggleJournalBtn").addEventListener("click", () => {
       ML.journalOpen = !ML.journalOpen;
       document.getElementById("journalBox").classList.toggle("hidden", !ML.journalOpen);
@@ -4491,12 +6644,16 @@ window.MatesLab = window.MatesLab || {};
 
     document.getElementById("journalBefore").addEventListener("input", e => {
       ML.journal[ML.activeTab].before = e.target.value;
+      savePersistedJournal();
+      updatePrintSummary();
     });
     document.getElementById("journalAfter").addEventListener("input", e => {
       ML.journal[ML.activeTab].after = e.target.value;
+      savePersistedJournal();
+      updatePrintSummary();
     });
 
-    // Init all 8 manipulative modules
+    // Init all 12 manipulative modules
     ML.reglets.init();
     ML.base10.init();
     ML.fraccions.init();
@@ -4505,15 +6662,19 @@ window.MatesLab = window.MatesLab || {};
     ML.rellotge.init();
     ML.euros.init();
     ML.recta.init();
+    ML.ampolla.init();
+    ML.tangram.init();
+    ML.copdull.init();
+    ML.pitagorica.init();
 
     // Support URL params ?mode=alumnat and hash #tab
     const params = new URLSearchParams(window.location.search);
     ML.setRoleMode(params.get("mode") === "alumnat" ? "alumnat" : "docent");
     ML.setGuideSubTab("fonament");
+    applyCurricularFilters();
 
     const hashTab = (window.location.hash || "").replace("#", "");
-    const validTabs = Object.keys(ML.GUIDES);
-    ML.setTab(validTabs.includes(hashTab) ? hashTab : "reglets");
+    ML.setTab(ALL_TABS.includes(hashTab) ? hashTab : "reglets");
   });
 })(window.MatesLab);
 
