@@ -1818,6 +1818,227 @@ html, body {
   }
 }
 
+/* ==========================================================================
+   Pantalla d'Inici (Home Catàleg) i Mòduls Estocàstics (Daus, Ruleta, Gràfics)
+   ========================================================================== */
+
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 2px 2px;
+}
+
+.home-hero h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.home-hero p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.catalog-card-desc {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.catalog-card-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 130ms ease;
+}
+.back-btn:hover {
+  background: var(--surface-muted);
+  border-color: var(--primary);
+}
+
+/* Module 13: Daus Histogram */
+.dice-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.dice-pair {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hist-grid {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  min-height: 210px;
+  padding: 12px 8px 4px;
+  overflow-x: auto;
+}
+
+.hist-col {
+  flex: 1;
+  min-width: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.hist-count {
+  font-size: 11.5px;
+  font-weight: 700;
+  min-height: 16px;
+  color: var(--text);
+}
+
+.hist-bar-track {
+  width: 100%;
+  max-width: 38px;
+  height: 135px;
+  background: var(--surface-muted);
+  border-radius: 6px 6px 3px 3px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.hist-bar-fill {
+  width: 100%;
+  border-radius: 5px 5px 0 0;
+  transition: height 240ms ease;
+}
+
+.hist-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.hist-sub {
+  font-size: 10.5px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--text-muted);
+  min-height: 26px;
+}
+
+/* Module 14: Ruleta */
+.rul-wheel-group {
+  transform-origin: 130px 130px;
+  transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Module 15: Estadística (Torres i Mitjana Visual) */
+.est-chart-wrap {
+  position: relative;
+  padding: 16px 12px 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.est-stage {
+  position: relative;
+  height: 240px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.est-mean-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 2.5px dashed var(--primary);
+  z-index: 10;
+  pointer-events: none;
+  transition: bottom 240ms ease;
+}
+
+.est-mean-tag {
+  position: absolute;
+  right: 6px;
+  top: -22px;
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.est-col {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.est-stack-wrap {
+  width: 100%;
+  max-width: 58px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.est-block {
+  width: 100%;
+  border-radius: 4px;
+  transition: height 260ms ease, background-color 220ms ease;
+}
+
+.est-col-footer {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.est-col-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.est-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+
 
 
 
@@ -1830,13 +2051,18 @@ html, body {
     <!-- Clean Single-Row Header -->
     <header class="site-header">
       <div class="toolbar-group" style="gap:10px;">
-        <div class="brand-mark" aria-hidden="true">M</div>
-        <h1 style="margin:0;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em;">MatesLab</h1>
-        <button id="openCatalogBtn" type="button" class="material-picker-btn" aria-haspopup="dialog">
+        <button id="backHomeBtn" type="button" class="back-btn hidden" title="Torna a la selecció de materials">
+          <span aria-hidden="true">←</span><span>Materials</span>
+        </button>
+        <div id="homeBrandGroup" class="toolbar-group" style="gap:10px;">
+          <div class="brand-mark" aria-hidden="true">M</div>
+          <h1 style="margin:0;font-size:1.15rem;font-weight:800;letter-spacing:-0.02em;">MatesLab</h1>
+          <span class="pill">Educació Primària</span>
+        </div>
+        <div id="activeMaterialBadge" class="toolbar-group hidden" style="gap:8px;font-weight:750;font-size:15px;">
           <span id="currentMaterialIcon" aria-hidden="true">🧱</span>
           <span id="currentMaterialName">Reglets de Cuisenaire</span>
-          <span class="material-picker-caret" aria-hidden="true">▾ Tots (12)</span>
-        </button>
+        </div>
       </div>
 
       <div class="header-actions">
@@ -1844,7 +2070,7 @@ html, body {
           <button id="roleStudentBtn" type="button"><span aria-hidden="true">🧒</span> Alumnat</button>
           <button id="roleTeacherBtn" type="button" class="active"><span aria-hidden="true">👩‍🏫</span> Docent</button>
         </div>
-        <button id="openGuideBtn" type="button" class="btn btn-primary">
+        <button id="openGuideBtn" type="button" class="btn btn-primary hidden">
           <span aria-hidden="true">📘</span><span>Guia docent</span>
         </button>
         <button id="themeToggleBtn" type="button" class="btn" title="Canvia entre mode clar i fosc" aria-label="Canvia tema">
@@ -1852,6 +2078,42 @@ html, body {
         </button>
       </div>
     </header>
+
+    <!-- ==================== PÀGINA D'INICI: SELECCIÓ DE MATERIAL ==================== -->
+    <section id="homeView" class="stack" aria-label="Selecció de material manipulatiu">
+      <div class="home-hero">
+        <h2>Tria un material manipulatiu</h2>
+        <p>15 entorns interactius per a l'aula de primària amb tasques riques (NRICH) i fonament matemàtic (Programa Florence).</p>
+      </div>
+
+      <div id="filterBar" class="filter-bar" aria-label="Filtres curriculars">
+        <div class="filter-group">
+          <span class="filter-label">Cicle:</span>
+          <button type="button" class="filter-chip filter-cycle-btn active" data-cycle="all">Tots</button>
+          <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CI">CI (1r–2n)</button>
+          <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CM">CM (3r–4t)</button>
+          <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CS">CS (5è–6è)</button>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Sentit:</span>
+          <button type="button" class="filter-chip filter-sense-btn active" data-sense="all">Tots</button>
+          <button type="button" class="filter-chip filter-sense-btn" data-sense="numeric">Numèric</button>
+          <button type="button" class="filter-chip filter-sense-btn" data-sense="mesura">Mesura</button>
+          <button type="button" class="filter-chip filter-sense-btn" data-sense="espacial">Espacial</button>
+          <button type="button" class="filter-chip filter-sense-btn" data-sense="algebraic">Algebraic</button>
+          <button type="button" class="filter-chip filter-sense-btn" data-sense="estocastic">Estocàstic</button>
+        </div>
+        <div class="filter-group">
+          <span id="filterCount" class="xs muted tabular">15 de 15 materials</span>
+          <button id="filterResetBtn" type="button" class="btn btn-sm btn-soft hidden">Restableix</button>
+        </div>
+      </div>
+
+      <div id="catalogGrid" class="catalog-grid"></div>
+    </section>
+
+    <!-- ==================== VISTA DE TREBALL (MANIPULATIU ACTIU) ==================== -->
+    <div id="workspaceView" class="stack hidden">
 
     <!-- Calm Collapsible Activity Ribbon (LTHC NRICH + Florence) -->
     <section id="challengePanel" class="card challenge-bar activity-ribbon" aria-live="polite">
@@ -2473,46 +2735,155 @@ html, body {
           <p class="xs muted" style="margin:0;">Clica qualsevol casella per pintar-la (o revelar-la en mode taula buida). Clica els números de la fila o columna blava per pintar tota la taula d'un nombre.</p>
         </section>
 
+        <!-- ==================== 13. LABORATORI DE DAUS (ESTOCÀSTIC) ==================== -->
+        <section id="panel-daus" class="tab-panel card stack hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <div class="segmented">
+                <button id="dausMode1Btn" type="button">1 dau (1–6)</button>
+                <button id="dausMode2Btn" type="button" class="active">Suma de 2 daus (2–12)</button>
+              </div>
+              <label class="check-label"><input id="dausShowTheory" type="checkbox" /> % teòric</label>
+              <label id="dausMatrixWrap" class="check-label"><input id="dausShowMatrix" type="checkbox" /> Mostra taula de casos (6×6)</label>
+            </div>
+            <button id="dausClearBtn" type="button" class="btn btn-sm">Reinicia</button>
+          </div>
+
+          <div class="subcard dice-stage">
+            <div class="dice-pair">
+              <svg id="dausDie1" viewBox="0 0 60 60" style="width:54px;height:54px;" aria-label="Dau 1"></svg>
+              <span id="dausPlusSign" style="font-size:20px;font-weight:800;color:var(--text-muted);">+</span>
+              <svg id="dausDie2" viewBox="0 0 60 60" style="width:54px;height:54px;" aria-label="Dau 2"></svg>
+              <div style="margin-left:8px;">
+                <div class="xs muted">Últim resultat</div>
+                <div id="dausLastResult" class="mono tabular" style="font-size:26px;font-weight:800;line-height:1.1;">—</div>
+              </div>
+            </div>
+
+            <div class="toolbar-group" style="gap:6px;">
+              <button id="dausRoll1Btn" type="button" class="btn btn-sm btn-primary">🎲 Llança (1)</button>
+              <button id="dausRoll10Btn" type="button" class="btn btn-sm btn-soft">+10</button>
+              <button id="dausRoll50Btn" type="button" class="btn btn-sm btn-soft">+50</button>
+              <button id="dausRoll200Btn" type="button" class="btn btn-sm btn-soft">+200</button>
+            </div>
+
+            <div class="xs muted" style="text-align:right;">
+              <div>Tirades: <strong id="dausTotalRolls" class="mono tabular" style="color:var(--text);">0</strong></div>
+              <div>Moda: <strong id="dausModeReadout" class="mono tabular" style="color:var(--primary);">—</strong></div>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <div id="dausHistogram" class="hist-grid"></div>
+          </div>
+
+          <div id="dausMatrixBox" class="subcard stack hidden" style="gap:8px;">
+            <div class="row-between xs">
+              <strong>Espai mostral: 6 × 6 = 36 casos equiprobables</strong>
+              <span class="muted">El 7 apareix 6 vegades (6/36) · El 2 i el 12 només 1 vegada (1/36)</span>
+            </div>
+            <div class="pit-wrap">
+              <table id="dausMatrixTable" class="pit-table" style="min-width:280px;max-width:420px;margin:0 auto;"></table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 14. RULETA D'ATZAR (ESTOCÀSTIC) ==================== -->
+        <section id="panel-ruleta" class="tab-panel card stack hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="xs muted" for="rulSectorSel">Sectors:</label>
+              <select id="rulSectorSel" class="tan-select">
+                <option value="2">2 sectors</option>
+                <option value="4" selected>4 sectors</option>
+                <option value="6">6 sectors</option>
+                <option value="8">8 sectors</option>
+              </select>
+              <label class="check-label"><input id="rulShowTheory" type="checkbox" checked /> Probabilitat teòrica</label>
+            </div>
+            <div class="toolbar-group">
+              <button id="rulPresetFair" type="button" class="btn btn-sm btn-soft">Justa (4 iguals)</button>
+              <button id="rulPresetUnfair" type="button" class="btn btn-sm btn-soft">Injusta (3/4)</button>
+              <button id="rulPresetHalves" type="button" class="btn btn-sm btn-soft">1/2 · 1/4 · 1/8</button>
+              <button id="rulClearBtn" type="button" class="btn btn-sm">Reinicia</button>
+            </div>
+          </div>
+
+          <div class="amp-layout" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+            <div class="subcard amp-bottle-card">
+              <svg id="rulSvg" viewBox="0 0 260 260" style="width:225px;height:auto;display:block;user-select:none;" role="img" aria-label="Ruleta editable de probabilitat">
+                <g id="rulWheelGroup" class="rul-wheel-group"></g>
+                <!-- Fixed top pointer -->
+                <polygon points="130,30 120,8 140,8" fill="var(--text)" stroke="var(--surface)" stroke-width="2" />
+              </svg>
+              <div id="rulLastColor" class="xs" style="font-weight:700;">Fes clic a un sector per canviar-ne el color</div>
+              <div class="toolbar-group" style="justify-content:center;gap:6px;">
+                <button id="rulSpin1Btn" type="button" class="btn btn-sm btn-primary">🎡 Gira (1)</button>
+                <button id="rulSpin10Btn" type="button" class="btn btn-sm btn-soft">+10</button>
+                <button id="rulSpin50Btn" type="button" class="btn btn-sm btn-soft">+50</button>
+              </div>
+              <div class="xs muted">Total girs: <strong id="rulTotalSpins" class="mono tabular" style="color:var(--text);">0</strong></div>
+            </div>
+
+            <div class="subcard stack" style="gap:10px;">
+              <div class="row-between">
+                <strong class="small">📊 Freqüència observada vs. teòrica</strong>
+                <span class="xs muted">Clica els sectors per editar colors</span>
+              </div>
+              <div id="rulFreqTable" class="stack" style="gap:10px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 15. TALLER DE GRÀFICS I MITJANA (ESTOCÀSTIC) ==================== -->
+        <section id="panel-estadistica" class="tab-panel card stack hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button data-preset="llibres" type="button" class="est-preset-btn btn btn-sm btn-soft active">📚 Llibres</button>
+              <button data-preset="punts" type="button" class="est-preset-btn btn btn-sm btn-soft">🏆 Punts equips</button>
+              <button data-preset="transport" type="button" class="est-preset-btn btn btn-sm btn-soft">🚲 Transport</button>
+              <label class="check-label"><input id="estShowStats" type="checkbox" checked /> Mostra estadístics</label>
+            </div>
+            <button id="estLevelBtn" type="button" class="btn btn-sm">⚖️ Anivella les torres (= Mitjana)</button>
+          </div>
+
+          <div class="est-metrics-row">
+            <div class="metric-box">
+              <div class="xs muted">Total dades</div>
+              <div id="estTotal" class="metric-val tabular" style="font-size:15px;">20 llibres</div>
+            </div>
+            <div class="metric-box">
+              <div class="xs muted">Mitjana</div>
+              <div id="estMean" class="metric-val tabular primary-text">4</div>
+            </div>
+            <div class="metric-box">
+              <div class="xs muted">Mediana</div>
+              <div id="estMedian" class="metric-val tabular">4</div>
+            </div>
+            <div class="metric-box">
+              <div class="xs muted">Moda</div>
+              <div id="estMode" class="metric-val tabular" style="font-size:14px;">Biel (6)</div>
+            </div>
+            <div class="metric-box">
+              <div class="xs muted">Rang (màx−mín)</div>
+              <div id="estRange" class="metric-val tabular">4</div>
+            </div>
+          </div>
+
+          <div class="est-chart-wrap">
+            <div style="position:relative;">
+              <div id="estMeanLine" class="est-mean-line" style="bottom:33%;">
+                <span id="estMeanLineLabel" class="est-mean-tag mono">Mitjana: 4</span>
+              </div>
+              <div id="estChart" class="est-stage"></div>
+            </div>
+          </div>
+          <p class="xs muted" style="margin:0;">Modifica cada torre amb «+» i «−» per observar en temps real com canvien la mitjana, la mediana, la moda i el rang.</p>
+        </section>
+
       </main>
     </div>
-
-    <!-- Visual Material Catalog Modal (12 Materials + Curricular Filters) -->
-    <div id="catalogModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle">
-      <div class="modal-sheet">
-        <div class="row-between" style="padding-bottom:12px;border-bottom:1px solid var(--border);">
-          <div>
-            <span class="guide-eyebrow">Catàleg curricular · Programa Florence &amp; NRICH</span>
-            <h2 id="catalogModalTitle" style="margin:2px 0 0;font-size:18px;font-weight:750;">Tria un material manipulatiu</h2>
-          </div>
-          <button id="closeCatalogBtn" type="button" class="btn btn-sm btn-soft">Tanca ✕</button>
-        </div>
-
-        <div id="filterBar" class="filter-bar" aria-label="Filtres curriculars">
-          <div class="filter-group">
-            <span class="filter-label">Cicle:</span>
-            <button type="button" class="filter-chip filter-cycle-btn active" data-cycle="all">Tots</button>
-            <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CI">CI (1r–2n)</button>
-            <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CM">CM (3r–4t)</button>
-            <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CS">CS (5è–6è)</button>
-          </div>
-          <div class="filter-group">
-            <span class="filter-label">Sentit:</span>
-            <button type="button" class="filter-chip filter-sense-btn active" data-sense="all">Tots</button>
-            <button type="button" class="filter-chip filter-sense-btn" data-sense="numeric">Numèric</button>
-            <button type="button" class="filter-chip filter-sense-btn" data-sense="mesura">Mesura</button>
-            <button type="button" class="filter-chip filter-sense-btn" data-sense="espacial">Espacial</button>
-            <button type="button" class="filter-chip filter-sense-btn" data-sense="algebraic">Algebraic</button>
-            <button type="button" class="filter-chip filter-sense-btn" data-sense="estocastic">Estocàstic</button>
-          </div>
-          <div class="filter-group">
-            <span id="filterCount" class="xs muted tabular">12 de 12 materials</span>
-            <button id="filterResetBtn" type="button" class="btn btn-sm btn-soft hidden">Restableix</button>
-          </div>
-        </div>
-
-        <div id="catalogGrid" class="catalog-grid"></div>
-      </div>
-    </div>
+    </div><!-- /#workspaceView -->
 
     <!-- Slide-over Teacher Guide Drawer (Programa Florence + NRICH Teacher Notes) -->
     <div id="guideDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
@@ -2697,18 +3068,21 @@ window.MatesLab = window.MatesLab || {};
      CATÀLEG CURRICULAR (Filtres per Cicle i Sentit Matemàtic · Catalunya)
      ======================================================================== */
   ML.CATALOG = {
-    reglets:    { cycles: ["CI", "CM", "CS"], senses: ["numeric", "algebraic"], snapshotSel: "#rodBoard", snapshotKind: "html" },
-    base10:     { cycles: ["CI", "CM", "CS"], senses: ["numeric"],              snapshotSel: "#panel-base10 .b10-mat", snapshotKind: "html" },
-    fraccions:  { cycles: ["CM", "CS"],       senses: ["numeric", "mesura"],    snapshotSel: "#panel-fraccions .subcard", snapshotKind: "html" },
-    balanca:    { cycles: ["CI", "CM", "CS"], senses: ["algebraic", "numeric"], snapshotSel: "#balSvg", snapshotKind: "svg" },
-    geopla:     { cycles: ["CI", "CM", "CS"], senses: ["espacial", "mesura"],   snapshotSel: "#geoSvg", snapshotKind: "svg" },
-    rellotge:   { cycles: ["CI", "CM"],       senses: ["mesura", "numeric"],    snapshotSel: "#clkSvg", snapshotKind: "svg" },
-    euros:      { cycles: ["CI", "CM", "CS"], senses: ["numeric", "mesura"],    snapshotSel: "#panel-euros .euro-counter-area", snapshotKind: "html" },
-    recta:      { cycles: ["CI", "CM", "CS"], senses: ["numeric"],              snapshotSel: "#nlSvg", snapshotKind: "svg" },
-    ampolla:    { cycles: ["CM", "CS"],       senses: ["estocastic"],           snapshotSel: "#ampFreqTable", snapshotKind: "html" },
-    tangram:    { cycles: ["CI", "CM", "CS"], senses: ["espacial", "mesura"],   snapshotSel: "#tanSvg", snapshotKind: "svg" },
-    copdull:    { cycles: ["CI", "CM", "CS"], senses: ["numeric", "algebraic"], snapshotSel: "#copSvg", snapshotKind: "svg" },
-    pitagorica: { cycles: ["CM", "CS"],       senses: ["numeric", "algebraic"], snapshotSel: "#pitTable", snapshotKind: "html" }
+    reglets:     { cycles: ["CI", "CM", "CS"], senses: ["numeric", "algebraic"], tagline: "Descomposició, murs del 10, multiplicació i proporcionalitat.", snapshotSel: "#rodBoard", snapshotKind: "html" },
+    base10:      { cycles: ["CI", "CM", "CS"], senses: ["numeric"],              tagline: "Valor posicional, agrupació, desagrupació i lectura en català.", snapshotSel: "#panel-base10 .b10-mat", snapshotKind: "html" },
+    fraccions:   { cycles: ["CM", "CS"],       senses: ["numeric", "mesura"],    tagline: "Equivalències al mur, suma a la unitat i model circular.", snapshotSel: "#panel-fraccions .subcard", snapshotKind: "html" },
+    balanca:     { cycles: ["CI", "CM", "CS"], senses: ["algebraic", "numeric"], tagline: "Signe igual com a equivalència i caixa misteriosa x.", snapshotSel: "#balSvg", snapshotKind: "svg" },
+    geopla:      { cycles: ["CI", "CM", "CS"], senses: ["espacial", "mesura"],   tagline: "Polígons, àrea exacta, perímetre i nivells de Van Hiele.", snapshotSel: "#geoSvg", snapshotKind: "svg" },
+    rellotge:    { cycles: ["CI", "CM"],       senses: ["mesura", "numeric"],    tagline: "Esfera manipulable i lectura en el sistema català de quarts.", snapshotSel: "#clkSvg", snapshotKind: "svg" },
+    euros:       { cycles: ["CI", "CM", "CS"], senses: ["numeric", "mesura"],    tagline: "Monedes, bitllets, decimals i Mode Botiga amb càlcul del canvi.", snapshotSel: "#panel-euros .euro-counter-area", snapshotKind: "html" },
+    recta:       { cycles: ["CI", "CM", "CS"], senses: ["numeric"],              tagline: "Salts de càlcul mental amb naturals, enters i decimals.", snapshotSel: "#nlSvg", snapshotKind: "svg" },
+    ampolla:     { cycles: ["CM", "CS"],       senses: ["estocastic"],           tagline: "Guia Florence: inferència d'atzar amb boles ocultes.", snapshotSel: "#ampFreqTable", snapshotKind: "html" },
+    tangram:     { cycles: ["CI", "CM", "CS"], senses: ["espacial", "mesura"],   tagline: "Guia Florence: 7 peces per investigar àrea vs. perímetre.", snapshotSel: "#tanSvg", snapshotKind: "svg" },
+    copdull:     { cycles: ["CI", "CM", "CS"], senses: ["numeric", "algebraic"], tagline: "Guia Florence: subitització, flaix i agrupacions visuals.", snapshotSel: "#copSvg", snapshotKind: "svg" },
+    pitagorica:  { cycles: ["CM", "CS"],       senses: ["numeric", "algebraic"], tagline: "Simetria commutativa, múltiples, paritat i taula buida.", snapshotSel: "#pitTable", snapshotKind: "html" },
+    daus:        { cycles: ["CI", "CM", "CS"], senses: ["estocastic", "numeric"], tagline: "1 dau vs. suma de 2 daus, histograma i taula de 36 casos.", snapshotSel: "#dausHistogram", snapshotKind: "html" },
+    ruleta:      { cycles: ["CI", "CM", "CS"], senses: ["estocastic", "mesura"], tagline: "Ruleta editable: probabilitat geomètrica, fraccions i girs.", snapshotSel: "#rulSvg", snapshotKind: "svg" },
+    estadistica: { cycles: ["CI", "CM", "CS"], senses: ["estocastic", "numeric"], tagline: "Gràfics de barres, moda, mediana i mitjana anivellant torres.", snapshotSel: "#panel-estadistica .est-chart-wrap", snapshotKind: "html" }
   };
 
   /* ========================================================================
@@ -3097,6 +3471,102 @@ window.MatesLab = window.MatesLab || {};
       misconception: "Tractar les 100 multiplicacions com 100 fets inconnexos que s'han de recitar per ordre (ex. haver de començar des de 7×1 per recordar 7×8).",
       dua: "Oferir l'estructura visual completa i els colors per patrons ajuda enormement l'alumnat amb dificultats de memòria verbal (discalcúlia) a recolzar-se en estratègies de càlcul.",
       extension: "«Agafa qualsevol rectangle de 2×2 caselles dins de la taula pitagòrica i multiplica les dues diagonals en creu. Què observes? Funciona en TOTS els rectangles de la taula? Com ho demostraries?»"
+    },
+
+    daus: {
+      title: "Laboratori de Daus (Equiprobabilitat)",
+      cycles: "CI · CM · CS",
+      sense: "Sentit estocàstic i numèric",
+      competencies: ["CE1 · Modelitzar", "CE3 · Conjectures", "CE6 · Hipòtesis fonamentades"],
+      foundation: "Contrastar el llançament d'1 dau (distribució uniforme equiprobable: P = 1/6 per a cada cara) amb la suma de 2 daus (distribució triangular sobre 36 casos equiprobables a l'espai mostral {1..6}×{1..6}) desmunta el biaix d'equiprobabilitat: que un esdeveniment tingui 11 resultats possibles (del 2 al 12) NO implica que tots tinguin la mateixa probabilitat. El 7 apareix 6 vegades (6/36 = 1/6) mentre que el 2 i el 12 només apareixen 1 vegada (1/36).",
+      progression: {
+        ci: "Jocs amb 1 dau: reconèixer que totes les cares tenen les mateixes possibilitats i registrar resultats en barres senzilles.",
+        cm: "Suma de 2 daus: experimentació amb 50–200 tirades per descobrir empíricament la forma de muntanya (el 6, 7 i 8 guanyen sovint) i posar en dubte si un joc és just.",
+        cs: "Construcció de la taula de doble entrada 6×6 (36 casos possibles), càlcul de probabilitat teòrica (regla de Laplace) i comparació amb la freqüència relativa."
+      },
+      sessionFlow: {
+        q0: "Qüestió inicial (Q0): «Si juguem a una cursa de cavalls amb la suma de 2 daus (del 2 al 12), quin número escolliries per guanyar? Tots tenen les mateixes oportunitats?»",
+        exploration: "Comença fent hipòtesi a «Abans pensava», llança 50 i després 200 vegades i observa la forma que pren l'histograma.",
+        conversation: "Quan l'alumnat detecti que el 7 domina, activa «Taula 6×6» i demana: «Per què (3,4) i (4,3) compten com dues maneres diferents de fer 7?»",
+        institutionalization: "Per calcular probabilitats en experiments compostos cal enumerar tots els casos elementals equiprobables (36 parelles ordenades, no 11 sumes)."
+      },
+      questions: [
+        "Si llancem 1 sol dau 6 vegades, sortirà exactament un 1, un 2, un 3, un 4, un 5 i un 6? Per què?",
+        "Per què la suma 1 és impossible amb 2 daus i quines sumes són igual de probables que el 5?",
+        "Com canviaries les regles d'un joc de 2 daus perquè fos just per a 2 jugadors?"
+      ],
+      variables: [
+        { name: "1 dau vs. Suma de 2 daus", effect: "Permet contraposar visualment una distribució plana (uniforme) amb una distribució en campana/triangle." },
+        { name: "Mostra petita (+1, +10) vs. mostra gran (+200)", effect: "Demostra la variabilitat aleatòria en poques tirades i l'estabilització cap al model teòric en moltes tirades." },
+        { name: "Taula de casos 6×6 i % teòrics (activables)", effect: "Reservables per a la fase de justificació i institucionalització (no mostrar abans d'explorar!)." }
+      ],
+      misconception: "Biaix d'equiprobabilitat («com que depèn de la sort, el 12 i el 7 tenen la mateixa probabilitat») i no distingir les parelles (2,5) i (5,2) com a resultats diferents.",
+      dua: "L'histograma creix en temps real al costat dels daus visuals, permetent entendre la tendència sense haver de fer càlculs de fraccions prèviament.",
+      extension: "«I si en lloc de sumar els 2 daus en fem la DIFERÈNCIA (el més gran menys el més petit)? Quins resultats són possibles (0..5) i quin sortirà més sovint?» (Problema clàssic de NRICH!)."
+    },
+
+    ruleta: {
+      title: "Ruleta d'Atzar (Probabilitat Geomètrica)",
+      cycles: "CI · CM · CS",
+      sense: "Sentit estocàstic i de la mesura",
+      competencies: ["CE1 · Modelitzar", "CE2 · Resoldre problemes", "CE5 · Connexions"],
+      foundation: "La ruleta representa la probabilitat geomètrica: la probabilitat d'un succés és proporcional a l'àrea (o angle central) del sector que ocupa sobre el cercle complet (360°). Aquest model crea un pont directe entre el Mur de Fraccions (1/2, 1/4, 1/8) i l'estadística, i permet treballar el disseny invers d'experiments: construir un dispositiu que compleixi unes probabilitats donades.",
+      progression: {
+        ci: "Disseny de ruletes per entendre «segur», «impossible», «molt probable» i «poc probable» pintant sectors de colors.",
+        cm: "Comparació de ruletes justes i injustes; connexió entre nombre de sectors (ex. 3 de 4) i major freqüència de sortida en 20–50 girs.",
+        cs: "Disseny de ruletes amb probabilitats fraccionàries exactes (1/2, 1/4, 1/8), contrast entre freqüència experimental i probabilitat teòrica en mostres grans."
+      },
+      sessionFlow: {
+        q0: "Qüestió inicial (Q0): «Com dissenyaries una ruleta de 8 sectors on el blau surti aproximadament la meitat de les vegades, el groc una quarta part i el verd i el vermell la resta a parts iguals?»",
+        exploration: "L'alumnat modifica els colors clicant directament als sectors, prediu què passarà i posa a prova la seva ruleta amb 10 i 50 girs.",
+        conversation: "Debat: «Si la ruleta és justa (4 sectors iguals de 25%), per què en 20 girs no han sortit exactament 5 de cada color? Vol dir que està trucada?»",
+        institutionalization: "La probabilitat teòrica descriu la tendència a llarg termini (fracció d'àrea), no el resultat exacte d'una mostra curta."
+      },
+      questions: [
+        "Si pintem 2 sectors blaus oposats (en lloc de 2 sectors blaus junts), canvia la probabilitat que surti blau?",
+        "Com faries una ruleta on sortir vermell tingui probabilitat 0 (impossible)? I probabilitat 1 (segur)?",
+        "Quina relació hi ha entre una ruleta de 4 sectors (2 blaus) i una de 8 sectors (4 blaus)?"
+      ],
+      variables: [
+        { name: "Nombre de sectors (2, 4, 6, 8)", effect: "Determina els denominadors possibles (meitats, quarts, sisens, vuitens) per treballar equivalències." },
+        { name: "Edició directa de colors per sector", effect: "Passa l'alumnat de mer observador a dissenyador d'experiments aleatoris." },
+        { name: "Mostrar / amagar probabilitat teòrica", effect: "Permet fer prediccions sense ajuda simbòlica abans de comprovar la fracció exacta." }
+      ],
+      misconception: "Creure que els sectors del mateix color han d'estar junts perquè «valguin el mateix» o pensar que si la probabilitat és 50%, en 10 girs han de sortir obligatòriament 5 i 5.",
+      dua: "El model circular enllaça amb el Mur de Fraccions i el Rellotge, reutilitzant la mateixa intuïció visual d'àrea.",
+      extension: "«Pots dissenyar una ruleta justa per a 3 jugadors usant 6 sectors? I usant 8 sectors? Per què sí o per què no?»"
+    },
+
+    estadistica: {
+      title: "Taller de Gràfics i Mitjana Visual",
+      cycles: "CI · CM · CS",
+      sense: "Sentit estocàstic i numèric",
+      competencies: ["CE1 · Modelitzar", "CE2 · Resoldre problemes", "CE6 · Comunicar"],
+      foundation: "L'estadística descriptiva a primària busca resumir i interpretar conjunts de dades reals sense reduir-ho a càlculs mecànics. La mitjana aritmètica té dos significats fonamentals: repartiment equitatiu («anivellar les torres» perquè totes tinguin la mateixa alçada conservant el total) i centre d'equilibri (la suma de desviacions positives i negatives s'anul·la). Contrastar mitjana, mediana i moda revela la sensibilitat de la mitjana als valors extrems (outliers).",
+      progression: {
+        ci: "Recollida de dades de l'aula en diagrames de blocs/barres, recompte total i identificació de la moda (la categoria guanyadora) i diferències.",
+        cm: "Interpretació de conjunts de dades, càlcul del rang (màxim − mínim) i comprensió manipulativa de la mitjana anivellant torres de blocs.",
+        cs: "Anàlisi crítica de mitjana, mediana i moda: construcció de conjunts diferents amb la mateixa mitjana i estudi de l'efecte d'un valor extrem."
+      },
+      sessionFlow: {
+        q0: "Qüestió inicial (Q0): «Aquests 5 alumnes han llegit 2, 6, 3, 5 i 4 llibres. Si repartíssim els llibres a parts iguals entre tots 5, quants en tocarien a cadascú?»",
+        exploration: "L'alumnat modifica les torres amb + / −, prova d'equilibrar mentalment els blocs que sobren cap a les torres baixes i comprova amb «⚖️ Anivella les torres».",
+        conversation: "Compara dues distribucions amb la mateixa mitjana 4 (ex. 4,4,4,4,4 vs. 1,1,2,4,12): «Expliquen la mateixa realitat? Quina mesura (mitjana o mediana) descriu millor el grup?»",
+        institutionalization: "La mitjana representa l'alçada igualada de totes les dades, però pot quedar distorsionada per un sol valor molt alt o molt baix; per això convé mirar també la mediana i el rang."
+      },
+      questions: [
+        "Si puges una torre +2 blocs i en baixes una altra −2 blocs, canvia la mitjana? Per què?",
+        "Què passa amb la mitjana i la mediana si un sol alumne llegeix 12 llibres mentre els altres quatre en llegeixen 2?",
+        "Té sentit calcular la «mitjana» a l'enquesta «Com venim a l'escola?» (dades qualitatives), o allà només té sentit la moda?"
+      ],
+      variables: [
+        { name: "Dades qualitatives (Transport) vs. quantitatives (Llibres/Punts)", effect: "Afavoreix el debat crucial sobre quan té sentit la mitjana i quan només té sentit la moda." },
+        { name: "Botó «⚖️ Anivella les torres (= Mitjana)»", effect: "Transforma la fórmula abstracta (suma/n) en una acció física visible de repartiment just." },
+        { name: "Mostrar / amagar estadístics i línia de mitjana", effect: "Permet estimar visualment l'alçada de la mitjana abans de revelar el càlcul exacte." }
+      ],
+      misconception: "Pensar que la mitjana sempre ha de coincidir amb algun valor existent de les dades (o ser un nombre enter), i confondre mitjana amb moda o amb el valor màxim.",
+      dua: "Els blocs apilats 1 a 1 permeten el recompte visual i el raonament de compensació (moure blocs d'una torre alta a una baixa) sense barrera aritmètica.",
+      extension: "«Construeix 5 torres totes DIFERENTS que tinguin mitjana 5 i mediana 4. És possible? I mitjana 5 i moda 2?»"
     }
   };
 
@@ -3655,6 +4125,148 @@ window.MatesLab = window.MatesLab || {};
             "Guarda almenys 2 troballes al col·leccionador i escriu la justificació a «Ara penso»."
           ],
           check: () => ML.getFindings("pitagorica").length >= 2
+        }
+      ]
+    },
+
+    daus: {
+      title: "Un joc just o injust? (Suma de 2 daus)",
+      cycle: "CI · CM · CS",
+      capture: () => {
+        const s = ML.daus.state;
+        const top = ML.daus.mostFrequent();
+        if (s.totalRolls === 0) return null;
+        return `[${s.numDice} ${s.numDice === 1 ? "dau" : "daus"} · ${s.totalRolls} tirades] Moda: ${top ? top.val : "—"}`;
+      },
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "Amb 2 daus, fes almenys 50 tirades i observa quina forma pren el gràfic de barres. Surten tots els números igual?",
+          hints: [
+            "Prem «+50» una o dues vegades i mira quins números queden al centre i quins als extrems (2 i 12).",
+            "Pots comparar-ho canviant a «1 dau» per veure com canvia la forma del gràfic!"
+          ],
+          check: () => ML.daus.state.numDice === 2 && ML.daus.state.totalRolls >= 50
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Arriba a 200 tirades amb 2 daus i activa «Taula 6×6» per comprovar quantes maneres diferents hi ha de fer 7 vs. 12.",
+          hints: [
+            "Prem «+200» i marca la casella «Mostra taula de casos (6×6)» per comptar quants 7 hi ha entre els 36 casos.",
+            "Guarda la troballa per comparar la freqüència observada amb el % teòric!"
+          ],
+          check: () => ML.daus.state.numDice === 2 && ML.daus.state.totalRolls >= 200 && ML.daus.state.showMatrix
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: activa «% teòric», guarda 2 comparacions (ex. 1 dau vs. 2 daus) i explica a «Ara penso» per què el 7 té 6 vegades més opcions que el 12!",
+          hints: [
+            "Mira la diagonal de 7s a la taula 6×6: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6 casos de 36!",
+            "Guarda 2 troballes al col·leccionador i redacta la justificació."
+          ],
+          check: () => ML.getFindings("daus").length >= 2
+        }
+      ]
+    },
+
+    ruleta: {
+      title: "Dissenya una ruleta justa i una d'injusta",
+      cycle: "CI · CM · CS",
+      capture: () => {
+        const s = ML.ruleta.state;
+        const sc = ML.ruleta.colorSectorCounts();
+        const parts = ML.ruleta.PALETTE.map((p, i) => sc[i] > 0 ? `${sc[i]}/${s.sectors.length} ${p.name.toLowerCase()}` : null).filter(Boolean);
+        return `[${s.totalSpins} girs] ${parts.join(", ")}`;
+      },
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "Dissenya una ruleta on el Blau sigui MÉS probable que el Groc i fes almenys 20 girs per comprovar-ho.",
+          hints: [
+            "Fes clic directament sobre els sectors de la ruleta per canviar-ne el color fins tenir més sectors blaus que grocs.",
+            "Prem «+10» dues vegades i observa les barres de freqüència!"
+          ],
+          check: () => {
+            const sc = ML.ruleta.colorSectorCounts();
+            return sc[0] > sc[1] && sc[1] > 0 && ML.ruleta.state.totalSpins >= 20;
+          }
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Construeix una ruleta JUSTA de 4 colors (25% cadascun) i fes almenys 50 girs. Surten exactament igual o hi ha variabilitat?",
+          hints: [
+            "Pots prémer el preset «Justa (4 iguals)» o pintar 1 sector de cada color en una ruleta de 4 sectors (o 2 de cada en una de 8!).",
+            "Prem «+50» i compara el % observat amb el 25% teòric."
+          ],
+          check: () => {
+            const sc = ML.ruleta.colorSectorCounts();
+            const n = ML.ruleta.state.sectors.length;
+            return sc.every(c => c === n / 4) && ML.ruleta.state.totalSpins >= 50;
+          }
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: dissenya una ruleta de 8 sectors on un color tingui probabilitat exacta 1/2 (50%), un altre 1/4 (25%) i dos colors 1/8 (12,5%), i comprova-la amb 100 girs!",
+          hints: [
+            "En una ruleta de 8 sectors, 1/2 són 4 sectors, 1/4 són 2 sectors i 1/8 és 1 sector!",
+            "Prova-ho amb 100 girs (+50 dues vegades) i guarda la troballa."
+          ],
+          check: () => {
+            const sc = ML.ruleta.colorSectorCounts().slice().sort((a, b) => b - a);
+            return ML.ruleta.state.sectors.length === 8 && sc[0] === 4 && sc[1] === 2 && sc[2] === 1 && sc[3] === 1 && ML.ruleta.state.totalSpins >= 100;
+          }
+        }
+      ]
+    },
+
+    estadistica: {
+      title: "Equilibri de torres: Mitjana, Mediana i Moda",
+      cycle: "CI · CM · CS",
+      capture: () => {
+        const st = ML.estadistica.stats();
+        const vals = ML.estadistica.state.items.map(x => x.val).join(", ");
+        return `[${vals}] Mitjana=${Math.round(st.mean * 100) / 100} · Med=${st.median}`;
+      },
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "Explora les torres de dades i prem «⚖️ Anivella les torres (= Mitjana)» per veure com es reparteixen els blocs a parts iguals.",
+          hints: [
+            "Prem el botó «⚖️ Anivella les torres» a la barra superior del gràfic i observa que el total de blocs no canvia!",
+            "Prova de pujar una torre +1 i baixar-ne una altra −1: es mou la línia de la mitjana?"
+          ],
+          check: () => ML.estadistica.state.levelPreview
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Construeix 5 torres que NO siguin totes iguals però que tinguin una mitjana exacta de 5 (total = 25 blocs)!",
+          hints: [
+            "Si hi ha 5 torres i vols mitjana 5, quants blocs hi ha d'haver en total? (5 × 5 = 25 blocs!).",
+            "Ajusta les torres amb «+» i «−» fins que el total sigui 25 i hi hagi almenys 2 alçades diferents."
+          ],
+          check: () => {
+            const st = ML.estadistica.stats();
+            const unique = new Set(ML.estadistica.state.items.map(x => x.val));
+            return Math.abs(st.mean - 5) < 1e-6 && unique.size >= 2;
+          }
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: crea un valor extrem (ex. una torre de 12 i quatre torres de 2) i compara la Mitjana amb la Mediana. Guarda 2 conjunts diferents amb la mateixa mitjana!",
+          hints: [
+            "Amb (2, 2, 2, 2, 12), la mediana continua sent 2 però la mitjana puja fins a 4! Per què passa això?",
+            "Guarda almenys 2 conjunts de dades al col·leccionador i explica-ho a «Ara penso»."
+          ],
+          check: () => ML.getFindings("estadistica").length >= 2
         }
       ]
     }
@@ -6196,7 +6808,580 @@ window.MatesLab = window.MatesLab || {};
 
 
 /* ==========================================================================
-   MatesLab — Controlador principal (Disseny simplificat · Progressive Disclosure)
+   Mòdul 13: Laboratori de Daus (1 dau vs. Suma de 2 daus — Sentit Estocàstic)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const PIP_MAP = {
+    1: [[30, 30]],
+    2: [[16, 16], [44, 44]],
+    3: [[16, 16], [30, 30], [44, 44]],
+    4: [[16, 16], [44, 16], [16, 44], [44, 44]],
+    5: [[16, 16], [44, 16], [30, 30], [16, 44], [44, 44]],
+    6: [[16, 14], [44, 14], [16, 30], [44, 30], [16, 46], [44, 46]]
+  };
+
+  const state = {
+    numDice: 2, // 1 or 2
+    lastRoll: [3, 4],
+    counts: {},
+    totalRolls: 0,
+    showTheory: false,
+    showMatrix: false
+  };
+
+  function resetCounts() {
+    state.counts = {};
+    const min = state.numDice;
+    const max = state.numDice * 6;
+    for (let v = min; v <= max; v++) state.counts[v] = 0;
+    state.totalRolls = 0;
+  }
+
+  function roll(n) {
+    let last = state.lastRoll;
+    for (let i = 0; i < n; i++) {
+      const d1 = Math.floor(Math.random() * 6) + 1;
+      const d2 = state.numDice === 2 ? Math.floor(Math.random() * 6) + 1 : 0;
+      const sum = d1 + d2;
+      state.counts[sum] = (state.counts[sum] || 0) + 1;
+      state.totalRolls += 1;
+      last = state.numDice === 2 ? [d1, d2] : [d1];
+    }
+    state.lastRoll = last;
+    render();
+  }
+
+  function renderDieSvg(svgId, value) {
+    const svg = document.getElementById(svgId);
+    if (!svg) return;
+    svg.innerHTML = "";
+    const NS = "http://www.w3.org/2000/svg";
+
+    const rect = document.createElementNS(NS, "rect");
+    rect.setAttribute("x", 3); rect.setAttribute("y", 3);
+    rect.setAttribute("width", 54); rect.setAttribute("height", 54);
+    rect.setAttribute("rx", 10);
+    rect.setAttribute("fill", "var(--surface)");
+    rect.setAttribute("stroke", "var(--border-strong)");
+    rect.setAttribute("stroke-width", "2.5");
+    svg.appendChild(rect);
+
+    (PIP_MAP[value] || PIP_MAP[1]).forEach(([cx, cy]) => {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", cx); c.setAttribute("cy", cy);
+      c.setAttribute("r", 4.8);
+      c.setAttribute("fill", "var(--text)");
+      svg.appendChild(c);
+    });
+  }
+
+  function theoreticalPct(sum) {
+    if (state.numDice === 1) return 100 / 6;
+    const ways = 6 - Math.abs(7 - sum);
+    return (ways / 36) * 100;
+  }
+
+  function mostFrequent() {
+    let best = null, bestCnt = -1;
+    Object.entries(state.counts).forEach(([k, v]) => {
+      if (v > bestCnt) { bestCnt = v; best = Number(k); }
+    });
+    return bestCnt > 0 ? { val: best, count: bestCnt } : null;
+  }
+
+  function renderMatrix() {
+    const box = document.getElementById("dausMatrixBox");
+    const show = state.numDice === 2 && state.showMatrix;
+    box.classList.toggle("hidden", !show);
+    if (!show) return;
+
+    const tbl = document.getElementById("dausMatrixTable");
+    tbl.innerHTML = "";
+    const head = document.createElement("tr");
+    head.innerHTML = `<th class="pit-head pit-corner">+</th>` + [1,2,3,4,5,6].map(n => `<th class="pit-head">${n}</th>`).join("");
+    tbl.appendChild(head);
+
+    for (let r = 1; r <= 6; r++) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<th class="pit-head">${r}</th>`;
+      for (let c = 1; c <= 6; c++) {
+        const s = r + c;
+        const td = document.createElement("td");
+        td.className = "pit-cell tabular";
+        td.style.height = "28px";
+        td.style.fontSize = "12px";
+        if (s === 7) {
+          td.style.backgroundColor = "var(--primary)";
+          td.style.color = "var(--primary-fg)";
+        } else if (s === 2 || s === 12) {
+          td.style.backgroundColor = "var(--warning-bg)";
+          td.style.color = "var(--warning)";
+        }
+        td.textContent = s;
+        tr.appendChild(td);
+      }
+      tbl.appendChild(tr);
+    }
+  }
+
+  function render() {
+    document.getElementById("dausMode1Btn").classList.toggle("active", state.numDice === 1);
+    document.getElementById("dausMode2Btn").classList.toggle("active", state.numDice === 2);
+
+    renderDieSvg("dausDie1", state.lastRoll[0] || 1);
+    const die2 = document.getElementById("dausDie2");
+    const plusSign = document.getElementById("dausPlusSign");
+    die2.classList.toggle("hidden", state.numDice === 1);
+    plusSign.classList.toggle("hidden", state.numDice === 1);
+    if (state.numDice === 2) renderDieSvg("dausDie2", state.lastRoll[1] || 1);
+
+    const lastSum = state.lastRoll.reduce((s, v) => s + v, 0);
+    document.getElementById("dausLastResult").textContent = state.totalRolls > 0 ? lastSum : "—";
+    document.getElementById("dausTotalRolls").textContent = state.totalRolls;
+
+    const top = mostFrequent();
+    document.getElementById("dausModeReadout").textContent = top ? `${top.val} (${top.count} cops)` : "—";
+
+    // Histogram
+    const hist = document.getElementById("dausHistogram");
+    hist.innerHTML = "";
+    const min = state.numDice;
+    const max = state.numDice * 6;
+    const maxCnt = Math.max(1, ...Object.values(state.counts));
+
+    for (let v = min; v <= max; v++) {
+      const cnt = state.counts[v] || 0;
+      const pct = state.totalRolls > 0 ? Math.round((cnt / state.totalRolls) * 1000) / 10 : 0;
+      const hPct = state.totalRolls > 0 ? Math.round((cnt / maxCnt) * 100) : 0;
+      const thPct = Math.round(theoreticalPct(v) * 10) / 10;
+
+      const col = document.createElement("div");
+      col.className = "hist-col";
+      col.innerHTML = `
+        <div class="hist-count mono tabular">${cnt > 0 ? cnt : ""}</div>
+        <div class="hist-bar-track">
+          <div class="hist-bar-fill" style="height:${hPct}%;background:${v === 7 && state.numDice === 2 ? "var(--primary)" : "#3b82f6"};"></div>
+        </div>
+        <div class="hist-label tabular">${v}</div>
+        <div class="hist-sub mono">${state.totalRolls > 0 ? `${pct}%` : ""}${state.showTheory ? `<br><span style="color:var(--primary);">T:${thPct}%</span>` : ""}</div>
+      `;
+      hist.appendChild(col);
+    }
+
+    document.getElementById("dausMatrixWrap").classList.toggle("hidden", state.numDice === 1);
+    renderMatrix();
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    resetCounts();
+
+    document.getElementById("dausMode1Btn").addEventListener("click", () => {
+      state.numDice = 1;
+      state.lastRoll = [4];
+      resetCounts();
+      render();
+    });
+    document.getElementById("dausMode2Btn").addEventListener("click", () => {
+      state.numDice = 2;
+      state.lastRoll = [3, 4];
+      resetCounts();
+      render();
+    });
+    document.getElementById("dausRoll1Btn").addEventListener("click", () => roll(1));
+    document.getElementById("dausRoll10Btn").addEventListener("click", () => roll(10));
+    document.getElementById("dausRoll50Btn").addEventListener("click", () => roll(50));
+    document.getElementById("dausRoll200Btn").addEventListener("click", () => roll(200));
+    document.getElementById("dausClearBtn").addEventListener("click", () => { resetCounts(); render(); });
+    document.getElementById("dausShowTheory").addEventListener("change", e => { state.showTheory = e.target.checked; render(); });
+    document.getElementById("dausShowMatrix").addEventListener("change", e => { state.showMatrix = e.target.checked; render(); });
+
+    render();
+  }
+
+  ML.daus = { state, mostFrequent, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   Mòdul 14: Ruleta d'Atzar Editable (Probabilitat Geomètrica — NRICH & Florence)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const PALETTE = [
+    { key: "blau",    name: "Blau",    hex: "#2563eb" },
+    { key: "groc",    name: "Groc",    hex: "#eab308" },
+    { key: "verd",    name: "Verd",    hex: "#16a34a" },
+    { key: "vermell", name: "Vermell", hex: "#dc2626" }
+  ];
+
+  const state = {
+    sectors: [0, 0, 1, 2], // indices into PALETTE (default: 4 sectors, 2 blue, 1 yellow, 1 green)
+    counts: [0, 0, 0, 0],
+    totalSpins: 0,
+    wheelAngle: 0,
+    lastColorIdx: null,
+    showTheory: true
+  };
+
+  function resetStats() {
+    state.counts = [0, 0, 0, 0];
+    state.totalSpins = 0;
+    state.lastColorIdx = null;
+  }
+
+  function colorSectorCounts() {
+    const out = [0, 0, 0, 0];
+    state.sectors.forEach(c => { out[c] += 1; });
+    return out;
+  }
+
+  function spin(n) {
+    const len = state.sectors.length;
+    let chosenSector = 0;
+    for (let i = 0; i < n; i++) {
+      chosenSector = Math.floor(Math.random() * len);
+      const colorIdx = state.sectors[chosenSector];
+      state.counts[colorIdx] += 1;
+      state.totalSpins += 1;
+    }
+    state.lastColorIdx = state.sectors[chosenSector];
+
+    // Rotate wheel visually so chosenSector lands under the top pointer (angle 0 / -90deg)
+    const sliceDeg = 360 / len;
+    const targetSectorCenter = chosenSector * sliceDeg + sliceDeg / 2;
+    const extraTurns = n === 1 ? 720 : 360;
+    const normalizedCurrent = state.wheelAngle % 360;
+    const needed = (360 - targetSectorCenter - normalizedCurrent + 360) % 360;
+    state.wheelAngle += extraTurns + needed;
+
+    render();
+  }
+
+  function setSectorCount(k) {
+    const next = [];
+    for (let i = 0; i < k; i++) next.push(state.sectors[i % state.sectors.length] ?? (i % 4));
+    state.sectors = next;
+    resetStats();
+    render();
+  }
+
+  function renderWheel() {
+    const g = document.getElementById("rulWheelGroup");
+    g.innerHTML = "";
+    g.style.transform = `rotate(${state.wheelAngle}deg)`;
+
+    const NS = "http://www.w3.org/2000/svg";
+    const cx = 130, cy = 130, r = 104;
+    const n = state.sectors.length;
+    const sliceAngle = (2 * Math.PI) / n;
+
+    for (let i = 0; i < n; i++) {
+      const a1 = -Math.PI / 2 + i * sliceAngle;
+      const a2 = a1 + sliceAngle;
+      const x1 = cx + r * Math.cos(a1);
+      const y1 = cy + r * Math.sin(a1);
+      const x2 = cx + r * Math.cos(a2);
+      const y2 = cy + r * Math.sin(a2);
+      const large = sliceAngle > Math.PI ? 1 : 0;
+
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`);
+      path.setAttribute("fill", PALETTE[state.sectors[i]].hex);
+      path.setAttribute("stroke", "var(--surface)");
+      path.setAttribute("stroke-width", "2.5");
+      path.style.cursor = "pointer";
+      path.title = "Fes clic per canviar el color d'aquest sector";
+      path.addEventListener("click", () => {
+        state.sectors[i] = (state.sectors[i] + 1) % PALETTE.length;
+        resetStats();
+        render();
+      });
+      g.appendChild(path);
+    }
+
+    const hub = document.createElementNS(NS, "circle");
+    hub.setAttribute("cx", cx); hub.setAttribute("cy", cy); hub.setAttribute("r", 14);
+    hub.setAttribute("fill", "var(--surface)");
+    hub.setAttribute("stroke", "var(--border-strong)");
+    hub.setAttribute("stroke-width", "2.5");
+    g.appendChild(hub);
+  }
+
+  function render() {
+    document.getElementById("rulSectorSel").value = String(state.sectors.length);
+    renderWheel();
+
+    document.getElementById("rulTotalSpins").textContent = state.totalSpins;
+    const lastLbl = document.getElementById("rulLastColor");
+    if (state.lastColorIdx !== null) {
+      lastLbl.textContent = `Ha sortit: ${PALETTE[state.lastColorIdx].name}`;
+    } else {
+      lastLbl.textContent = "Fes clic a un sector per canviar-ne el color";
+    }
+
+    const secCounts = colorSectorCounts();
+    const tbl = document.getElementById("rulFreqTable");
+    tbl.innerHTML = "";
+    const n = state.sectors.length;
+
+    PALETTE.forEach((c, idx) => {
+      if (secCounts[idx] === 0 && state.counts[idx] === 0) return;
+      const obs = state.counts[idx];
+      const obsPct = state.totalSpins > 0 ? Math.round((obs / state.totalSpins) * 1000) / 10 : 0;
+      const thPct = Math.round((secCounts[idx] / n) * 1000) / 10;
+
+      const row = document.createElement("div");
+      row.className = "amp-freq-row";
+      row.innerHTML = `
+        <div class="row-between xs">
+          <span class="toolbar-group" style="gap:6px;">
+            <span style="width:12px;height:12px;border-radius:50%;background:${c.hex};display:inline-block;"></span>
+            <strong>${c.name}</strong>
+            ${state.showTheory ? `<span class="muted mono">(${secCounts[idx]}/${n} · ${thPct}%)</span>` : ""}
+          </span>
+          <span class="mono tabular"><strong>${obs}</strong>${state.totalSpins > 0 ? ` (${obsPct}%)` : ""}</span>
+        </div>
+        <div class="amp-bar-bg">
+          <div class="amp-bar-fill" style="width:${obsPct}%;background:${c.hex};"></div>
+        </div>
+      `;
+      tbl.appendChild(row);
+    });
+
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    document.getElementById("rulSectorSel").addEventListener("change", e => setSectorCount(Number(e.target.value)));
+    document.getElementById("rulShowTheory").addEventListener("change", e => { state.showTheory = e.target.checked; render(); });
+    document.getElementById("rulSpin1Btn").addEventListener("click", () => spin(1));
+    document.getElementById("rulSpin10Btn").addEventListener("click", () => spin(10));
+    document.getElementById("rulSpin50Btn").addEventListener("click", () => spin(50));
+    document.getElementById("rulClearBtn").addEventListener("click", () => { resetStats(); render(); });
+
+    document.getElementById("rulPresetFair").addEventListener("click", () => {
+      state.sectors = [0, 1, 2, 3];
+      resetStats(); render();
+    });
+    document.getElementById("rulPresetUnfair").addEventListener("click", () => {
+      state.sectors = [0, 0, 0, 1];
+      resetStats(); render();
+    });
+    document.getElementById("rulPresetHalves").addEventListener("click", () => {
+      state.sectors = [0, 0, 0, 0, 1, 1, 2, 3]; // 4/8=1/2, 2/8=1/4, 1/8, 1/8
+      resetStats(); render();
+    });
+
+    render();
+  }
+
+  ML.ruleta = { state, colorSectorCounts, PALETTE, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   Mòdul 15: Taller de Gràfics i Mitjana Visual (Estadística Descriptiva)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const DATASETS = {
+    llibres: {
+      title: "Llibres llegits per 5 alumnes",
+      unit: "llibres",
+      items: [
+        { label: "Aina",  val: 2, color: "#2563eb" },
+        { label: "Biel",  val: 6, color: "#16a34a" },
+        { label: "Clara", val: 3, color: "#ea580c" },
+        { label: "Dídac", val: 5, color: "#9333ea" },
+        { label: "Emma",  val: 4, color: "#0d9488" }
+      ]
+    },
+    transport: {
+      title: "Com venim a l'escola?",
+      unit: "alumnes",
+      items: [
+        { label: "A peu",   val: 8, color: "#16a34a" },
+        { label: "Bici",    val: 4, color: "#0d9488" },
+        { label: "Bus",     val: 5, color: "#2563eb" },
+        { label: "Cotxe",   val: 3, color: "#ea580c" },
+        { label: "Patinet", val: 5, color: "#9333ea" }
+      ]
+    },
+    punts: {
+      title: "Punts de 5 equips al joc",
+      unit: "punts",
+      items: [
+        { label: "Equip 1", val: 1, color: "#2563eb" },
+        { label: "Equip 2", val: 4, color: "#16a34a" },
+        { label: "Equip 3", val: 7, color: "#ea580c" },
+        { label: "Equip 4", val: 2, color: "#9333ea" },
+        { label: "Equip 5", val: 6, color: "#0d9488" }
+      ]
+    }
+  };
+
+  const MAX_VAL = 12;
+
+  const state = {
+    datasetKey: "llibres",
+    items: [],
+    showStats: true,
+    levelPreview: false // Visual "Anivella les torres" to show the Mean as fair sharing!
+  };
+
+  function loadDataset(key) {
+    state.datasetKey = key;
+    state.items = DATASETS[key].items.map(x => ({ ...x }));
+    state.levelPreview = false;
+    render();
+  }
+
+  function stats() {
+    const vals = state.items.map(x => x.val);
+    const total = vals.reduce((s, v) => s + v, 0);
+    const mean = vals.length ? total / vals.length : 0;
+    const sorted = vals.slice().sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    const median = sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    const maxVal = Math.max(...vals);
+    const minVal = Math.min(...vals);
+    const modes = state.items.filter(x => x.val === maxVal).map(x => x.label);
+    return { total, mean, median, minVal, maxVal, range: maxVal - minVal, modes };
+  }
+
+  function fmt(n) {
+    return (Math.round(n * 100) / 100).toString().replace(".", ",");
+  }
+
+  function render() {
+    const st = stats();
+    const ds = DATASETS[state.datasetKey];
+
+    document.querySelectorAll(".est-preset-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.preset === state.datasetKey);
+    });
+
+    const lvlBtn = document.getElementById("estLevelBtn");
+    lvlBtn.classList.toggle("btn-primary", state.levelPreview);
+    lvlBtn.textContent = state.levelPreview ? "↩ Torna a les torres originals" : "⚖️ Anivella les torres (= Mitjana)";
+
+    // Metrics
+    document.getElementById("estTotal").textContent = `${st.total} ${ds.unit}`;
+    document.getElementById("estMean").textContent = state.showStats ? fmt(st.mean) : "—";
+    document.getElementById("estMedian").textContent = state.showStats ? fmt(st.median) : "—";
+    document.getElementById("estRange").textContent = state.showStats ? fmt(st.range) : "—";
+    document.getElementById("estMode").textContent = st.maxVal > 0 ? `${st.modes.join(", ")} (${st.maxVal})` : "—";
+
+    // Interactive Tower / Bar Chart
+    const chart = document.getElementById("estChart");
+    chart.innerHTML = "";
+
+    // Mean line overlay
+    const meanLine = document.getElementById("estMeanLine");
+    if (state.showStats) {
+      meanLine.classList.remove("hidden");
+      const bottomPct = (st.mean / MAX_VAL) * 100;
+      meanLine.style.bottom = `${bottomPct}%`;
+      document.getElementById("estMeanLineLabel").textContent = `Mitjana: ${fmt(st.mean)}`;
+    } else {
+      meanLine.classList.add("hidden");
+    }
+
+    state.items.forEach((item, idx) => {
+      const displayVal = state.levelPreview ? st.mean : item.val;
+      const wholeBlocks = Math.floor(displayVal);
+      const fracBlock = displayVal - wholeBlocks;
+
+      const col = document.createElement("div");
+      col.className = "est-col";
+
+      const stackWrap = document.createElement("div");
+      stackWrap.className = "est-stack-wrap";
+
+      if (fracBlock > 0.02) {
+        const partial = document.createElement("div");
+        partial.className = "est-block";
+        partial.style.height = `${(fracBlock / MAX_VAL) * 100}%`;
+        partial.style.backgroundColor = item.color;
+        partial.style.opacity = "0.65";
+        stackWrap.appendChild(partial);
+      }
+      for (let b = 0; b < wholeBlocks; b++) {
+        const blk = document.createElement("div");
+        blk.className = "est-block";
+        blk.style.height = `${(1 / MAX_VAL) * 100}%`;
+        blk.style.backgroundColor = state.levelPreview ? "var(--primary)" : item.color;
+        stackWrap.appendChild(blk);
+      }
+
+      const controls = document.createElement("div");
+      controls.className = "est-col-footer";
+      controls.innerHTML = `<div class="est-col-name">${item.label}</div><div class="mono tabular xs" style="font-weight:700;">${fmt(displayVal)}</div>`;
+
+      const btns = document.createElement("div");
+      btns.className = "toolbar-group";
+      btns.style.cssText = "justify-content:center;gap:4px;margin-top:4px;";
+      const minus = document.createElement("button");
+      minus.type = "button";
+      minus.className = "btn btn-icon";
+      minus.style.cssText = "width:24px;height:24px;font-size:14px;";
+      minus.textContent = "−";
+      minus.disabled = state.levelPreview || item.val <= 0;
+      minus.onclick = () => { item.val = Math.max(0, item.val - 1); render(); };
+
+      const plus = document.createElement("button");
+      plus.type = "button";
+      plus.className = "btn btn-icon";
+      plus.style.cssText = "width:24px;height:24px;font-size:14px;";
+      plus.textContent = "+";
+      plus.disabled = state.levelPreview || item.val >= MAX_VAL;
+      plus.onclick = () => { item.val = Math.min(MAX_VAL, item.val + 1); render(); };
+
+      btns.append(minus, plus);
+      controls.appendChild(btns);
+      col.append(stackWrap, controls);
+      chart.appendChild(col);
+    });
+
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    document.querySelectorAll(".est-preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => loadDataset(btn.dataset.preset));
+    });
+    document.getElementById("estShowStats").addEventListener("change", e => {
+      state.showStats = e.target.checked;
+      render();
+    });
+    document.getElementById("estLevelBtn").addEventListener("click", () => {
+      state.levelPreview = !state.levelPreview;
+      render();
+    });
+
+    loadDataset("llibres");
+  }
+
+  ML.estadistica = { state, stats, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   MatesLab — Controlador principal (Pantalla d'Inici Catàleg + 15 Materials)
    ========================================================================== */
 
 window.MatesLab = window.MatesLab || {};
@@ -6205,25 +7390,29 @@ window.MatesLab = window.MatesLab || {};
   "use strict";
 
   const MATERIALS = [
-    { id: "reglets",    icon: "🧱", name: "Reglets de Cuisenaire" },
-    { id: "base10",     icon: "🧊", name: "Blocs Base 10" },
-    { id: "fraccions",  icon: "🍰", name: "Mur de Fraccions" },
-    { id: "balanca",    icon: "⚖️", name: "Balança d'Equivalències" },
-    { id: "geopla",     icon: "📐", name: "Geoplà" },
-    { id: "rellotge",   icon: "🕒", name: "Rellotge" },
-    { id: "euros",      icon: "💶", name: "Caixa d'Euros" },
-    { id: "recta",      icon: "📏", name: "Recta Numèrica" },
-    { id: "ampolla",    icon: "🧪", name: "Ampolla (Atzar)" },
-    { id: "tangram",    icon: "🧩", name: "Tangram" },
-    { id: "copdull",    icon: "👀", name: "A cop d'ull" },
-    { id: "pitagorica", icon: "🔢", name: "Taula Pitagòrica" }
+    { id: "reglets",     icon: "🧱", name: "Reglets de Cuisenaire" },
+    { id: "base10",      icon: "🧊", name: "Blocs Base 10" },
+    { id: "fraccions",   icon: "🍰", name: "Mur de Fraccions" },
+    { id: "balanca",     icon: "⚖️", name: "Balança d'Equivalències" },
+    { id: "geopla",      icon: "📐", name: "Geoplà" },
+    { id: "rellotge",    icon: "🕒", name: "Rellotge" },
+    { id: "euros",       icon: "💶", name: "Caixa d'Euros" },
+    { id: "recta",       icon: "📏", name: "Recta Numèrica" },
+    { id: "ampolla",     icon: "🧪", name: "Ampolla (Atzar)" },
+    { id: "daus",        icon: "🎲", name: "Laboratori de Daus" },
+    { id: "ruleta",      icon: "🎡", name: "Ruleta d'Atzar" },
+    { id: "estadistica", icon: "📊", name: "Gràfics i Mitjana" },
+    { id: "tangram",     icon: "🧩", name: "Tangram" },
+    { id: "copdull",     icon: "👀", name: "A cop d'ull" },
+    { id: "pitagorica",  icon: "🔢", name: "Taula Pitagòrica" }
   ];
 
   const ALL_TABS = MATERIALS.map(m => m.id);
 
+  ML.view = "home"; // "home" | "workspace"
   ML.activeTab = "reglets";
   ML.roleMode = "docent";
-  ML.activityDetailsOpen = false; // Collapsed by default for a calm workspace
+  ML.activityDetailsOpen = false;
   ML.activeGuideTab = "fonament";
   ML.filterCycle = "all";
   ML.filterSense = "all";
@@ -6291,8 +7480,8 @@ window.MatesLab = window.MatesLab || {};
     else applyTheme("light");
   }
 
-  /* -------------------- Visual Material Catalog Modal -------------------- */
-  function renderCatalogModal() {
+  /* -------------------- Home Catalog View -------------------- */
+  function renderHomeCatalog() {
     const grid = document.getElementById("catalogGrid");
     grid.innerHTML = "";
     let visibleCount = 0;
@@ -6307,7 +7496,7 @@ window.MatesLab = window.MatesLab || {};
       visibleCount += 1;
       const card = document.createElement("button");
       card.type = "button";
-      card.className = `catalog-card${m.id === ML.activeTab ? " active" : ""}`;
+      card.className = "catalog-card";
       card.innerHTML = `
         <div class="catalog-card-top">
           <span class="catalog-card-title">
@@ -6316,17 +7505,18 @@ window.MatesLab = window.MatesLab || {};
           </span>
           <span class="pill" style="font-size:11px;padding:2px 7px;">${guide.cycles}</span>
         </div>
-        <div class="catalog-card-meta">${guide.sense}</div>
+        <div class="catalog-card-desc">${meta.tagline}</div>
+        <div class="catalog-card-foot">
+          <span>${guide.sense}</span>
+          <span aria-hidden="true">Obre →</span>
+        </div>
       `;
-      card.onclick = () => {
-        ML.setTab(m.id);
-        document.getElementById("catalogModal").classList.add("hidden");
-      };
+      card.onclick = () => ML.openMaterial(m.id);
       grid.appendChild(card);
     });
 
     if (visibleCount === 0) {
-      grid.innerHTML = `<p class="small muted" style="grid-column:1/-1;text-align:center;padding:24px 0;">Cap material coincideix amb aquest filtre. Prem «Restableix» per veure'ls tots.</p>`;
+      grid.innerHTML = `<p class="small muted" style="grid-column:1/-1;text-align:center;padding:28px 0;">Cap material coincideix amb aquest filtre. Prem «Restableix» per veure'ls tots.</p>`;
     }
 
     document.querySelectorAll(".filter-cycle-btn").forEach(b => {
@@ -6340,6 +7530,55 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("filterResetBtn").classList.toggle("hidden", ML.filterCycle === "all" && ML.filterSense === "all");
   }
 
+  function syncHeaderForView() {
+    const isWorkspace = ML.view === "workspace";
+    const isDocent = ML.roleMode === "docent";
+
+    document.getElementById("homeView").classList.toggle("hidden", isWorkspace);
+    document.getElementById("workspaceView").classList.toggle("hidden", !isWorkspace);
+
+    document.getElementById("backHomeBtn").classList.toggle("hidden", !isWorkspace);
+    document.getElementById("homeBrandGroup").classList.toggle("hidden", isWorkspace);
+    document.getElementById("activeMaterialBadge").classList.toggle("hidden", !isWorkspace);
+    document.getElementById("openGuideBtn").classList.toggle("hidden", !(isWorkspace && isDocent));
+  }
+
+  ML.showHome = function () {
+    ML.view = "home";
+    document.getElementById("guideDrawer").classList.add("hidden");
+    document.getElementById("compareModal").classList.add("hidden");
+    syncHeaderForView();
+    renderHomeCatalog();
+    if (history.replaceState) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  ML.openMaterial = function (tab) {
+    ML.view = "workspace";
+    ML.activeTab = tab;
+    ML.activityDetailsOpen = false;
+
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+    const target = document.getElementById(`panel-${tab}`);
+    if (target) target.classList.remove("hidden");
+
+    const mat = MATERIALS.find(m => m.id === tab) || MATERIALS[0];
+    document.getElementById("currentMaterialIcon").textContent = mat.icon;
+    document.getElementById("currentMaterialName").textContent = mat.name;
+
+    syncHeaderForView();
+
+    if (history.replaceState) {
+      history.replaceState(null, "", `${window.location.search}#${tab}`);
+    }
+
+    ML.renderGuide();
+    ML.renderChallenges();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
   /* -------------------- Role Mode (Alumnat vs Docent) -------------------- */
   ML.setRoleMode = function (mode) {
     ML.roleMode = mode === "alumnat" ? "alumnat" : "docent";
@@ -6347,11 +7586,11 @@ window.MatesLab = window.MatesLab || {};
 
     document.getElementById("roleStudentBtn").classList.toggle("active", !isDocent);
     document.getElementById("roleTeacherBtn").classList.toggle("active", isDocent);
-    document.getElementById("openGuideBtn").classList.toggle("hidden", !isDocent);
 
     if (!isDocent) {
       document.getElementById("guideDrawer").classList.add("hidden");
     }
+    syncHeaderForView();
   };
 
   /* -------------------- Teacher Guide Drawer (5 Sub-tabs) -------------------- */
@@ -6678,25 +7917,6 @@ window.MatesLab = window.MatesLab || {};
     ML.evaluateChallenge();
   };
 
-  /* -------------------- Tab Switching -------------------- */
-  ML.setTab = function (tab) {
-    ML.activeTab = tab;
-    document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
-    const target = document.getElementById(`panel-${tab}`);
-    if (target) target.classList.remove("hidden");
-
-    const mat = MATERIALS.find(m => m.id === tab) || MATERIALS[0];
-    document.getElementById("currentMaterialIcon").textContent = mat.icon;
-    document.getElementById("currentMaterialName").textContent = mat.name;
-
-    if (history.replaceState) {
-      history.replaceState(null, "", `${window.location.search}#${tab}`);
-    }
-
-    ML.renderGuide();
-    ML.renderChallenges();
-  };
-
   /* -------------------- Bootstrap -------------------- */
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
@@ -6709,30 +7929,19 @@ window.MatesLab = window.MatesLab || {};
 
     document.getElementById("roleStudentBtn").addEventListener("click", () => ML.setRoleMode("alumnat"));
     document.getElementById("roleTeacherBtn").addEventListener("click", () => ML.setRoleMode("docent"));
+    document.getElementById("backHomeBtn").addEventListener("click", ML.showHome);
 
-    // Material Catalog Modal
-    document.getElementById("openCatalogBtn").addEventListener("click", () => {
-      renderCatalogModal();
-      document.getElementById("catalogModal").classList.remove("hidden");
-    });
-    document.getElementById("closeCatalogBtn").addEventListener("click", () => {
-      document.getElementById("catalogModal").classList.add("hidden");
-    });
-    document.getElementById("catalogModal").addEventListener("click", e => {
-      if (e.target.id === "catalogModal") document.getElementById("catalogModal").classList.add("hidden");
-    });
-
-    // Curricular filter buttons inside Catalog Modal
+    // Home curricular filters
     document.querySelectorAll(".filter-cycle-btn").forEach(btn => {
-      btn.addEventListener("click", () => { ML.filterCycle = btn.dataset.cycle; renderCatalogModal(); });
+      btn.addEventListener("click", () => { ML.filterCycle = btn.dataset.cycle; renderHomeCatalog(); });
     });
     document.querySelectorAll(".filter-sense-btn").forEach(btn => {
-      btn.addEventListener("click", () => { ML.filterSense = btn.dataset.sense; renderCatalogModal(); });
+      btn.addEventListener("click", () => { ML.filterSense = btn.dataset.sense; renderHomeCatalog(); });
     });
     document.getElementById("filterResetBtn").addEventListener("click", () => {
       ML.filterCycle = "all";
       ML.filterSense = "all";
-      renderCatalogModal();
+      renderHomeCatalog();
     });
 
     // Slide-over Teacher Guide Drawer
@@ -6840,16 +8049,14 @@ window.MatesLab = window.MatesLab || {};
       updatePrintSummary();
     });
 
-    // Escape closes any open modal/drawer cleanly
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
-        document.getElementById("catalogModal").classList.add("hidden");
         document.getElementById("guideDrawer").classList.add("hidden");
         document.getElementById("compareModal").classList.add("hidden");
       }
     });
 
-    // Init all 12 manipulative modules
+    // Init all 15 manipulative modules
     ML.reglets.init();
     ML.base10.init();
     ML.fraccions.init();
@@ -6859,6 +8066,9 @@ window.MatesLab = window.MatesLab || {};
     ML.euros.init();
     ML.recta.init();
     ML.ampolla.init();
+    ML.daus.init();
+    ML.ruleta.init();
+    ML.estadistica.init();
     ML.tangram.init();
     ML.copdull.init();
     ML.pitagorica.init();
@@ -6867,8 +8077,13 @@ window.MatesLab = window.MatesLab || {};
     ML.setRoleMode(params.get("mode") === "alumnat" ? "alumnat" : "docent");
     ML.setGuideSubTab("fonament");
 
+    // Direct deep link opens that material; root URL opens the clean Home Selection Page!
     const hashTab = (window.location.hash || "").replace("#", "");
-    ML.setTab(ALL_TABS.includes(hashTab) ? hashTab : "reglets");
+    if (ALL_TABS.includes(hashTab)) {
+      ML.openMaterial(hashTab);
+    } else {
+      ML.showHome();
+    }
   });
 })(window.MatesLab);
 
