@@ -1014,6 +1014,290 @@ html, body {
 }
 .pop-in { animation: popIn 170ms ease-out; }
 
+/* ==========================================================================
+   Opció 1 & 2: Enfocament Programa Florence + NRICH Maths (LTHC & Fonament)
+   ========================================================================== */
+
+.role-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  gap: 2px;
+}
+
+.role-switch button {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 140ms ease;
+}
+
+.role-switch button.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 1024px) {
+  .main-layout {
+    grid-template-columns: minmax(0, 1fr) 390px;
+  }
+}
+
+/* LTHC 3-star tiers */
+.lthc-tiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tier-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.tier-btn:hover {
+  background: var(--surface-muted);
+}
+
+.tier-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
+}
+
+.hint-box {
+  background: var(--warning-bg);
+  border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.hint-box strong { color: var(--warning); }
+
+/* Solution Collector (Multiple solutions & pattern discovery) */
+.collector-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+.finding-chip button {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0 2px;
+}
+.finding-chip button:hover { color: var(--danger); }
+
+/* Florence Conjecture Journal: Abans pensava | Ara penso */
+.journal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 640px) {
+  .journal-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.journal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.journal-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.journal-field textarea {
+  width: 100%;
+  min-height: 58px;
+  resize: vertical;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.journal-field textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* Teacher Guide 5-Tab Navigation */
+.guide-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.guide-tab-btn {
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.guide-tab-btn:hover {
+  color: var(--text);
+  background: var(--surface-muted);
+}
+
+.guide-tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
+}
+
+.stage-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--surface-muted);
+  color: var(--primary);
+  margin-right: 6px;
+}
+
+.phase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+}
+
+.phase-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.phase-item strong {
+  display: block;
+  font-size: 12px;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.var-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.var-item strong {
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.competency-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.ce-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Print Stylesheet: Clean 1-page Teacher Didactic Sheet (PDF) */
+@media print {
+  body { background: #ffffff !important; color: #111111 !important; }
+  .tabs-nav, .header-actions, #workspaceColumn, #challengePanel, .site-footer, .guide-tabs, #printGuideBtn {
+    display: none !important;
+  }
+  .main-layout { display: block !important; }
+  #guideSidebar {
+    display: block !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .guide-subpanel {
+    display: flex !important;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+    page-break-inside: avoid;
+  }
+}
+
+
 </style>
 </head>
 <body>
@@ -1033,16 +1317,16 @@ html, body {
       </div>
 
       <div class="header-actions">
-        <button id="themeToggleBtn" type="button" class="btn">
-          <span aria-hidden="true">🌙</span><span>Mode fosc</span>
-        </button>
-        <button id="toggleGuideBtn" type="button" class="btn">
-          <span aria-hidden="true">📘</span>
-          <span id="toggleGuideLabel">Amaga guia docent</span>
-        </button>
+        <div class="role-switch" role="group" aria-label="Mode de visualització">
+          <button id="roleStudentBtn" type="button"><span aria-hidden="true">🧒</span> Alumnat</button>
+          <button id="roleTeacherBtn" type="button" class="active"><span aria-hidden="true">👩‍🏫</span> Docent</button>
+        </div>
         <button id="toggleChallengeBtn" type="button" class="btn btn-primary">
           <span aria-hidden="true">🎯</span>
-          <span>Mode reptes</span>
+          <span>Amaga activitat</span>
+        </button>
+        <button id="themeToggleBtn" type="button" class="btn">
+          <span aria-hidden="true">🌙</span><span>Mode fosc</span>
         </button>
       </div>
     </header>
@@ -1059,21 +1343,53 @@ html, body {
       <button data-tab="recta" role="tab" class="tab-btn"><span aria-hidden="true">📏</span> Recta Numèrica</button>
     </nav>
 
-    <!-- Challenge Bar -->
-    <section id="challengePanel" class="card challenge-bar hidden" aria-live="polite">
+    <!-- NRICH + Florence Rich Task Panel (Low Threshold, High Ceiling) -->
+    <section id="challengePanel" class="card challenge-bar" aria-live="polite">
       <div class="challenge-top">
         <div class="toolbar-group">
-          <span class="guide-eyebrow">Repte didàctic</span>
-          <div id="challengeSelector" class="challenge-selector"></div>
+          <span class="guide-eyebrow">Activitat rica · Llindar baix, sostre alt</span>
+          <strong id="taskTitle" style="font-size:14px;">Els murs del 10</strong>
+          <span id="taskCycle" class="pill">CI · CM</span>
         </div>
-        <button id="closeChallengeBtn" type="button" class="btn btn-sm btn-soft">Tancar mode reptes ✕</button>
+        <div class="toolbar-group">
+          <div id="challengeSelector" class="lthc-tiers"></div>
+          <button id="closeChallengeBtn" type="button" class="btn btn-sm btn-soft" title="Amaga el panell d'activitat">✕</button>
+        </div>
       </div>
+
       <div class="challenge-body">
-        <div>
-          <p id="challengePrompt" style="margin:0;font-weight:600;"></p>
-          <p id="challengeHint" class="xs muted" style="margin:4px 0 0;"></p>
+        <p id="challengePrompt" style="margin:0;font-weight:500;flex:1;min-width:240px;"></p>
+        <div class="toolbar-group">
+          <button id="challengeHintBtn" type="button" class="btn btn-sm">💡 M'he encallat (Pista 1)</button>
+          <button id="toggleJournalBtn" type="button" class="btn btn-sm btn-soft">📝 Abans pensava | Ara penso</button>
+          <div id="challengeStatus" class="pill">⏳ Explorant…</div>
         </div>
-        <div id="challengeStatus" class="pill">⏳ En curs...</div>
+      </div>
+
+      <div id="challengeHintBox" class="hint-box hidden"></div>
+
+      <!-- Multiple Solutions Collector -->
+      <div class="collector-bar">
+        <div class="row-between">
+          <div class="toolbar-group">
+            <button id="saveFindingBtn" type="button" class="btn btn-sm btn-primary">📌 Guarda troballa</button>
+            <span class="xs muted">Solucions recollides: <strong id="findingsCount" class="tabular" style="color:var(--text);">0</strong></span>
+          </div>
+          <span class="xs muted">Recull diverses estratègies per comparar-les i buscar regularitats.</span>
+        </div>
+        <div id="findingsTray" class="chips-wrap"></div>
+      </div>
+
+      <!-- Florence Conjecture Journal -->
+      <div id="journalBox" class="journal-grid hidden">
+        <div class="journal-field">
+          <label for="journalBefore">Abans pensava… (hipòtesi o idea inicial)</label>
+          <textarea id="journalBefore" placeholder="Ex. Pensava que dues figures d'àrea 6 sempre tindrien el mateix perímetre…"></textarea>
+        </div>
+        <div class="journal-field">
+          <label for="journalAfter">Ara penso… (què he descobert i com ho justifico)</label>
+          <textarea id="journalAfter" placeholder="Ex. Ara veig que un rectangle de 3×2 té perímetre 10 i un de 6×1 té perímetre 14…"></textarea>
+        </div>
       </div>
     </section>
 
@@ -1498,32 +1814,92 @@ html, body {
 
       </main>
 
-      <!-- Didactic Guide Sidebar -->
+      <!-- Didactic Guide Sidebar (Programa Florence + NRICH Teacher Notes) -->
       <aside id="guideSidebar" class="card">
         <div class="guide-header">
           <div>
-            <span class="guide-eyebrow">Guia docent</span>
+            <span class="guide-eyebrow">Guia docent · Florence &amp; NRICH</span>
             <h2 id="guideTitle" class="guide-title">Reglets de Cuisenaire</h2>
+            <div class="xs muted" style="margin-top:3px;"><strong id="guideSense" style="color:var(--text);">Sentit numèric</strong> · <span id="guideCycles">CI · CM</span></div>
           </div>
-          <span id="guideCycles" class="pill">CI · CM</span>
+          <button id="printGuideBtn" type="button" class="btn btn-sm btn-soft" title="Imprimeix o desa la fitxa docent en PDF">🖨️ PDF</button>
         </div>
 
-        <div class="stack" style="gap:10px;">
+        <!-- 5 Sub-tabs -->
+        <div class="guide-tabs" role="tablist" aria-label="Seccions de la guia docent">
+          <button type="button" class="guide-tab-btn active" data-guide-tab="fonament">Fonament</button>
+          <button type="button" class="guide-tab-btn" data-guide-tab="etapes">Etapes</button>
+          <button type="button" class="guide-tab-btn" data-guide-tab="gestio">Gestió</button>
+          <button type="button" class="guide-tab-btn" data-guide-tab="variables">Variables</button>
+          <button type="button" class="guide-tab-btn" data-guide-tab="obstacles">Obstacles</button>
+        </div>
+
+        <!-- Subpanel 1: Fonament matemàtic -->
+        <div class="guide-subpanel stack" data-guide-panel="fonament" style="gap:10px;">
           <div class="guide-block">
-            <h3>🎯 Sabers i sentit matemàtic</h3>
-            <p id="guideObjectives"></p>
+            <h3>📐 Fonament matemàtic</h3>
+            <p id="guideFoundation"></p>
+          </div>
+          <div class="guide-block">
+            <h3>🧭 Competències específiques (Currículum)</h3>
+            <div id="guideCompetencies" class="competency-row"></div>
+          </div>
+        </div>
+
+        <!-- Subpanel 2: Progressió per etapes (CI → CM → CS) -->
+        <div class="guide-subpanel stack hidden" data-guide-panel="etapes" style="gap:10px;">
+          <div class="guide-block">
+            <h3><span class="stage-badge">CI</span> Cicle Inicial (1r – 2n)</h3>
+            <p id="guideProgCI"></p>
+          </div>
+          <div class="guide-block">
+            <h3><span class="stage-badge">CM</span> Cicle Mitjà (3r – 4t)</h3>
+            <p id="guideProgCM"></p>
+          </div>
+          <div class="guide-block">
+            <h3><span class="stage-badge">CS</span> Cicle Superior (5è – 6è)</h3>
+            <p id="guideProgCS"></p>
+          </div>
+        </div>
+
+        <!-- Subpanel 3: Gestió de sessió Florence + Conversa -->
+        <div class="guide-subpanel stack hidden" data-guide-panel="gestio" style="gap:10px;">
+          <div class="guide-block">
+            <h3>🗓️ Estructura de sessió (Programa Florence)</h3>
+            <ul class="phase-list">
+              <li class="phase-item"><strong>1. Qüestió inicial (Q0)</strong><span id="guidePhaseQ0"></span></li>
+              <li class="phase-item"><strong>2. Exploració manipulativa</strong><span id="guidePhaseExp"></span></li>
+              <li class="phase-item"><strong>3. Conversa matemàtica</strong><span id="guidePhaseConv"></span></li>
+              <li class="phase-item"><strong>4. Institucionalització</strong><span id="guidePhaseInst"></span></li>
+            </ul>
           </div>
           <div class="guide-block">
             <h3>💬 Bones preguntes per a la pissarra</h3>
             <ul id="guideQuestions"></ul>
           </div>
+        </div>
+
+        <!-- Subpanel 4: Variables didàctiques -->
+        <div class="guide-subpanel stack hidden" data-guide-panel="variables" style="gap:10px;">
           <div class="guide-block">
-            <h3>⚠️ Error freqüent a detectar</h3>
+            <h3>🎛️ Variables didàctiques i efecte a l'aula</h3>
+            <div id="guideVariables" class="stack" style="gap:8px;margin-top:6px;"></div>
+          </div>
+        </div>
+
+        <!-- Subpanel 5: Obstacles, DUA i Extensió NRICH -->
+        <div class="guide-subpanel stack hidden" data-guide-panel="obstacles" style="gap:10px;">
+          <div class="guide-block">
+            <h3>⚠️ Obstacles i errors freqüents</h3>
             <p id="guideMisconception"></p>
           </div>
           <div class="guide-block">
-            <h3>♿ Suggeriment DUA (Inclusió)</h3>
+            <h3>♿ Adaptacions DUA (Inclusió)</h3>
             <p id="guideDUA"></p>
+          </div>
+          <div class="guide-block">
+            <h3>🚀 Extensió «I si…?» (Sostre alt NRICH)</h3>
+            <p id="guideExtension"></p>
           </div>
         </div>
       </aside>
@@ -1539,7 +1915,8 @@ html, body {
   <!-- Scripts modulars (funciona tant a GitHub Pages com obrint index.html localment) -->
   <script>
 /* ==========================================================================
-   MatesLab — Dades pedagògiques, reptes i utilitats lingüístiques en català
+   MatesLab — Dades pedagògiques (Programa Florence + NRICH Maths)
+   Fonament matemàtic per etapes (CI, CM, CS) i tasques riques LTHC (★ / ★★ / ★★★)
    ========================================================================== */
 
 window.MatesLab = window.MatesLab || {};
@@ -1567,11 +1944,9 @@ window.MatesLab = window.MatesLab || {};
     else if (c > 1) parts.push(`${units[c]}-cents`);
 
     if (rem > 0) {
-      if (rem < 10) {
-        parts.push(units[rem]);
-      } else if (rem < 20) {
-        parts.push(teens[rem - 10]);
-      } else {
+      if (rem < 10) parts.push(units[rem]);
+      else if (rem < 20) parts.push(teens[rem - 10]);
+      else {
         const d = Math.floor(rem / 10);
         const u = rem % 10;
         if (u === 0) parts.push(tens[d]);
@@ -1582,263 +1957,648 @@ window.MatesLab = window.MatesLab || {};
     return parts.join(" ");
   };
 
+  /* ========================================================================
+     GUIES DOCENTS (Estructura Programa Florence + Teachers' Resources NRICH)
+     ======================================================================== */
   ML.GUIDES = {
     reglets: {
       title: "Reglets de Cuisenaire",
-      cycles: "CI · CM",
-      objectives: "Descomposició additiva i multiplicativa, propietat commutativa, relació entre longitud i valor numèric, divisors i fraccions com a raó.",
+      cycles: "CI · CM · CS",
+      sense: "Sentit numèric i algebraic",
+      competencies: ["CE2 · Resoldre problemes", "CE3 · Conjectures", "CE5 · Connexions"],
+      foundation: "Els reglets modelitzen el nombre com a mesura contínua (longitud) i no només com a recompte discret. Això permet construir relacions d'ordre, descomposició additiva (part–tot), propietats commutativa i associativa, estructura multiplicativa (iteració d'un mateix reglet), divisors/múltiples i el concepte de fracció com a raó relativa entre dues longituds sense fixar una unitat absoluta.",
+      progression: {
+        ci: "Composició i descomposició dels primers nombres (murs del 5 i del 10), dobles, meitats i relació entre suma i resta (famílies d'operacions).",
+        cm: "Multiplicació com a suma iterada (trens d'un sol color), propietat commutativa (3 reglets de 4 = 4 reglets de 3), divisors d'un nombre i inici a les fraccions com a relació (el vermell és 1/3 del verd fosc).",
+        cs: "Factorització, mínim comú múltiple (quan coincideixen dos trens de colors diferents), raó, proporcionalitat i operacions amb fraccions canviant el reglet que fa de unitat."
+      },
+      sessionFlow: {
+        q0: "Presenta la qüestió inicial (Q0): «De quantes maneres podem fer un tren igual de llarg que el taronja fent servir exactament 2 reglets? I amb qualsevol nombre de reglets?»",
+        exploration: "Treball en parelles provant combinacions lliurement i guardant cada troballa al col·leccionador per no repetir-ne cap.",
+        conversation: "Ordena les solucions a la pissarra (9+1, 8+2, 7+3...) i pregunta: «Com sabem que no ens en deixem cap? Quina regularitat hi veieu?»",
+        institutionalization: "Recull la idea clau: un mateix nombre admet múltiples descomposicions equivalents i ordenar-les sistemàticament garanteix l'exhaustivitat."
+      },
       questions: [
-        "De quantes maneres diferents podem construir la longitud del reglet taronja (10)?",
-        "Si el reglet groc valgués 1, quin reglet valdria 2? (treball de proporcionalitat)",
-        "Quants reglets vermells caben exactament dins d'un reglet blau fosc?"
+        "Si intercanviem l'ordre (7+3 i 3+7), comptem això com una solució nova o la mateixa? Per què?",
+        "Si el reglet groc valgués 1, quin valor tindria el taronja? I el blanc?",
+        "Com podem demostrar sense comptar un a un que 6+4 és igual a 7+3?"
       ],
-      misconception: "Associar un color a un número fix per sempre. Cal recordar que el valor és relatiu a la unitat escollida (si amagues els nombres, pots treballar fraccions i proporcionalitat).",
-      dua: "Desactiva «Mostra nombres» per afavorir l'estimació visual i activa «Divisions unitat» per a alumnat que necessita suport en el recompte un a un."
+      variables: [
+        { name: "Ocultar nombres (Mode sense etiquetes)", effect: "Força el pas del recompte simbòlic al raonament proporcional i relacional (treball de fraccions i àlgebra primerenca)." },
+        { name: "Divisions unitat (activades / desactivades)", effect: "Amb divisions afavoreix el recompte concret (CI); sense divisions promou la visualització global de magnituds (CM/CS)." },
+        { name: "Restricció de peces (ex. exactament 2 o 3 reglets)", effect: "Transforma una tasca d'exploració lliure en un problema combinatori de cerca sistemàtica (NRICH)." }
+      ],
+      misconception: "Pensar que el valor d'un reglet és absolut (ex. «el taronja sempre és 10»). Quan es treballen fraccions o proporcionalitat a CM/CS, cal trencar aquesta rigidesa assignant el valor 1 a reglets diferents.",
+      dua: "Permet treballar la mateixa tasca amb divisions visibles (suport concret) o sense nombres (estimació i generalització), integrant tota l'aula en el mateix repte.",
+      extension: "«I si construïm el mur d'un nombre senar (com el 9)? Hi pot haver una fila de dos reglets iguals? Què passa amb tots els nombres parells vs. senars?»"
     },
+
     base10: {
       title: "Blocs Multibase (Base 10)",
-      cycles: "CI · CM",
-      objectives: "Valor posicional en el sistema decimal, composició i descomposició canònica i no canònica, algoritmes amb portades i càlcul mental.",
+      cycles: "CI · CM · CS",
+      sense: "Sentit numèric",
+      competencies: ["CE1 · Modelitzar", "CE3 · Conjectures", "CE6 · Comunicar"],
+      foundation: "El sistema de numeració decimal és posicional i multiplicatiu en base 10: qualsevol nombre s'expressa com a polinomi en potències de 10 (a·10² + b·10¹ + c·10⁰). El valor profund dels blocs rau en la principi d'equivalència d'agrupació (10 unitats d'un ordre = 1 unitat de l'ordre superior) i en les representacions no canòniques (ex. 135 = 1C 3D 5U = 13D 5U), fonament directe dels algoritmes amb portades i del càlcul mental flexible.",
+      progression: {
+        ci: "Construcció de nombres fins a 100–999, comprensió del canvi 10 unitats ↔ 1 desena i lectura coherent (regla D-U-C en català).",
+        cm: "Descomposicions no canòniques (120 com a 12 desenes), connexió amb la suma/resta portant-ne i multiplicació/divisió per 10 i 100.",
+        cs: "Reassignació de la unitat per treballar decimals: si la placa (100) passa a valer 1 unitat, la barra val 0,1 (dècima) i el cubet 0,01 (centèsima)."
+      },
+      sessionFlow: {
+        q0: "Qüestió inicial (Q0): «Quantes desenes senceres hi ha dins del nombre 135? I de quantes maneres diferents podem construir 120 amb blocs Base 10?»",
+        exploration: "L'alumnat construeix el nombre i fa clic a les peces grans per desagrupar-les, comprovant que el valor total no varia encara que canviï el nombre de peces.",
+        conversation: "Compara representacions canòniques (3 peces per 120) amb no canòniques (12 peces, 21 peces...) i busca el patró: cada desagrupació suma +9 peces al total!",
+        institutionalization: "Diferenciar «la xifra de les desenes» (3 a 135) de «la quantitat total de desenes» (13 desenes a 135)."
+      },
       questions: [
-        "Si desagrupem una centena en desenes, canvia el valor total del nombre?",
-        "Quantes desenes senceres hi ha dins del nombre 135? (Resposta clau: 13, no només 3!)",
-        "Com podem representar el 120 fent servir exactament 12 peces?"
+        "Quan desagrupem una centena en 10 desenes, per què el nombre total de peces augmenta exactament en 9?",
+        "Quin és el nombre més gran que pots construir fent servir exactament 5 peces?",
+        "Si la placa verda valgués 1 euro, quant valdrien una barra blava i un cubet taronja?"
       ],
-      misconception: "Confondre la xifra de les desenes amb la quantitat total de desenes d'un nombre. Desagrupar una centena ajuda a visualitzar-ho de cop.",
-      dua: "Combina simultàniament el model concret (blocs), simbòlic (243), desenvolupat (200 + 40 + 3) i verbal en català per garantir múltiples formes de representació."
+      variables: [
+        { name: "Restricció del nombre total de peces", effect: "Obliga a abandonar la representació canònica i raonar sobre els intercanvis 1 ↔ 10 (tasca NRICH clàssica)." },
+        { name: "Desagrupació directa (clic sobre C o D)", effect: "Fa tangible el procés de «demanar prestat» de la resta sense reduir-lo a un truc mecànic." },
+        { name: "Canvi d'unitat de referència (placa = 1)", effect: "Transfereix tot el coneixement del sistema posicional als nombres decimals a Cicle Superior." }
+      ],
+      misconception: "Confondre la xifra d'una posició amb el valor total d'aquell ordre (dir que a 135 hi ha 3 desenes en lloc de 13) i creure que cada nombre només té una única descomposició vàlida.",
+      dua: "Sincronitza en temps real 4 registres: manipulatiu (blocs), simbòlic (135), desenvolupat (100+30+5) i verbal en català (cent trenta-cinc).",
+      extension: "«Amb exactament 4 peces (combinant C, D i U com vulguis), quants nombres diferents pots construir? Com saps que els has trobat tots?»"
     },
+
     fraccions: {
       title: "Mur i Cercles de Fraccions",
       cycles: "CM · CS",
-      objectives: "Concepte de fracció com a part d'un tot, equivalència de fraccions, comparació amb igual numerador o denominador, suma a la unitat i connexió amb decimals/percentatges.",
+      sense: "Sentit numèric i de la mesura",
+      competencies: ["CE2 · Resoldre problemes", "CE3 · Conjectures", "CE5 · Connexions"],
+      foundation: "Una fracció a/b representa una classe d'equivalència de nombres racionals (infinites escriptures per a una mateixa quantitat: 1/2 = 2/4 = 3/6...). El significat complet exigeix articular múltiples models: part–tot (àrea circular), mesura sobre la recta (barres longitudinals), quocient i relació amb decimals i percentatges. La comparació visual demostra per què a igual numerador, com més gran és el denominador, més petita és cada part.",
+      progression: {
+        ci: "Noció intuïtiva de meitat (1/2) i quart (1/4) en contextos quotidians (plegat de paper, rellotge, repartiment equitatiu).",
+        cm: "Construcció d'equivalències visuals al mur, comparació de fraccions unitàries (1/3 vs 1/6) i composició de la unitat amb diferents denominadors.",
+        cs: "Suma i resta de fraccions amb denominador diferent mitjançant fraccions equivalents, simplificació, i conversió fluida fracció ↔ decimal ↔ percentatge."
+      },
+      sessionFlow: {
+        q0: "Qüestió inicial (Q0): «Podem omplir exactament la meitat de la barra (1/2) sense fer servir la peça de 1/2? Quines combinacions funcionen i quines no?»",
+        exploration: "En parelles, comparen Fila A i Fila B, guarden combinacions equivalents i observen simultàniament el model de barra i el model circular.",
+        conversation: "Posa en comú per què amb terços (1/3) o cinquens (1/5) sols no es pot fer exactament 1/2, però combinant-los amb altres peces sí (ex. 1/3 + 1/6 = 1/2).",
+        institutionalization: "Conjectura clau: per obtenir 1/2 amb peces iguals el denominador ha de ser parell; i dues fraccions diferents es poden sumar buscant un denominador comú."
+      },
       questions: [
-        "Per què 1/6 és més petit que 1/3 si 6 és més gran que 3?",
-        "Quines combinacions de peces diferents sumen exactament 1/2?",
-        "Com podem saber si 2/3 és més gran o més petit que 5/8 comparant les barres?"
+        "Per què 1/3 + 1/6 encaixa exactament amb 1/2? Quina relació hi ha entre el 3, el 6 i el 2?",
+        "Com convenceries un company que 3/4 és més gran que 5/8 sense fer cap divisió?",
+        "Quines fraccions del mur donen decimals exactes (0,5; 0,25) i quines donen decimals periòdics (0,333…)?"
       ],
-      misconception: "Aplicar les regles dels nombres naturals al denominador (pensar que 1/8 > 1/4) o sumar numeradors i denominadors directament (1/2 + 1/2 = 2/4).",
-      dua: "Mostrar alhora el model lineal (barra) i el model d'àrea (cercle) evita que l'alumnat pensi que una fracció només existeix dins d'una pizza rodona."
+      variables: [
+        { name: "Mostrar / amagar decimals i %", effect: "Amagar-los centra el debat en l'equivalència geomètrica (CM); mostrar-los activa connexions inter-registres (CS)." },
+        { name: "Doble model sincronitzat (barra + cercle)", effect: "Evita la fixació en un únic referent visual (l'efecte «fracció = pizza»)." },
+        { name: "Restricció de denominadors diferents", effect: "Promou la necessitat natural del denominador comú abans d'ensenyar-ne l'algoritme." }
+      ],
+      misconception: "Biaix del nombre natural (pensar que 1/8 > 1/4 perquè 8 > 4) i error additiu lineal (creure que 1/2 + 1/3 = 2/5 sumant numeradors i denominadors per separat).",
+      dua: "El codi de colors coherent entre mur, barra de comparació i sector circular redueix la càrrega de memòria de treball.",
+      extension: "«De quantes maneres diferents pots completar exactament 1 unitat sencera fent servir només 3 peces de denominadors tots diferents (fraccions egípcies, ex. 1/2 + 1/3 + 1/6)?»"
     },
+
     balanca: {
       title: "Balança d'Equivalències",
       cycles: "CI · CM · CS",
-      objectives: "Comprensió relacional del signe igual (=), propietat d'equivalència en operacions, estratègies de compensació i iniciació al pensament algebraic (incògnites).",
+      sense: "Sentit algebraic",
+      competencies: ["CE1 · Modelitzar", "CE3 · Conjectures", "CE4 · Pensament computacional"],
+      foundation: "El signe igual (=) és una relació d'equivalència (reflexiva, simètrica i transitiva) entre dues expressions, i no un operador unidireccional de resultat. La balança encarna els axiomes de preservació de la igualtat: si a = b, llavors a + c = b + c i a − c = b − c. Aquesta comprensió relacional és el pont directe entre l'aritmètica de primària i la resolució d'equacions lineals a secundària.",
+      progression: {
+        ci: "Equilibri aritmètic amb operacions als dos costats (ex. 5 + 3 = 6 + 2) i propietat de compensació (si afegeixo 1 aquí, què he de fer allà?).",
+        cm: "Càlcul del terme desconegut en igualtats numèriques (8 + □ = 12) i estratègies de cancel·lació de peses iguals als dos plats.",
+        cs: "Modelització amb incògnita simbòlica (x + a = b), aïllament de x mantenint sempre l'equilibri i verificació de solucions."
+      },
+      sessionFlow: {
+        q0: "Qüestió inicial (Q0): «Si tenim la balança equilibrada i treiem el mateix pes dels dos plats, què passa? Com ens ajuda això a esbrinar què pesa la caixa x sense obrir-la?»",
+        exploration: "L'alumnat experimenta primer equilibrant nombres (mode aritmètic) i després resol equacions amb la caixa x (mode àlgebra).",
+        conversation: "Debat sobre estratègies: assaig-error vs. cancel·lació simètrica (treure la mateixa pesa dels dos plats fins deixar x sola).",
+        institutionalization: "El signe «=» significa «val el mateix que». Les operacions simètriques als dos membres preserven la igualtat."
+      },
       questions: [
-        "Si afegim una pesa de 2 a cada plat, continuarà equilibrada? Per què?",
-        "Què podem treure dels dos plats alhora per descobrir quant pesa la caixa x?",
-        "Pot haver-hi una operació a tots dos costats del signe igual (ex. 5 + 3 = 6 + 2)?"
+        "És certa l'expressió «8 = 5 + 3» escrita al revés? Per què molta gent dubta?",
+        "Com pots resoldre x + 3 = 10 fent només una acció simultània als dos plats?",
+        "Si dues balances mostren que A = B i B = C, què podem afirmar d'A i C?"
       ],
-      misconception: "Interpretar el signe «=» com una ordre que vol dir «ara escriu el resultat» en comptes d'una relació d'equivalència entre dues expressions.",
-      dua: "El moviment físic immediat de la balança ofereix retroacció visual directa sense dependre de la lectura d'instruccions llargues."
+      variables: [
+        { name: "Mode aritmètic vs. Mode àlgebra (caixa x)", effect: "Permet transitar del sentit relacional numèric (CI/CM) a la incògnita algebraica (CS) en el mateix entorn." },
+        { name: "Límit de peces disponibles (1, 2, 3, 5, 10)", effect: "Fomenta la descomposició i el canvi de peses (ex. canviar un 5 per 3+2 per poder cancel·lar un 2)." },
+        { name: "Botó «Descobreix x» bloquejat durant el debat", effect: "Incentiva la justificació lògica abans de comprovar empíricament el resultat." }
+      ],
+      misconception: "Concebre el signe «=» com a «ara toca escriure la resposta» (error molt estès que provoca fallades en expressions com 7 + 4 = □ + 5, on molts responen 11).",
+      dua: "La inclinació física immediata i el símbol dinàmic (<, =, >) fan comprensible la desigualtat i l'equilibri sense dependre de text dens.",
+      extension: "«Si ara poséssim dues caixes x idèntiques al plat esquerre i 14 al dret, quant valdria cada x? Quines equacions no tenen solució entera?»"
     },
+
     geopla: {
       title: "Geoplà (Geometria i Mesura)",
       cycles: "CI · CM · CS",
-      objectives: "Classificació de polígons, propietats de costats i vèrtexs, diferència entre àrea i perímetre, composició/descomposició de figures i simetries.",
+      sense: "Sentit espacial i de la mesura",
+      competencies: ["CE2 · Resoldre problemes", "CE3 · Conjectures", "CE5 · Connexions"],
+      foundation: "El geoplà treballa la geometria euclidiana discreta sobre una xarxa quadrada. Permet separar dues magnituds que l'alumnat sovint confon: superfície (àrea, 2D) i longitud del contorn (perímetre, 1D). A més, ofereix un camp d'investigació extraordinari per a la descomposició de polígons en rectangles i triangles rectangles, el teorema de Pitàgores intuïtiu en segments inclinats i el Teorema de Pick (Àrea = punts interiors + punts frontera/2 − 1).",
+      progression: {
+        ci: "Nivell 0–1 de Van Hiele: reconeixement de polígons en diverses orientacions (triangles i quadrats inclinats), nombre de vèrtexs i costats.",
+        cm: "Nivell 1–2 de Van Hiele: classificació per propietats (paral·lelisme, angles rectes), càlcul d'àrees comptant quadrats i migs quadrats, i dissociació àrea–perímetre.",
+        cs: "Nivell 2–3 de Van Hiele: justificació d'àrees de triangles i trapezis per descomposició/envoltant, estimació de perímetres irracionals i investigació del Teorema de Pick."
+      },
+      sessionFlow: {
+        q0: "Qüestió inicial (Q0): «Si dues figures tenen exactament la mateixa àrea (6 u²), han de tenir també el mateix perímetre?»",
+        exploration: "Cada parella construeix diverses figures d'àrea 6 u² (rectangles, triangles, figures en L) i guarda les mesures al col·leccionador.",
+        conversation: "Contrast de les troballes guardades: com una figura compacta (3×2, P=10) té menys perímetre que una d'allargada (6×1, P=14) tot i tenir la mateixa àrea!",
+        institutionalization: "Àrea i perímetre són magnituds independents: conservar la superfície no implica conservar el perímetre."
+      },
       questions: [
-        "Podem construir dues figures diferents que tinguin exactament la mateixa àrea (6 u²) però perímetres diferents?",
-        "Un quadrat girat 45° continua sent un quadrat o es converteix en un rombe?",
-        "Com podem calcular l'àrea d'un triangle dividint un rectangle per la meitat?"
+        "Com podem calcular l'àrea d'un triangle inclinat sense usar cap fórmula memoritzada (tècnica del rectangle envoltant)?",
+        "Un quadrat recolzat sobre un vèrtex deixa de ser un quadrat? Quines propietats conserva?",
+        "Per què una diagonal d'un quadrat d'1×1 mesura ~1,41 u i no 1 u?"
       ],
-      misconception: "Confondre àrea i perímetre (pensar que a més perímetre sempre hi ha més àrea) o no reconèixer figures geomètriques quan estan inclinades respecte a l'horitzontal.",
-      dua: "La quadrícula d'àrea activable permet comptar quadrats sencers i migs quadrats visualment abans d'introduir fórmules simbòliques."
+      variables: [
+        { name: "Quadrícula d'àrea (activada / desactivada)", effect: "Activada facilita el recompte directe d'unitats quadrades; desactivada exigeix raonament per descomposició." },
+        { name: "Múltiples gomes de colors al mateix tauler", effect: "Permet superposar figures per demostrar equivalències d'àrea o inscriure triangles dins rectangles." },
+        { name: "Restricció de forma vs. restricció d'àrea", effect: "Fixar l'àrea i deixar lliure la forma maximitza la diversitat de solucions (LTHC)." }
+      ],
+      misconception: "Creure que àrea i perímetre creixen sempre alhora («com més perímetre, més àrea») i no reconèixer un quadrat o triangle rectangle quan els costats no són paral·lels als marges de la pantalla.",
+      dua: "Permet explorar la geometria tocant vèrtexs sense la barrera motriu del regle o el compàs, i valida immediatament les magnituds.",
+      extension: "«Quants quadrats de mides diferents (inclosos els inclinats!) es poden construir dins d'un geoplà 5×5? I quines àrees tenen?» (Problema clàssic de NRICH: *Seeing Squares*)."
     },
+
     rellotge: {
       title: "Rellotge Analògic i Digital",
       cycles: "CI · CM",
-      objectives: "Mesura del temps, relació entre fraccions (quarts i mitges) i l'esfera del rellotge, lectura del sistema horari català de quarts i equivalència 12h/24h.",
+      sense: "Sentit de la mesura i numèric",
+      competencies: ["CE1 · Modelitzar", "CE5 · Connexions", "CE6 · Comunicar"],
+      foundation: "El rellotge analògic integra dues escales circulars superposades en aritmètica modular (hores mòdul 12 i minuts mòdul 60, amb raó de gir 1:12 entre agulles). A Catalunya, el sistema horari tradicional de quarts (sistema de campanar) construeix una connexió directa amb les fraccions unitàries de l'hora següent: 1/4, 2/4 i 3/4 de l'hora en curs.",
+      progression: {
+        ci: "Hores en punt, mitges hores (dos quarts) i quarts exactes relacionant el moviment continu de les dues agulles.",
+        cm: "Domini del sistema català de quarts amb minuts intermedis (ex. un quart i cinc, dos quarts menys cinc), equivalència 12h/24h i càlcul d'intervals de temps.",
+        cs: "Resolució de problemes d'horaris, càlcul en sistema sexagesimal (minuts i segons) i connexió amb angles (30° per hora, 6° per minut)."
+      },
+      sessionFlow: {
+        q0: "Qüestió inicial (Q0): «Quan el rellotge marca «un quart de quatre», per què l'agulla vermella no apunta exactament al 3 ni tampoc al 4?»",
+        exploration: "L'alumnat arrossega l'agulla blava fent voltes senceres i observa el moviment proporcional de l'agulla vermella i el canvi de franja de quart.",
+        conversation: "Comparació entre el sistema de quarts («tres quarts de deu») i la lectura digital («nou i quaranta-cinc») amagant la lectura per fer prediccions.",
+        institutionalization: "Cada quart equival a 15 minuts (1/4 de 60) i l'agulla de les hores avança contínuament entre una hora i la següent."
+      },
       questions: [
-        "Per què a «un quart de quatre» l'agulla petita ja ha passat del 3 i camina cap al 4?",
-        "Quants minuts falten des de «dos quarts de sis» fins a les sis en punt?",
-        "Com es relaciona dividir l'esfera en 4 quarts amb el Mur de Fraccions?"
+        "Si ara són dos quarts de cinc i passem tres quarts d'hora endavant, quina hora serà?",
+        "Quin angle formen les dues agulles a les 3 en punt? I a les 6 en punt?",
+        "Quines dues hores diferents del dia (format 24h) es representen igual en el rellotge analògic?"
       ],
-      misconception: "Mirar només el número que assenyala el minutero (dir «les tres i tres» en comptes de «les tres i quinze») o confondre l'hora de referència en el sistema català de quarts.",
-      dua: "Activa les «Franges de quarts» i els «Minuts exteriors» com a bastida visual, i amaga la lectura digital quan vulguis fer pràctica de deducció."
+      variables: [
+        { name: "Franges de quarts (activades / desactivades)", effect: "Visualitza directament la partició en quarts de l'esfera (connexió explícita amb fraccions)." },
+        { name: "Minuts exteriors (05, 10, 15…)", effect: "Ajuda a superar la doble lectura de l'esfera (el «3» val 3 hores o 15 minuts)." },
+        { name: "Amagar lectura digital i catalana", effect: "Converteix l'esfera en un entorn d'avaluació formativa i deducció en parelles." }
+      ],
+      misconception: "Llegir el número que marca el minutero literalment («les 3 i 4» per 03:20) i confondre l'hora de referència en català (dir «un quart de tres» en lloc d'«un quart de quatre» per 03:15).",
+      dua: "Bastides visuals independents (quarts, minuts exteriors, salts de +15 min) que es poden retirar progressivament segons l'autonomia de cada infant.",
+      extension: "«Quantes vegades al llarg de 12 hores l'agulla dels minuts avança i coincideix exactament damunt de l'agulla de les hores?»"
     },
+
     euros: {
       title: "Caixa d'Euros (Decimals i Canvi)",
       cycles: "CI · CM · CS",
-      objectives: "Sistema monetari, relació entre euros i cèntims (centèsimes), composició d'una mateixa quantitat de maneres diferents i càlcul mental del canvi.",
+      sense: "Sentit numèric i de la mesura",
+      competencies: ["CE1 · Modelitzar", "CE2 · Resoldre problemes", "CE5 · Connexions"],
+      foundation: "El sistema monetari europeu utilitza una estructura decimal (1 € = 100 cèntims, és a dir, 1 cèntim = 0,01 €) combinada amb el sistema de denominacions 1–2–5 (que minimitza el nombre de peces necessàries per formar qualsevol import). És el context més autèntic per comprendre les dècimes i centèsimes, les equivalències numèriques i el càlcul del canvi per complementació (estratègia de botiguer).",
+      progression: {
+        ci: "Reconeixement de monedes i bitllets, composició d'imports senzills en euros enters i cèntims (50c + 50c = 1 €).",
+        cm: "Representació decimal d'euros i cèntims (3,50 € vs 3,05 €), optimització del mínim nombre de peces i càlcul del canvi en compres quotidianes.",
+        cs: "Pressupostos, descomptes percentuals, comparació de preus unitaris i connexió entre operacions amb decimals i situacions reals."
+      },
+      sessionFlow: {
+        q0: "Qüestió inicial (Q0): «De quantes maneres diferents podem pagar exactament 1 € fent servir només monedes de 50c, 20c i 10c? Quina usa menys monedes?»",
+        exploration: "En parelles construeixen combinacions al taulell i les guarden al col·leccionador per comparar el nombre de peces de cada opció.",
+        conversation: "Debat en Mode Botiga: per tornar el canvi de 7,45 € amb un bitllet de 10 €, és millor restar 10,00 − 7,45 o anar completant (+5c → 7,50; +50c → 8; +2€ → 10)?",
+        institutionalization: "Connexió explícita entre la notació decimal (0,05 € = 5 centèsimes) i les estratègies d'equivalència i complementació."
+      },
       questions: [
-        "De quantes maneres diferents podem aconseguir 1 € usant monedes de 50c, 20c i 10c?",
-        "Quina és la manera de pagar 6,75 € fent servir el mínim nombre possible de peces?",
-        "Si un llibre costa 7,45 € i paguem amb un bitllet de 10 €, com calculem el canvi completant fins a la següent unitat?"
+        "Quina diferència hi ha entre 3,5 € i 3,05 €? Per què el zero intermedi canvia tant el valor?",
+        "Com podem estar segurs que hem trobat la manera amb el MÍNIM nombre de monedes per fer 6,75 €?",
+        "Si un producte costa 4,80 € i paguem amb 5,30 €, per què ens tornen exactament 50 cèntims?"
       ],
-      misconception: "Pensar que la moneda més gran físicament val més (ex. 2c vs 10c) o llegir 3,5 € com «3 euros i 5 cèntims» en comptes de «3 euros i 50 cèntims».",
-      dua: "El desglossament simultani «euros i cèntims» connecta la notació decimal amb el llenguatge quotidià del mercat."
+      variables: [
+        { name: "Mode Lliure vs. Mode Botiga (canvi)", effect: "Passa de la composició additiva al càlcul de diferències i estratègies de complementació." },
+        { name: "Restricció de nombre màxim de peces", effect: "Indueix l'algoritme voraç (començar per la denominació més gran) i el raonament d'optimització." },
+        { name: "Restricció de monedes disponibles", effect: "Treballa l'equivalència de canvis (ex. fer 2 € sense monedes d'1 € ni 2 €)." }
+      ],
+      misconception: "Associar mida física amb valor (creure que 2c val més que 10c) i llegir 3,50 € com «3 euros i 5 cèntims» ignorant el valor posicional de les dècimes.",
+      dua: "El desglossament simultani «3 euros i 50 cèntims» tradueix la coma decimal al llenguatge oral quotidià.",
+      extension: "«Si només tens monedes de 20c i 50c, quins imports (en múltiples de 10c) NO pots pagar exactament? A partir de quin import els pots pagar TOTS?» (Problema de Frobenius en primària!)."
     },
+
     recta: {
       title: "Recta Numèrica Interactiva",
       cycles: "CI · CM · CS",
-      objectives: "Ordre i magnitud dels nombres (naturals, enters i decimals), estratègies de càlcul mental per salts (completar la desena), diferència i nombres negatius.",
+      sense: "Sentit numèric",
+      competencies: ["CE2 · Resoldre problemes", "CE3 · Conjectures", "CE4 · Pensament computacional"],
+      foundation: "La recta numèrica és un dels models més potents i transversals de tota la matemàtica escolar: unifica els nombres naturals, enters i decimals dins d'un únic continu ordenat. Les operacions s'interpreten geomètricament com a translacions (salts): sumar és desplaçar-se a la dreta, restar a l'esquerra, i la diferència entre dos nombres és la distància entre ells. Fonamenta les estratègies de càlcul mental (descomposició associativa i pont per la desena).",
+      progression: {
+        ci: "Rang 0–20: comptatge endavant/enrere, salts per completar el 10 (ex. 4 + 6 + 5 = 15) i visualització de la diferència.",
+        cm: "Rang 0–100: càlcul mental amb salts de desenes i unitats (27 + 15 com a +10, +3, +2) i introducció a la recta decimal 0–2.",
+        cs: "Rang -10 a 10 i 0 a 2: ordre dels nombres negatius (-3 > -8), operacions travessant el zero i densitat dels nombres decimals."
+      },
+      sessionFlow: {
+        q0: "Qüestió inicial (Q0): «De quantes maneres diferents pots anar del 4 fins al 15 fent salts? Quin camí et resulta més fàcil de calcular de cap?»",
+        exploration: "Cada alumne prova la seva pròpia seqüència de salts i la guarda al col·leccionador per comparar camins curts i camins amb pont al 10.",
+        conversation: "Anàlisi col·lectiva de les expressions generades (4 + 6 + 5 = 15 vs. 4 + 10 + 1 = 15 vs. 4 + 5 + 5 + 1 = 15): totes representen el mateix desplaçament net (+11)!",
+        institutionalization: "La suma es pot descompondre en salts còmodes (propietat associativa) i la diferència es pot calcular tant restant com saltant endavant."
+      },
       questions: [
-        "Per fer 27 + 15 mentalment, quins salts et resulten més còmodes (+10, +3, +2)?",
-        "En el rang de -10 a 10, per què sumar +7 des del -3 ens porta al +4?",
-        "Quants salts de +0,1 necessitem per anar del 0,4 fins a l'1,2?"
+        "Quin avantatge té fer una parada al 10 (o a una desena exacta) quan sumem mentalment?",
+        "En el rang de -10 a 10, per què anar del -3 al +4 és un salt de +7 i no de +1?",
+        "Entre el 0,4 i el 0,5 de la recta decimal, hi ha més nombres encara que no estiguin marcats?"
       ],
-      misconception: "Comptar el punt de sortida com el primer salt (error de +1 en fer salts) o pensar que -8 és més gran que -3 perquè 8 > 3.",
-      dua: "Permet treballar tant la recta estructurada com estratègies lliures de salts personalitzats respectant el ritme i la lògica de cada infant."
+      variables: [
+        { name: "Canvi de domini numèric (0–20, 0–100, enters, decimals)", effect: "Mostra la continuïtat del mateix model didàctic al llarg de tota l'etapa de primària." },
+        { name: "Combinació de salts positius i negatius", effect: "Permet treballar l'estratègia de compensació (ex. +10 i −1 per sumar +9)." },
+        { name: "Canvi del punt de sortida", effect: "Demostra que una mateixa distància (ex. +11) es manté invariant encara que traslladem l'origen." }
+      ],
+      misconception: "Comptar les marques (incloent el punt de sortida) en lloc dels intervals/salts, i aplicar l'ordre dels naturals als negatius (pensar que -7 > -2).",
+      dua: "Els arcs de colors (blau positiu, ambre negatiu) i l'equació dinàmica vinculen la representació visual del moviment amb l'expressió simbòlica.",
+      extension: "«Com pots sumar +9 en la recta 0–100 fent només 2 salts si no tens el botó +9? I com ho faries per sumar +19 o +28?»"
     }
   };
 
-  ML.CHALLENGES = {
-    reglets: [
-      {
-        id: "r1",
-        label: "CI · Mur del 10",
-        prompt: "Construeix 3 files diferents que sumin exactament 10 cadascuna (ex. 10, 7+3, 6+4).",
-        hint: "Alinea els reglets horitzontalment en files separades de la graella.",
-        check: () => {
-          const rows = ML.reglets.getRows();
-          const tens = rows.filter(r => r.sum === 10);
-          const signatures = new Set(tens.map(r => r.values.slice().sort((a, b) => a - b).join("+")));
-          return signatures.size >= 3;
-        }
+  /* ========================================================================
+     TASQUES RIQUES LTHC (Low Threshold, High Ceiling — NRICH + Florence)
+     Cada manipulatiu té 1 tasca rica en 3 capes: ★ Entrada · ★★ Investigació · ★★★ Generalització
+     ======================================================================== */
+  ML.LTHC_TASKS = {
+    reglets: {
+      title: "Els murs del 10 (i els seus patrons)",
+      cycle: "CI · CM",
+      capture: () => {
+        const rows = ML.reglets.getRows();
+        if (rows.length === 0) return null;
+        return rows.map(r => `${r.values.join("+")}=${r.sum}`).join(" · ");
       },
-      {
-        id: "r2",
-        label: "CM · Multiplicació 3 × 4",
-        prompt: "Representa 3 × 4 col·locant exactament 3 reglets iguals que sumin 12.",
-        hint: "Busca quin reglet repetit 3 vegades dóna 12.",
-        check: () => {
-          const pieces = ML.reglets.state.pieces;
-          return pieces.length === 3 && pieces.every(p => p.val === 4);
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "Construeix una fila de 2 o més reglets que tingui exactament la mateixa longitud que el reglet taronja (10).",
+          hints: [
+            "Posa primer un reglet taronja (10) a dalt com a referència visual i prova de construir-hi una fila igual just a sota.",
+            "Si poses un reglet negre (7), quin color et falta exactament per arribar fins al final del taronja?"
+          ],
+          check: () => ML.reglets.getRows().some(r => r.sum === 10 && r.values.length >= 2)
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Construeix al tauler almenys 4 files diferents que sumin 10 (sense repetir combinacions) i guarda les troballes.",
+          hints: [
+            "Intenta treballar de manera ordenada: comença pel 9 + ?, després el 8 + ?, el 7 + ?…",
+            "També pots fer files de 3 reglets (ex. 5 + 3 + 2) o repetir colors iguals!"
+          ],
+          check: () => {
+            const tens = ML.reglets.getRows().filter(r => r.sum === 10);
+            const sigs = new Set(tens.map(r => r.values.slice().sort((a, b) => a - b).join("+")));
+            return sigs.size >= 4;
+          }
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: quantes combinacions diferents de 2 reglets sumen 10? I si fem el mur del 9 (nombre senar), què canvia respecte al 10? Escriu la teva conjectura al quadern!",
+          hints: [
+            "Mira si en el 10 hi ha una fila formada per dos reglets exactament iguals (meitat). Passa el mateix amb el 9?",
+            "Ordena les parelles de 2 reglets del més gran al més petit per demostrar que no te'n deixes cap."
+          ],
+          check: () => ML.getFindings("reglets").length >= 2
         }
-      }
-    ],
-    base10: [
-      {
-        id: "b1",
-        label: "CI · Valor 135",
-        prompt: "Construeix el nombre 135 amb blocs Base 10.",
-        hint: "Afegeix centenes, desenes i unitats fins arribar a 135.",
-        check: () => ML.base10.getTotal() === 135
+      ]
+    },
+
+    base10: {
+      title: "Un mateix nombre, mil cares",
+      cycle: "CI · CM",
+      capture: () => {
+        const s = ML.base10.state;
+        const tot = ML.base10.getTotal();
+        if (tot === 0) return null;
+        return `${tot} = ${s.h}C ${s.t}D ${s.u}U (${s.h + s.t + s.u} peces)`;
       },
-      {
-        id: "b2",
-        label: "CM · 120 no canònic",
-        prompt: "Representa el nombre 120 fent servir exactament 12 peces (pista: desagrupa la centena!).",
-        hint: "Afegeix 1 centena i 2 desenes, i després fes clic sobre la centena per desagrupar-la.",
-        check: () => {
-          const s = ML.base10.state;
-          return ML.base10.getTotal() === 120 && (s.h + s.t + s.u) === 12;
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "Construeix el nombre 120 al tauler de valor posicional.",
+          hints: [
+            "Pensa quantes centenes (100) i quantes desenes (10) necessites per formar 120.",
+            "Fes servir el botó «+» de Centenes i Desenes fins que el comptador marqui 120."
+          ],
+          check: () => ML.base10.getTotal() === 120
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Representa el mateix 120 fent servir EXACTAMENT 12 peces (pista: fes clic sobre una centena per desagrupar-la!) i guarda 2 representacions diferents del 120.",
+          hints: [
+            "Si tens 1 centena i 2 desenes (3 peces) i desagrupes la centena, quantes desenes tindràs en total?",
+            "Fes clic directament sobre la placa verda (100) per transformar-la en 10 barres blaves (desenes)."
+          ],
+          check: () => {
+            const s = ML.base10.state;
+            return ML.base10.getTotal() === 120 && (s.h + s.t + s.u) === 12;
+          }
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: cada vegada que desagrupes una peça, quant augmenta el total de peces? Pots aconseguir 120 amb 21 peces? I amb 15 peces (és possible o impossible)?",
+          hints: [
+            "Passar d'1 peça a 10 peces fa augmentar el comptador en +9 (10 − 1 = 9). Mira la sèrie: 3, 12, 21, 30…",
+            "Comprova si 15 pertany a aquesta sèrie! Guarda almenys 2 troballes diferents de 120 per justificar-ho."
+          ],
+          check: () => ML.getFindings("base10").length >= 2
         }
-      }
-    ],
-    fraccions: [
-      {
-        id: "f1",
-        label: "CM · Equivalència de 1/2",
-        prompt: "Posa 1/2 a la Fila A i una combinació equivalent (sense usar 1/2) a la Fila B.",
-        hint: "Prova amb quarts (1/4), sisens (1/6) o vuitens (1/8) a la Fila B.",
-        check: () => {
-          const s = ML.fraccions.state;
-          const a = ML.fraccions.sum(s.a);
-          const b = ML.fraccions.sum(s.b);
-          return Math.abs(a - 0.5) < 1e-6 && Math.abs(b - 0.5) < 1e-6 && !s.b.includes(2);
+      ]
+    },
+
+    fraccions: {
+      title: "Les mil cares de la meitat i la unitat",
+      cycle: "CM · CS",
+      capture: () => {
+        const s = ML.fraccions.state;
+        if (s.a.length === 0 && s.b.length === 0) return null;
+        const fmt = arr => arr.length ? arr.map(d => (d === 1 ? "1" : `1/${d}`)).join("+") : "0";
+        return `A: ${fmt(s.a)} | B: ${fmt(s.b)}`;
+      },
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "Posa 1/2 a la Fila A i construeix una combinació equivalent a la Fila B (sense usar 1/2).",
+          hints: [
+            "Selecciona «Fila B» a dalt i prova d'afegir peces de 1/4, 1/6 o 1/8 fins que les dues barres tinguin exactament la mateixa llargada.",
+            "Observa també els cercles: han d'omplir exactament mig cercle tots dos."
+          ],
+          check: () => {
+            const s = ML.fraccions.state;
+            return Math.abs(ML.fraccions.sum(s.a) - 0.5) < 1e-6 && Math.abs(ML.fraccions.sum(s.b) - 0.5) < 1e-6 && !s.b.includes(2);
+          }
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Troba i guarda 3 maneres diferents d'omplir exactament 1 unitat sencera a la Fila A combinant com a mínim 2 denominadors diferents.",
+          hints: [
+            "Comença posant 1/2 a la Fila A i pensa com pots completar l'altra meitat amb peces diferents (ex. 1/4 + 1/4 o 1/3 + 1/6).",
+            "Prem «Guarda troballa» cada vegada que completis una combinació nova que sumi 1!"
+          ],
+          check: () => {
+            const s = ML.fraccions.state;
+            return Math.abs(ML.fraccions.sum(s.a) - 1) < 1e-6 && new Set(s.a).size >= 2;
+          }
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: pots formar 1/2 fent servir peces d'un sol color amb denominador senar (terços o cinquens)? I combinant 1/3 + 1/6? Explica per què!",
+          hints: [
+            "Quina relació hi ha entre 1/3 i 1/6? Quants sisens caben dins d'un terç?",
+            "Guarda almenys 3 troballes d'equivalències al col·leccionador i redacta la teva regla al quadern."
+          ],
+          check: () => ML.getFindings("fraccions").length >= 3
         }
+      ]
+    },
+
+    balanca: {
+      title: "Secrets de l'equilibri i la caixa misteriosa",
+      cycle: "CI · CM · CS",
+      capture: () => {
+        const eq = document.getElementById("balEquation");
+        return eq ? eq.textContent.replace(/\s+/g, " ").trim() : null;
       },
-      {
-        id: "f2",
-        label: "CS · Suma la unitat",
-        prompt: "Completa exactament 1 unitat sencera a la Fila A combinant almenys 2 denominadors diferents.",
-        hint: "Per exemple: 1/2 + 1/4 + 1/4, o 1/2 + 1/3 + 1/6.",
-        check: () => {
-          const s = ML.fraccions.state;
-          const a = ML.fraccions.sum(s.a);
-          return Math.abs(a - 1) < 1e-6 && new Set(s.a).size >= 2;
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "Equilibra la balança amb un valor total de 12 a cada plat usant combinacions diferents a l'esquerra i a la dreta.",
+          hints: [
+            "Posa per exemple 10 + 2 al plat esquerre i busca altres peses que també sumin 12 al plat dret.",
+            "Quan els dos plats valguin el mateix, la barra quedarà completament horitzontal (=)."
+          ],
+          check: () => {
+            const s = ML.balanca.state;
+            if (s.algebra) return false;
+            const l = s.left.slice().sort((a, b) => a - b).join("+");
+            const r = s.right.slice().sort((a, b) => a - b).join("+");
+            return ML.balanca.panSum("left") === 12 && ML.balanca.panSum("right") === 12 && l !== r;
+          }
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Activa el «Mode àlgebra», equilibra la balança i dedueix el valor de la caixa misteriosa x abans de clicar «Descobreix x».",
+          hints: [
+            "Afegeix o treu peses fins que la balança s'equilibri (=). Llavors pensa: si trec el mateix pes dels dos plats, què queda al plat oposat a x?",
+            "Prem «Guarda troballa» per anotar l'equació equilibrada que has resolt."
+          ],
+          check: () => {
+            const s = ML.balanca.state;
+            return s.algebra && ML.balanca.panSum("left") === ML.balanca.panSum("right") && (s.left.includes("x") || s.right.includes("x"));
+          }
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: resol 2 equacions diferents amb «Nova equació» i explica quina regla general et permet trobar sempre x sense provar números a l'atzar.",
+          hints: [
+            "Si tens x + 3 = 10, què li passa a la balança si treus 3 de cada plat alhora?",
+            "Guarda almenys 2 equacions resoltes al col·leccionador i escriu la regla al quadern."
+          ],
+          check: () => ML.getFindings("balanca").length >= 2
         }
-      }
-    ],
-    balanca: [
-      {
-        id: "bal1",
-        label: "CI · Equilibri del 12",
-        prompt: "Equilibra la balança amb un total de 12 a cada plat usant exactament 3 peces al plat dret.",
-        hint: "Posa 12 a l'esquerra (ex. 10 + 2) i busca 3 peses que sumin 12 a la dreta (ex. 5 + 5 + 2).",
-        check: () => !ML.balanca.state.algebra && ML.balanca.panSum("left") === 12 && ML.balanca.panSum("right") === 12 && ML.balanca.state.right.length === 3
+      ]
+    },
+
+    geopla: {
+      title: "Mateixa àrea, perímetres diferents?",
+      cycle: "CI · CM · CS",
+      capture: () => {
+        const s = ML.geopla.state;
+        const p = s.polygons[s.selectedIdx];
+        if (!p) return null;
+        const a = ML.geopla.area(p.pts);
+        const name = document.getElementById("geoShapeName").textContent;
+        const per = document.getElementById("geoPerim").textContent;
+        return `${name} · Àrea ${a} u² · P ${per}`;
       },
-      {
-        id: "bal2",
-        label: "CS · Descobreix x",
-        prompt: "Activa el mode àlgebra i equilibra la balança fins trobar el valor exacte de la caixa misteriosa x.",
-        hint: "Afegeix o treu peses fins que la balança quedi plana (=) amb la caixa x en un plat.",
-        check: () => {
-          const s = ML.balanca.state;
-          return s.algebra && ML.balanca.panSum("left") === ML.balanca.panSum("right") && (s.left.includes("x") || s.right.includes("x"));
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "Construeix i tanca qualsevol polígon que tingui una àrea exacta de 6 u².",
+          hints: [
+            "Activa la «Quadrícula d'àrea» i compta 6 quadrats sencers (per exemple un rectangle de 3 d'ample per 2 d'alt).",
+            "Clica els vèrtexs en ordre i torna a clicar el primer clau (o prem «Tanca polígon»)."
+          ],
+          check: () => ML.geopla.state.polygons.some(p => Math.abs(ML.geopla.area(p.pts) - 6) < 1e-6)
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Construeix al geoplà DUES figures d'àrea 6 u² que tinguin perímetres diferents (o guarda-les al col·leccionador)!",
+          hints: [
+            "Compara el rectangle de 3×2 (perímetre 10 u) amb un rectangle de 6×1, una forma en L o un triangle de base 4 i alçada 3!",
+            "Pots canviar el color de la goma per dibuixar la segona figura al costat de la primera."
+          ],
+          check: () => {
+            const area6 = ML.geopla.state.polygons.filter(p => Math.abs(ML.geopla.area(p.pts) - 6) < 1e-6);
+            const perims = new Set(area6.map(p => {
+              let pr = 0;
+              for (let i = 0; i < p.pts.length; i++) {
+                const a = p.pts[i], b = p.pts[(i + 1) % p.pts.length];
+                pr += Math.hypot(b.x - a.x, b.y - a.y);
+              }
+              return Math.round(pr * 100);
+            }));
+            return perims.size >= 2;
+          }
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: quina forma de 6 u² té el perímetre MÉS PETIT? I pots construir un triangle rectangle o un quadrat inclinat i explicar com calcular-ne l'àrea?",
+          hints: [
+            "Com més compacta (propera a un quadrat) és una figura, què li passa al perímetre?",
+            "Guarda almenys 3 figures diferents al col·leccionador i escriu la teva conclusió a «Ara penso»."
+          ],
+          check: () => ML.getFindings("geopla").length >= 3
         }
-      }
-    ],
-    geopla: [
-      {
-        id: "g1",
-        label: "CI · Construeix un triangle",
-        prompt: "Dibuixa i tanca un triangle al geoplà (3 vèrtexs i àrea superior a 0).",
-        hint: "Fes clic en 3 claus que no estiguin en línia recta i clica «Tanca polígon».",
-        check: () => ML.geopla.state.polygons.some(p => p.pts.length === 3 && ML.geopla.area(p.pts) > 0)
+      ]
+    },
+
+    rellotge: {
+      title: "Dominem els quarts del rellotge català",
+      cycle: "CI · CM",
+      capture: () => {
+        const d = document.getElementById("clkDigital").textContent;
+        const c = document.getElementById("clkCatalan").textContent;
+        return `${d} (${c})`;
       },
-      {
-        id: "g2",
-        label: "CM · Àrea de 6 u²",
-        prompt: "Construeix qualsevol polígon tancat que tingui una àrea exacta de 6 unitats quadrades.",
-        hint: "Pots fer un rectangle de 3×2, o un triangle de base 4 i alçada 3!",
-        check: () => ML.geopla.state.polygons.some(p => Math.abs(ML.geopla.area(p.pts) - 6) < 1e-6)
-      }
-    ],
-    rellotge: [
-      {
-        id: "c1",
-        label: "CI · Dos quarts de cinc",
-        prompt: "Posa el rellotge a «dos quarts de cinc» (04:30 o 16:30).",
-        hint: "Dos quarts vol dir mitja hora passada de les quatre (minutero al 6).",
-        check: () => (ML.rellotge.state.minutes % 720) === (4 * 60 + 30)
-      },
-      {
-        id: "c2",
-        label: "CM · Tres quarts de deu",
-        prompt: "Posa el rellotge a «tres quarts de deu» (09:45 o 21:45).",
-        hint: "Tres quarts de deu significa que falten 15 minuts per a les deu.",
-        check: () => (ML.rellotge.state.minutes % 720) === (9 * 60 + 45)
-      }
-    ],
-    euros: [
-      {
-        id: "e1",
-        label: "CI · Exactament 3,50 €",
-        prompt: "Col·loca exactament 3,50 € al taulell fent servir les monedes que vulguis.",
-        hint: "Pots provar amb 2€ + 1€ + 50c o altres combinacions equivalents.",
-        check: () => ML.euros.totalCents() === 350
-      },
-      {
-        id: "e2",
-        label: "CM · 6,75 € eficient",
-        prompt: "Aconsegueix exactament 6,75 € fent servir com a màxim 5 monedes o bitllets.",
-        hint: "Comença pel bitllet de 5 € i busca les peces més grans possibles.",
-        check: () => ML.euros.totalCents() === 675 && ML.euros.state.items.length <= 5
-      }
-    ],
-    recta: [
-      {
-        id: "nl1",
-        label: "CI · Del 4 al 15",
-        prompt: "En el rang 0 a 20, surt del 4 i arriba exactament al 15 fent almenys 2 salts.",
-        hint: "Fes clic al 4 de la recta i suma salts com +6 i +5 (o +10 i +1).",
-        check: () => {
-          const s = ML.recta.state;
-          return s.rangeKey === "0-20" && s.start === 4 && s.jumps.length >= 2 && Math.abs(ML.recta.current() - 15) < 1e-6;
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "Posa el rellotge exactament a «dos quarts de cinc» (04:30 o 16:30).",
+          hints: [
+            "Recorda que «dos quarts de cinc» vol dir que hem passat les 4 i hem recorregut mitja esfera cap a les 5.",
+            "Arrossega l'agulla blava fins al 6 (30 minuts) o fes servir els salts de +15 min."
+          ],
+          check: () => (ML.rellotge.state.minutes % 720) === (4 * 60 + 30)
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Des de «dos quarts de cinc», fes avançar el rellotge exactament 5 quarts d'hora (1 hora i 1 quart). A quina hora arribes?",
+          hints: [
+            "Fes clic 5 vegades al botó «+15 min (1 quart)» des de les 04:30 (o 16:30) i observa el nom en català!",
+            "4 quarts fan 1 hora sencera (05:30), i 1 quart més porta fins a tres quarts de sis (05:45)."
+          ],
+          check: () => (ML.rellotge.state.minutes % 720) === (5 * 60 + 45)
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: amaga «Mostra lectura», posa «Hora aleatòria» 3 vegades, digues l'hora en català en parella i comprova-la guardant les 3 troballes!",
+          hints: [
+            "Fixa't en quina franja de color cau el minutero per saber de quin quart estem més a prop.",
+            "Guarda almenys 3 hores verificades al col·leccionador."
+          ],
+          check: () => ML.getFindings("rellotge").length >= 3
         }
+      ]
+    },
+
+    euros: {
+      title: "Pagar exacte i optimitzar monedes",
+      cycle: "CI · CM · CS",
+      capture: () => {
+        const tot = document.getElementById("eurTotal").textContent;
+        const n = ML.euros.state.items.length;
+        return n > 0 ? `${tot} (${n} peces)` : null;
       },
-      {
-        id: "nl2",
-        label: "CS · Enters: del -3 al 4",
-        prompt: "Tria el rang -10 a 10, situa l'inici al -3 i arriba al +4 fent salts positius.",
-        hint: "Canvia el rang a «-10 a 10», clica al -3 i fes salts positius fins al 4.",
-        check: () => {
-          const s = ML.recta.state;
-          return s.rangeKey === "-10-10" && s.start === -3 && s.jumps.length >= 1 && s.jumps.every(j => j > 0) && Math.abs(ML.recta.current() - 4) < 1e-6;
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "Col·loca exactament 3,50 € al taulell fent servir les monedes que vulguis.",
+          hints: [
+            "Separa-ho mentalment en 3 euros i 50 cèntims.",
+            "Pots combinar monedes de 2 €, 1 € i 50c (o equivalents)."
+          ],
+          check: () => ML.euros.totalCents() === 350
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Aconsegueix exactament 6,75 € fent servir el MÍNIM nombre possible de peces (5 peces exactes) i guarda la combinació.",
+          hints: [
+            "Comença sempre pel bitllet o moneda més gran que no es passi de 6,75 €: posa 5 € i pensa quant et falta (1,75 €).",
+            "Com que no existeix moneda de 25c, descompon 75c amb les monedes més grans possibles: 50c + 20c + 5c."
+          ],
+          check: () => ML.euros.totalCents() === 675 && ML.euros.state.items.length === 5
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: activa el «Mode Botiga», paga un producte amb un bitllet més gran (ex. 10 € o 20 €) i calcula mentalment el canvi abans de mirar la resposta! Guarda 2 compres.",
+          hints: [
+            "Fes servir l'estratègia del botiguer: completa fins al següent euro enter i després fins al bitllet.",
+            "Guarda almenys 2 troballes al col·leccionador i explica la teva estratègia al quadern."
+          ],
+          check: () => ML.getFindings("euros").length >= 2
         }
-      }
-    ]
+      ]
+    },
+
+    recta: {
+      title: "Camins de càlcul mental a la recta",
+      cycle: "CI · CM · CS",
+      capture: () => {
+        const eq = document.getElementById("nlEquation").textContent;
+        return eq.includes("=") ? `[${ML.recta.state.rangeKey}] ${eq}` : null;
+      },
+      tiers: [
+        {
+          stars: "★",
+          label: "Entrada",
+          prompt: "En el rang 0 a 20, situa l'inici al 4 i arriba exactament al 15 fent salts.",
+          hints: [
+            "Fes clic sobre el número 4 de la recta numèrica per fixar el punt de sortida verd.",
+            "Aplica salts blaus (+5, +2, +1, +10) fins aterrar exactament al 15."
+          ],
+          check: () => ML.recta.state.rangeKey === "0-20" && ML.recta.state.start === 4 && ML.recta.state.jumps.length >= 1 && Math.abs(ML.recta.current() - 15) < 1e-6
+        },
+        {
+          stars: "★★",
+          label: "Investigació",
+          prompt: "Guarda almenys 2 camins diferents per anar del 4 al 15 (ex. fent parada al 10, o fent un salt de +10 i un de +1), o prova el rang -10 a 10 per anar del -3 al 4!",
+          hints: [
+            "Prem «Guarda troballa» després de cada camí, clica «Reinicia» i prova una estratègia nova.",
+            "També pots fer un salt passat de llarg i tornar enrere (compensació, ex. +10 +2 −1)!"
+          ],
+          check: () => {
+            const s = ML.recta.state;
+            const integersOk = s.rangeKey === "-10-10" && s.start === -3 && s.jumps.length >= 1 && Math.abs(ML.recta.current() - 4) < 1e-6;
+            return integersOk || ML.getFindings("recta").length >= 2;
+          }
+        },
+        {
+          stars: "★★★",
+          label: "Generalització",
+          prompt: "Sostre alt: passa al rang «0 a 2 (decimals)», surt del 0,4 i arriba a l'1,3. Quina estratègia funciona igual amb naturals, enters i decimals? Explica-ho!",
+          hints: [
+            "Pots fer una parada a l'1,0 exacte (+0,5 +0,1 o +0,2 +0,2 +0,2) i després sumar +0,3!",
+            "Guarda el recorregut decimal al col·leccionador i reflexiona sobre la idea de «fer pont a la unitat/desena»."
+          ],
+          check: () => ML.recta.state.rangeKey === "0-2" && Math.abs(ML.recta.state.start - 0.4) < 1e-6 && Math.abs(ML.recta.current() - 1.3) < 1e-6
+        }
+      ]
+    }
   };
 })(window.MatesLab);
 
@@ -3404,7 +4164,7 @@ window.MatesLab = window.MatesLab || {};
 
 
 /* ==========================================================================
-   MatesLab — Controlador principal (pestanyes, tema clar/fosc, guia i reptes)
+   MatesLab — Controlador principal (Mode Alumnat/Docent, LTHC NRICH i Guia Florence)
    ========================================================================== */
 
 window.MatesLab = window.MatesLab || {};
@@ -3413,12 +4173,39 @@ window.MatesLab = window.MatesLab || {};
   "use strict";
 
   ML.activeTab = "reglets";
-  ML.challengeMode = false;
-  ML.activeChallengeIdx = {
+  ML.roleMode = "docent"; // "docent" | "alumnat"
+  ML.activityOpen = true;
+  ML.activeGuideTab = "fonament"; // "fonament" | "etapes" | "gestio" | "variables" | "obstacles"
+
+  ML.activeTierIdx = {
     reglets: 0, base10: 0, fraccions: 0, balanca: 0,
     geopla: 0, rellotge: 0, euros: 0, recta: 0
   };
+  ML.hintLevel = {
+    reglets: 0, base10: 0, fraccions: 0, balanca: 0,
+    geopla: 0, rellotge: 0, euros: 0, recta: 0
+  };
+  ML.findings = {
+    reglets: [], base10: [], fraccions: [], balanca: [],
+    geopla: [], rellotge: [], euros: [], recta: []
+  };
+  ML.journal = {
+    reglets: { before: "", after: "" },
+    base10: { before: "", after: "" },
+    fraccions: { before: "", after: "" },
+    balanca: { before: "", after: "" },
+    geopla: { before: "", after: "" },
+    rellotge: { before: "", after: "" },
+    euros: { before: "", after: "" },
+    recta: { before: "", after: "" }
+  };
+  ML.journalOpen = false;
 
+  ML.getFindings = function (tab) {
+    return ML.findings[tab] || [];
+  };
+
+  /* -------------------- Theme -------------------- */
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     try { localStorage.setItem("mateslab-theme", theme); } catch (_) {}
@@ -3433,70 +4220,197 @@ window.MatesLab = window.MatesLab || {};
   function initTheme() {
     let saved = null;
     try { saved = localStorage.getItem("mateslab-theme"); } catch (_) {}
-    if (saved === "light" || saved === "dark") {
-      applyTheme(saved);
-    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      applyTheme("dark");
-    } else {
-      applyTheme("light");
-    }
+    if (saved === "light" || saved === "dark") applyTheme(saved);
+    else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) applyTheme("dark");
+    else applyTheme("light");
   }
+
+  /* -------------------- Role Mode (Alumnat vs Docent) -------------------- */
+  ML.setRoleMode = function (mode) {
+    ML.roleMode = mode === "alumnat" ? "alumnat" : "docent";
+    const isDocent = ML.roleMode === "docent";
+
+    document.getElementById("roleStudentBtn").classList.toggle("active", !isDocent);
+    document.getElementById("roleTeacherBtn").classList.toggle("active", isDocent);
+
+    const sidebar = document.getElementById("guideSidebar");
+    const layout = document.getElementById("mainGrid");
+    sidebar.classList.toggle("hidden", !isDocent);
+    layout.classList.toggle("guide-hidden", !isDocent);
+
+    if (!isDocent && !ML.activityOpen) {
+      ML.activityOpen = true;
+      ML.renderChallenges();
+    }
+  };
+
+  /* -------------------- Teacher Guide (5 Sub-tabs Florence + NRICH) -------------------- */
+  ML.setGuideSubTab = function (sub) {
+    ML.activeGuideTab = sub;
+    document.querySelectorAll(".guide-tab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.guideTab === sub);
+    });
+    document.querySelectorAll(".guide-subpanel").forEach(p => {
+      p.classList.toggle("hidden", p.dataset.guidePanel !== sub);
+    });
+  };
 
   ML.renderGuide = function () {
     const g = ML.GUIDES[ML.activeTab];
     if (!g) return;
+
     document.getElementById("guideTitle").textContent = g.title;
     document.getElementById("guideCycles").textContent = g.cycles;
-    document.getElementById("guideObjectives").textContent = g.objectives;
+    document.getElementById("guideSense").textContent = g.sense;
+
+    // 1. Fonament matemàtic + Competències
+    document.getElementById("guideFoundation").textContent = g.foundation;
+    const ceBox = document.getElementById("guideCompetencies");
+    ceBox.innerHTML = g.competencies.map(c => `<span class="ce-tag">${c}</span>`).join("");
+
+    // 2. Progressió per etapes (CI / CM / CS)
+    document.getElementById("guideProgCI").textContent = g.progression.ci;
+    document.getElementById("guideProgCM").textContent = g.progression.cm;
+    document.getElementById("guideProgCS").textContent = g.progression.cs;
+
+    // 3. Gestió Florence + Bones preguntes
+    document.getElementById("guidePhaseQ0").textContent = g.sessionFlow.q0;
+    document.getElementById("guidePhaseExp").textContent = g.sessionFlow.exploration;
+    document.getElementById("guidePhaseConv").textContent = g.sessionFlow.conversation;
+    document.getElementById("guidePhaseInst").textContent = g.sessionFlow.institutionalization;
+    document.getElementById("guideQuestions").innerHTML = g.questions.map(q => `<li>${q}</li>`).join("");
+
+    // 4. Variables didàctiques
+    const vBox = document.getElementById("guideVariables");
+    vBox.innerHTML = g.variables.map(v => `
+      <div class="var-item">
+        <strong>${v.name}</strong>
+        <p>${v.effect}</p>
+      </div>
+    `).join("");
+
+    // 5. Obstacles, DUA i Extensió NRICH
     document.getElementById("guideMisconception").textContent = g.misconception;
     document.getElementById("guideDUA").textContent = g.dua;
-    document.getElementById("guideQuestions").innerHTML = g.questions.map(q => `<li>${q}</li>`).join("");
+    document.getElementById("guideExtension").textContent = g.extension;
   };
 
+  /* -------------------- LTHC Rich Tasks + Progressive Hints + Collector -------------------- */
   ML.evaluateChallenge = function () {
-    if (!ML.challengeMode) return;
-    const list = ML.CHALLENGES[ML.activeTab];
-    if (!list) return;
-    const ch = list[ML.activeChallengeIdx[ML.activeTab] || 0];
-    const ok = ch.check();
+    if (!ML.activityOpen) return;
+    const task = ML.LTHC_TASKS[ML.activeTab];
+    if (!task) return;
+    const tier = task.tiers[ML.activeTierIdx[ML.activeTab] || 0];
+    const ok = tier.check();
     const badge = document.getElementById("challengeStatus");
     if (ok) {
-      badge.textContent = "✅ Repte aconseguit!";
+      badge.textContent = "✅ Objectiu assolit!";
       badge.className = "pill pill-success";
     } else {
-      badge.textContent = "⏳ En curs...";
+      badge.textContent = "⏳ Explorant…";
       badge.className = "pill";
     }
   };
 
+  function renderFindings() {
+    const list = ML.findings[ML.activeTab] || [];
+    document.getElementById("findingsCount").textContent = list.length;
+    const tray = document.getElementById("findingsTray");
+    tray.innerHTML = "";
+    if (list.length === 0) {
+      const empty = document.createElement("span");
+      empty.className = "xs muted";
+      empty.textContent = "Encara no has guardat cap solució. Prem «Guarda troballa» per recollir i comparar estratègies.";
+      tray.appendChild(empty);
+      return;
+    }
+    list.forEach((text, idx) => {
+      const chip = document.createElement("span");
+      chip.className = "finding-chip pop-in";
+      const span = document.createElement("span");
+      span.textContent = text;
+      const del = document.createElement("button");
+      del.type = "button";
+      del.title = "Elimina aquesta troballa";
+      del.textContent = "×";
+      del.onclick = () => {
+        list.splice(idx, 1);
+        renderFindings();
+        ML.evaluateChallenge();
+      };
+      chip.append(span, del);
+      tray.appendChild(chip);
+    });
+  }
+
+  function renderHints(tier) {
+    const lvl = ML.hintLevel[ML.activeTab] || 0;
+    const box = document.getElementById("challengeHintBox");
+    const btn = document.getElementById("challengeHintBtn");
+
+    if (lvl === 0) {
+      box.classList.add("hidden");
+      btn.textContent = "💡 M'he encallat (Pista 1)";
+      btn.disabled = false;
+    } else {
+      box.classList.remove("hidden");
+      const items = tier.hints.slice(0, lvl).map((h, i) => `<div><strong>Pista ${i + 1}:</strong> ${h}</div>`).join("");
+      box.innerHTML = items;
+      if (lvl < tier.hints.length) {
+        btn.textContent = `💡 Una altra pista (${lvl + 1}/${tier.hints.length})`;
+        btn.disabled = false;
+      } else {
+        btn.textContent = "💡 Totes les pistes obertes";
+        btn.disabled = true;
+      }
+    }
+  }
+
   ML.renderChallenges = function () {
     const panel = document.getElementById("challengePanel");
-    panel.classList.toggle("hidden", !ML.challengeMode);
-    if (!ML.challengeMode) return;
+    panel.classList.toggle("hidden", !ML.activityOpen);
+    document.getElementById("toggleChallengeBtn").innerHTML = ML.activityOpen
+      ? '<span aria-hidden="true">🎯</span><span>Amaga activitat</span>'
+      : '<span aria-hidden="true">🎯</span><span>Activitat rica</span>';
 
-    const list = ML.CHALLENGES[ML.activeTab];
-    const idx = ML.activeChallengeIdx[ML.activeTab] || 0;
-    const ch = list[idx];
+    if (!ML.activityOpen) return;
+
+    const task = ML.LTHC_TASKS[ML.activeTab];
+    const idx = ML.activeTierIdx[ML.activeTab] || 0;
+    const tier = task.tiers[idx];
+
+    document.getElementById("taskTitle").textContent = task.title;
+    document.getElementById("taskCycle").textContent = task.cycle;
 
     const sel = document.getElementById("challengeSelector");
     sel.innerHTML = "";
-    list.forEach((item, i) => {
+    task.tiers.forEach((item, i) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.textContent = item.label;
-      b.className = i === idx ? "btn btn-sm btn-primary" : "btn btn-sm";
+      b.className = `tier-btn${i === idx ? " active" : ""}`;
+      b.textContent = `${item.stars} ${item.label}`;
       b.onclick = () => {
-        ML.activeChallengeIdx[ML.activeTab] = i;
+        ML.activeTierIdx[ML.activeTab] = i;
+        ML.hintLevel[ML.activeTab] = 0;
         ML.renderChallenges();
       };
       sel.appendChild(b);
     });
 
-    document.getElementById("challengePrompt").textContent = ch.prompt;
-    document.getElementById("challengeHint").textContent = "Pista: " + ch.hint;
+    document.getElementById("challengePrompt").textContent = tier.prompt;
+    renderHints(tier);
+    renderFindings();
+
+    // Sync Florence Conjecture Journal fields
+    const jBox = document.getElementById("journalBox");
+    jBox.classList.toggle("hidden", !ML.journalOpen);
+    document.getElementById("journalBefore").value = ML.journal[ML.activeTab].before;
+    document.getElementById("journalAfter").value = ML.journal[ML.activeTab].after;
+
     ML.evaluateChallenge();
   };
 
+  /* -------------------- Tab Switching -------------------- */
   ML.setTab = function (tab) {
     ML.activeTab = tab;
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
@@ -3510,13 +4424,14 @@ window.MatesLab = window.MatesLab || {};
     });
 
     if (history.replaceState) {
-      history.replaceState(null, "", `#${tab}`);
+      history.replaceState(null, "", `${window.location.search}#${tab}`);
     }
 
     ML.renderGuide();
     ML.renderChallenges();
   };
 
+  /* -------------------- Bootstrap -------------------- */
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
 
@@ -3525,29 +4440,63 @@ window.MatesLab = window.MatesLab || {};
       applyTheme(current === "dark" ? "light" : "dark");
     });
 
+    document.getElementById("roleStudentBtn").addEventListener("click", () => ML.setRoleMode("alumnat"));
+    document.getElementById("roleTeacherBtn").addEventListener("click", () => ML.setRoleMode("docent"));
+
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => ML.setTab(btn.dataset.tab));
     });
 
-    document.getElementById("toggleGuideBtn").addEventListener("click", () => {
-      const sidebar = document.getElementById("guideSidebar");
-      const layout = document.getElementById("mainGrid");
-      const hidden = sidebar.classList.toggle("hidden");
-      layout.classList.toggle("guide-hidden", hidden);
-      document.getElementById("toggleGuideLabel").textContent = hidden ? "Mostra guia docent" : "Amaga guia docent";
+    document.querySelectorAll(".guide-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => ML.setGuideSubTab(btn.dataset.guideTab));
     });
+
+    document.getElementById("printGuideBtn").addEventListener("click", () => window.print());
 
     document.getElementById("toggleChallengeBtn").addEventListener("click", () => {
-      ML.challengeMode = !ML.challengeMode;
+      ML.activityOpen = !ML.activityOpen;
       ML.renderChallenges();
     });
-
     document.getElementById("closeChallengeBtn").addEventListener("click", () => {
-      ML.challengeMode = false;
+      ML.activityOpen = false;
       ML.renderChallenges();
     });
 
-    // Initialize all 8 manipulative modules
+    document.getElementById("challengeHintBtn").addEventListener("click", () => {
+      const task = ML.LTHC_TASKS[ML.activeTab];
+      const tier = task.tiers[ML.activeTierIdx[ML.activeTab] || 0];
+      const cur = ML.hintLevel[ML.activeTab] || 0;
+      if (cur < tier.hints.length) {
+        ML.hintLevel[ML.activeTab] = cur + 1;
+        renderHints(tier);
+      }
+    });
+
+    document.getElementById("saveFindingBtn").addEventListener("click", () => {
+      const task = ML.LTHC_TASKS[ML.activeTab];
+      const snap = task.capture();
+      if (!snap) return;
+      const arr = ML.findings[ML.activeTab];
+      if (!arr.includes(snap)) {
+        arr.push(snap);
+        renderFindings();
+        ML.evaluateChallenge();
+      }
+    });
+
+    document.getElementById("toggleJournalBtn").addEventListener("click", () => {
+      ML.journalOpen = !ML.journalOpen;
+      document.getElementById("journalBox").classList.toggle("hidden", !ML.journalOpen);
+    });
+
+    document.getElementById("journalBefore").addEventListener("input", e => {
+      ML.journal[ML.activeTab].before = e.target.value;
+    });
+    document.getElementById("journalAfter").addEventListener("input", e => {
+      ML.journal[ML.activeTab].after = e.target.value;
+    });
+
+    // Init all 8 manipulative modules
     ML.reglets.init();
     ML.base10.init();
     ML.fraccions.init();
@@ -3557,7 +4506,11 @@ window.MatesLab = window.MatesLab || {};
     ML.euros.init();
     ML.recta.init();
 
-    // Respect URL hash if someone shares a direct link (e.g. #rellotge or #fraccions)
+    // Support URL params ?mode=alumnat and hash #tab
+    const params = new URLSearchParams(window.location.search);
+    ML.setRoleMode(params.get("mode") === "alumnat" ? "alumnat" : "docent");
+    ML.setGuideSubTab("fonament");
+
     const hashTab = (window.location.hash || "").replace("#", "");
     const validTabs = Object.keys(ML.GUIDES);
     ML.setTab(validTabs.includes(hashTab) ? hashTab : "reglets");
