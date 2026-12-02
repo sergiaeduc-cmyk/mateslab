@@ -1,0 +1,3569 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MatesLab — Laboratori Manipulatiu de Matemàtiques per a Primària</title>
+  <meta name="description" content="Pissarra digital interactiva amb 8 materials manipulatius de matemàtiques (Reglets de Cuisenaire, Base 10, Fraccions, Balança, Geoplà, Rellotge català de quarts, Caixa d'Euros i Recta Numèrica), reptes per cicle i guia docent per a mestres d'educació primària." />
+  <meta property="og:title" content="MatesLab · Laboratori Manipulatiu de Matemàtiques" />
+  <meta property="og:description" content="8 materials manipulatius interactius en català i guia didàctica per a escoles de mestres i aules d'educació primària." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22/%3E%0A%20%20%3Crect%20x%3D%2212%22%20y%3D%2214%22%20width%3D%2216%22%20height%3D%2210%22%20rx%3D%223%22%20fill%3D%22%23facc15%22/%3E%0A%20%20%3Crect%20x%3D%2232%22%20y%3D%2214%22%20width%3D%2220%22%20height%3D%2210%22%20rx%3D%223%22%20fill%3D%22%23f97316%22/%3E%0A%20%20%3Crect%20x%3D%2212%22%20y%3D%2228%22%20width%3D%2240%22%20height%3D%2210%22%20rx%3D%223%22%20fill%3D%22%2322c55e%22/%3E%0A%20%20%3Crect%20x%3D%2212%22%20y%3D%2242%22%20width%3D%2226%22%20height%3D%2210%22%20rx%3D%223%22%20fill%3D%22%23ec4899%22/%3E%0A%20%20%3Crect%20x%3D%2242%22%20y%3D%2242%22%20width%3D%2210%22%20height%3D%2210%22%20rx%3D%223%22%20fill%3D%22%23f8fafc%22/%3E%0A%3C/svg%3E" />
+  <style>
+/* ==========================================================================
+   MatesLab — Sistema de disseny (CSS pur, mode clar i fosc)
+   ========================================================================== */
+
+:root {
+  --bg: #f6f5f0;
+  --surface: #ffffff;
+  --surface-subtle: #faf9f6;
+  --surface-muted: #eeece4;
+  --border: #dedbd0;
+  --border-strong: #c8c3b4;
+
+  --text: #181a1f;
+  --text-muted: #575c66;
+
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --primary-fg: #ffffff;
+
+  --success: #15803d;
+  --success-bg: rgba(21, 128, 61, 0.12);
+  --warning: #b45309;
+  --warning-bg: rgba(180, 83, 9, 0.12);
+  --danger: #b91c1c;
+
+  --shadow-sm: 0 1px 2px rgba(24, 26, 31, 0.05);
+  --shadow-md: 0 4px 14px rgba(24, 26, 31, 0.07);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #111317;
+  --surface: #191c22;
+  --surface-subtle: #14171c;
+  --surface-muted: #242933;
+  --border: #2c323f;
+  --border-strong: #3f4759;
+
+  --text: #f1f5f9;
+  --text-muted: #9aa3b2;
+
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --primary-fg: #ffffff;
+
+  --success: #4ade80;
+  --success-bg: rgba(74, 222, 128, 0.14);
+  --warning: #fbbf24;
+  --warning-bg: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); }
+.capitalize { text-transform: capitalize; }
+.muted { color: var(--text-muted); }
+.primary-text { color: var(--primary); }
+.small { font-size: 13px; }
+.xs { font-size: 12px; }
+
+/* ==========================================================================
+   Layout & Header
+   ========================================================================== */
+
+.app-shell {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (min-width: 640px) {
+  .app-shell { padding: 24px 28px 48px; }
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--primary-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Buttons, Pills & Inputs
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 80ms ease, opacity 140ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+}
+
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
+  font-weight: 600;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-soft {
+  background: var(--surface-muted);
+  border-color: transparent;
+  color: var(--text);
+  font-weight: 500;
+}
+.btn-soft:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.btn-danger { color: var(--danger); }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.btn-icon { width: 30px; height: 30px; padding: 0; font-size: 16px; font-weight: 700; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-muted);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.pill-success {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.pill-warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+  border-color: var(--warning);
+}
+
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.check-label input[type="checkbox"] {
+  accent-color: var(--primary);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Tabs Navigation
+   ========================================================================== */
+
+.tabs-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 140ms ease;
+}
+
+.tab-btn:hover {
+  background: var(--surface-muted);
+  border-color: var(--border-strong);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Cards, Grids & Challenge Bar
+   ========================================================================== */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.subcard {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.challenge-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.challenge-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.challenge-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.challenge-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .main-layout {
+    grid-template-columns: minmax(0, 1fr) 330px;
+  }
+  .main-layout.guide-hidden {
+    grid-template-columns: 1fr;
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.row-between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Didactic Guide Sidebar
+   ========================================================================== */
+
+.guide-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.guide-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+
+.guide-title {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.guide-block {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.guide-block h3 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.guide-block p, .guide-block ul {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.guide-block ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* ==========================================================================
+   Module 1: Reglets de Cuisenaire
+   ========================================================================== */
+
+.rod-palette {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.rod-palette-btn {
+  height: 32px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 100ms ease;
+}
+.rod-palette-btn:hover { transform: scale(1.05); }
+.rod-palette-btn:active { transform: scale(0.96); }
+
+.rod-board-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.rod-canvas {
+  position: relative;
+  min-width: 608px;
+  height: 384px;
+  background-image: radial-gradient(color-mix(in srgb, var(--text-muted) 34%, transparent) 1.2px, transparent 1.2px);
+  background-size: 32px 32px;
+  touch-action: none;
+}
+
+.rod-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.rod-piece {
+  position: absolute;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: box-shadow 120ms ease;
+}
+
+.rod-piece.dragging {
+  cursor: grabbing;
+  z-index: 50;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+}
+
+.rod-piece.selected {
+  outline: 2.5px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Module 2: Blocs Base 10
+   ========================================================================== */
+
+.b10-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.b10-big-num {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.b10-mat {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .b10-mat { grid-template-columns: repeat(3, 1fr); }
+}
+
+.b10-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 260px;
+}
+
+.b10-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.b10-col-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
+.b10-col-zone {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 7px;
+  flex: 1;
+  padding: 4px 0;
+}
+
+.b10-col-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.b10-hundred {
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  background-color: #16a34a;
+  border: 1.5px solid #15803d;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.28) 1px, transparent 1px);
+  background-size: 10% 10%;
+  transition: transform 120ms ease;
+}
+.b10-hundred:hover { transform: scale(1.06); }
+
+.b10-ten {
+  width: 16px;
+  height: 64px;
+  border-radius: 4px;
+  background-color: #2563eb;
+  border: 1.5px solid #1d4ed8;
+  cursor: pointer;
+  background-image: linear-gradient(to bottom, rgba(255,255,255,0.34) 1px, transparent 1px);
+  background-size: 100% 10%;
+  transition: transform 120ms ease;
+}
+.b10-ten:hover { transform: scale(1.08); }
+
+.b10-unit {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background-color: #d97706;
+  border: 1.5px solid #b45309;
+}
+
+.b10-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.b10-actions:empty { display: none; }
+
+/* ==========================================================================
+   Module 3: Fraccions
+   ========================================================================== */
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.segmented button {
+  border: none;
+  background: var(--surface-subtle);
+  color: var(--text);
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.segmented button.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-weight: 600;
+}
+
+.frac-track {
+  width: 100%;
+  height: 46px;
+  border-radius: 10px;
+  border: 2px dashed var(--border-strong);
+  background: var(--surface);
+  display: flex;
+  overflow: hidden;
+  padding: 3px;
+  gap: 2px;
+}
+
+.frac-piece {
+  height: 100%;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 120ms ease;
+}
+.frac-piece:hover { opacity: 0.85; }
+
+.frac-pies {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.frac-pie-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.frac-pie-svg { width: 108px; height: 108px; }
+
+.frac-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.frac-wall-row {
+  display: flex;
+  gap: 4px;
+  min-width: 460px;
+}
+
+.frac-wall-btn {
+  flex: 1;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: filter 100ms ease, transform 80ms ease;
+}
+.frac-wall-btn:hover { filter: brightness(1.08); }
+.frac-wall-btn:active { transform: scale(0.98); }
+
+/* ==========================================================================
+   Module 4: Balança
+   ========================================================================== */
+
+.beam-group {
+  transition: transform 420ms cubic-bezier(0.34, 1.4, 0.64, 1);
+  transform-origin: 260px 92px;
+}
+.pan-hang { transition: transform 420ms cubic-bezier(0.34, 1.4, 0.64, 1); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .two-col { grid-template-columns: repeat(2, 1fr); }
+}
+
+.chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 28px;
+}
+
+.chip {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.chip:hover { opacity: 0.78; }
+.chip-mystery {
+  background: #d97706;
+  border-color: #b45309;
+  color: #ffffff;
+  cursor: default;
+}
+
+/* ==========================================================================
+   Module 5: Geoplà
+   ========================================================================== */
+
+.geo-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .geo-grid-layout { grid-template-columns: 7fr 5fr; }
+}
+
+.geo-board-box {
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.color-dot-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  transition: transform 100ms ease;
+}
+.color-dot-btn:hover { transform: scale(1.12); }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.metric-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+
+.metric-val {
+  font-size: 18px;
+  font-weight: 750;
+  margin-top: 2px;
+}
+
+.poly-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.poly-chip.selected {
+  border-color: var(--primary);
+  background: var(--surface-muted);
+}
+
+/* ==========================================================================
+   Module 6: Rellotge
+   ========================================================================== */
+
+.clock-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .clock-layout { grid-template-columns: 1fr 1fr; }
+}
+
+.clock-box {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.clock-readout.masked {
+  opacity: 0.14;
+  user-select: none;
+}
+
+.clock-digital {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   Module 7: Caixa d'Euros
+   ========================================================================== */
+
+.euro-counter-area {
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  padding: 14px;
+  min-height: 118px;
+}
+
+.money-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.coin-btn {
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+  transition: transform 100ms ease;
+}
+.coin-btn:hover { transform: scale(1.07); }
+.coin-btn:active { transform: scale(0.95); }
+
+.bill-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+  transition: transform 100ms ease;
+}
+.bill-btn:hover { transform: scale(1.05); }
+.bill-btn:active { transform: scale(0.96); }
+
+/* ==========================================================================
+   Module 8: Recta Numèrica
+   ========================================================================== */
+
+.nl-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  padding: 10px;
+}
+
+.nl-svg {
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.jump-pos {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+}
+.jump-pos:hover:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.jump-neg {
+  color: #d97706;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Footer & Micro-animations
+   ========================================================================== */
+
+.site-footer {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.84); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop-in { animation: popIn 170ms ease-out; }
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">M</div>
+          <h1>MatesLab · Laboratori Manipulatiu</h1>
+          <span class="pill">Educació Primària</span>
+        </div>
+        <p class="brand-subtitle">
+          Pissarra digital de materials manipulatius i guia didàctica per a la formació de mestres.
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeToggleBtn" type="button" class="btn">
+          <span aria-hidden="true">🌙</span><span>Mode fosc</span>
+        </button>
+        <button id="toggleGuideBtn" type="button" class="btn">
+          <span aria-hidden="true">📘</span>
+          <span id="toggleGuideLabel">Amaga guia docent</span>
+        </button>
+        <button id="toggleChallengeBtn" type="button" class="btn btn-primary">
+          <span aria-hidden="true">🎯</span>
+          <span>Mode reptes</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav aria-label="Materials manipulatius" class="tabs-nav" role="tablist">
+      <button data-tab="reglets" role="tab" class="tab-btn active"><span aria-hidden="true">🧱</span> Reglets de Cuisenaire</button>
+      <button data-tab="base10" role="tab" class="tab-btn"><span aria-hidden="true">🧊</span> Blocs Base 10</button>
+      <button data-tab="fraccions" role="tab" class="tab-btn"><span aria-hidden="true">🍰</span> Mur de Fraccions</button>
+      <button data-tab="balanca" role="tab" class="tab-btn"><span aria-hidden="true">⚖️</span> Balança d'Equivalències</button>
+      <button data-tab="geopla" role="tab" class="tab-btn"><span aria-hidden="true">📐</span> Geoplà</button>
+      <button data-tab="rellotge" role="tab" class="tab-btn"><span aria-hidden="true">🕒</span> Rellotge</button>
+      <button data-tab="euros" role="tab" class="tab-btn"><span aria-hidden="true">💶</span> Caixa d'Euros</button>
+      <button data-tab="recta" role="tab" class="tab-btn"><span aria-hidden="true">📏</span> Recta Numèrica</button>
+    </nav>
+
+    <!-- Challenge Bar -->
+    <section id="challengePanel" class="card challenge-bar hidden" aria-live="polite">
+      <div class="challenge-top">
+        <div class="toolbar-group">
+          <span class="guide-eyebrow">Repte didàctic</span>
+          <div id="challengeSelector" class="challenge-selector"></div>
+        </div>
+        <button id="closeChallengeBtn" type="button" class="btn btn-sm btn-soft">Tancar mode reptes ✕</button>
+      </div>
+      <div class="challenge-body">
+        <div>
+          <p id="challengePrompt" style="margin:0;font-weight:600;"></p>
+          <p id="challengeHint" class="xs muted" style="margin:4px 0 0;"></p>
+        </div>
+        <div id="challengeStatus" class="pill">⏳ En curs...</div>
+      </div>
+    </section>
+
+    <!-- Main Layout -->
+    <div id="mainGrid" class="main-layout">
+
+      <!-- Workspace -->
+      <main id="workspaceColumn" style="min-width:0;">
+
+        <!-- ==================== 1. REGLETS ==================== -->
+        <section id="panel-reglets" class="tab-panel card stack">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="check-label"><input id="rodShowNums" type="checkbox" checked /> Mostra nombres</label>
+              <label class="check-label"><input id="rodShowTicks" type="checkbox" checked /> Divisions unitat</label>
+            </div>
+            <div class="toolbar-group">
+              <button id="rodWallDemoBtn" type="button" class="btn btn-sm btn-soft">Exemple: Mur del 10</button>
+              <button id="rodRotateBtn" type="button" disabled class="btn btn-sm">↻ Gira</button>
+              <button id="rodDupBtn" type="button" disabled class="btn btn-sm">⧉ Duplica</button>
+              <button id="rodDelBtn" type="button" disabled class="btn btn-sm btn-danger">Elimina</button>
+              <button id="rodClearBtn" type="button" class="btn btn-sm">Neteja</button>
+            </div>
+          </div>
+
+          <div class="stack" style="gap:6px;">
+            <p class="xs muted" style="margin:0;">Fes clic sobre un reglet per afegir-lo al tauler. Arrossega'l per moure'l i fes doble clic per girar-lo.</p>
+            <div id="rodPalette" class="rod-palette"></div>
+          </div>
+
+          <div class="rod-board-wrap">
+            <div id="rodBoard" class="rod-canvas">
+              <div id="rodEmptyHint" class="rod-empty">Afegeix reglets des de la paleta superior o carrega l'exemple del Mur del 10.</div>
+            </div>
+          </div>
+
+          <div class="row-between xs">
+            <div class="toolbar-group">
+              <span class="muted">Peces: <strong id="rodCount" class="tabular" style="color:var(--text);">0</strong></span>
+              <span class="muted">Suma total: <strong id="rodSum" class="tabular" style="color:var(--text);">0</strong></span>
+            </div>
+            <div id="rodRowSummary" class="mono muted"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. BASE 10 ==================== -->
+        <section id="panel-base10" class="tab-panel card stack hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <button id="b10RandomBtn" type="button" class="btn btn-sm btn-soft">🎲 Nombre aleatori</button>
+              <button id="b10SampleBtn" type="button" class="btn btn-sm">Exemple: 135</button>
+            </div>
+            <button id="b10ClearBtn" type="button" class="btn btn-sm">Posa a 0</button>
+          </div>
+
+          <div class="subcard b10-display">
+            <div>
+              <div class="toolbar-group" style="align-items:baseline;">
+                <span id="b10Total" class="b10-big-num tabular">0</span>
+                <span id="b10Expanded" class="mono muted small">0 + 0 + 0</span>
+              </div>
+              <p id="b10Words" class="primary-text small capitalize" style="margin:4px 0 0;font-weight:600;">zero</p>
+            </div>
+            <div class="xs muted" style="text-align:right;">
+              <div>Peces al tauler: <strong id="b10PieceCount" class="tabular" style="color:var(--text);">0</strong></div>
+              <div>Fes clic en una peça gran per <strong>desagrupar-la</strong>.</div>
+            </div>
+          </div>
+
+          <div id="b10ActionRow" class="b10-actions"></div>
+
+          <div class="b10-mat">
+            <div class="subcard b10-col">
+              <div class="b10-col-head">
+                <div>
+                  <h3 style="color:#16a34a;">Centenes (C)</h3>
+                  <span class="xs muted">Valen 100 · <strong id="b10CountH" class="tabular" style="color:var(--text);">0</strong></span>
+                </div>
+                <div class="toolbar-group" style="gap:4px;">
+                  <button data-b10-add="h" data-delta="-1" class="b10-step btn btn-icon" aria-label="Treu 1 centena">−</button>
+                  <button data-b10-add="h" data-delta="1" class="b10-step btn btn-icon" style="background:#16a34a;border-color:#16a34a;color:#fff;" aria-label="Afegeix 1 centena">+</button>
+                </div>
+              </div>
+              <div id="b10ZoneH" class="b10-col-zone"></div>
+              <div class="b10-col-foot">Valor: <strong id="b10ValH" class="tabular" style="color:var(--text);">0</strong></div>
+            </div>
+
+            <div class="subcard b10-col">
+              <div class="b10-col-head">
+                <div>
+                  <h3 style="color:#2563eb;">Desenes (D)</h3>
+                  <span class="xs muted">Valen 10 · <strong id="b10CountT" class="tabular" style="color:var(--text);">0</strong></span>
+                </div>
+                <div class="toolbar-group" style="gap:4px;">
+                  <button data-b10-add="t" data-delta="-1" class="b10-step btn btn-icon" aria-label="Treu 1 desena">−</button>
+                  <button data-b10-add="t" data-delta="1" class="b10-step btn btn-icon" style="background:#2563eb;border-color:#2563eb;color:#fff;" aria-label="Afegeix 1 desena">+</button>
+                </div>
+              </div>
+              <div id="b10ZoneT" class="b10-col-zone"></div>
+              <div class="b10-col-foot">Valor: <strong id="b10ValT" class="tabular" style="color:var(--text);">0</strong></div>
+            </div>
+
+            <div class="subcard b10-col">
+              <div class="b10-col-head">
+                <div>
+                  <h3 style="color:#d97706;">Unitats (U)</h3>
+                  <span class="xs muted">Valen 1 · <strong id="b10CountU" class="tabular" style="color:var(--text);">0</strong></span>
+                </div>
+                <div class="toolbar-group" style="gap:4px;">
+                  <button data-b10-add="u" data-delta="-1" class="b10-step btn btn-icon" aria-label="Treu 1 unitat">−</button>
+                  <button data-b10-add="u" data-delta="1" class="b10-step btn btn-icon" style="background:#d97706;border-color:#d97706;color:#fff;" aria-label="Afegeix 1 unitat">+</button>
+                </div>
+              </div>
+              <div id="b10ZoneU" class="b10-col-zone"></div>
+              <div class="b10-col-foot">Valor: <strong id="b10ValU" class="tabular" style="color:var(--text);">0</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. FRACCIONS ==================== -->
+        <section id="panel-fraccions" class="tab-panel card stack hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <span class="xs muted">Afegeix a:</span>
+              <div class="segmented">
+                <button id="fracTargetA" type="button" class="active">Fila A</button>
+                <button id="fracTargetB" type="button">Fila B</button>
+              </div>
+              <label class="check-label"><input id="fracShowDecimal" type="checkbox" checked /> Decimals i %</label>
+            </div>
+            <div class="toolbar-group">
+              <button id="fracDemoBtn" type="button" class="btn btn-sm btn-soft">Exemple: 1/2 = 2/4</button>
+              <button id="fracClearBtn" type="button" class="btn btn-sm">Neteja</button>
+            </div>
+          </div>
+
+          <div class="subcard stack">
+            <div class="row-between">
+              <h2 style="margin:0;font-size:14px;font-weight:700;">Taula de comparació (1 unitat sencera)</h2>
+              <div id="fracEquivBadge" class="pill">Afegeix peces del mur inferior</div>
+            </div>
+
+            <div class="stack" style="gap:6px;">
+              <div class="row-between xs">
+                <span><strong>Fila A</strong> <span id="fracSumA" class="mono muted" style="margin-left:6px;">0</span></span>
+                <button id="fracClearA" type="button" class="btn btn-sm btn-soft">Buida A</button>
+              </div>
+              <div id="fracBarA" class="frac-track"></div>
+            </div>
+
+            <div class="stack" style="gap:6px;">
+              <div class="row-between xs">
+                <span><strong>Fila B</strong> <span id="fracSumB" class="mono muted" style="margin-left:6px;">0</span></span>
+                <button id="fracClearB" type="button" class="btn btn-sm btn-soft">Buida B</button>
+              </div>
+              <div id="fracBarB" class="frac-track"></div>
+            </div>
+
+            <div class="frac-pies">
+              <div class="frac-pie-col">
+                <svg id="fracPieA" viewBox="0 0 120 120" class="frac-pie-svg"></svg>
+                <span class="xs muted">Model circular A</span>
+              </div>
+              <div class="frac-pie-col">
+                <svg id="fracPieB" viewBox="0 0 120 120" class="frac-pie-svg"></svg>
+                <span class="xs muted">Model circular B</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack" style="gap:6px;">
+            <p class="xs muted" style="margin:0;">Fes clic en qualsevol fracció del mur per afegir-la a la fila seleccionada. Fes clic en una peça de la fila per treure-la.</p>
+            <div id="fracWall" class="frac-wall"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. BALANÇA ==================== -->
+        <section id="panel-balanca" class="tab-panel card stack hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="check-label"><input id="balAlgebraMode" type="checkbox" /> Mode àlgebra (caixa misteriosa x)</label>
+              <button id="balRevealXBtn" type="button" class="btn btn-sm btn-soft hidden">Descobreix x</button>
+            </div>
+            <div class="toolbar-group">
+              <button id="balNewMysteryBtn" type="button" class="btn btn-sm btn-soft hidden">Nova equació</button>
+              <button id="balClearBtn" type="button" class="btn btn-sm">Buida plats</button>
+            </div>
+          </div>
+
+          <div class="subcard row-between">
+            <div id="balEquation" class="mono" style="font-size:18px;font-weight:700;">0 = 0</div>
+            <div id="balStateBadge" class="pill">⚖️ En equilibri</div>
+          </div>
+
+          <div class="subcard" style="overflow-x:auto;">
+            <svg id="balSvg" viewBox="0 0 520 250" style="width:100%;max-width:520px;margin:0 auto;display:block;" role="img" aria-label="Balança d'equivalències">
+              <rect x="195" y="226" width="130" height="14" rx="7" fill="var(--border-strong)" />
+              <rect x="252" y="92" width="16" height="136" rx="6" fill="var(--text-muted)" opacity="0.55" />
+              <g id="balBeam" class="beam-group">
+                <rect x="78" y="86" width="364" height="12" rx="6" fill="var(--primary)" />
+                <g id="balLeftHang" class="pan-hang" style="transform-origin: 105px 92px;">
+                  <line x1="105" y1="92" x2="65" y2="168" stroke="var(--text-muted)" stroke-width="2" />
+                  <line x1="105" y1="92" x2="145" y2="168" stroke="var(--text-muted)" stroke-width="2" />
+                  <path d="M45 168 Q105 190 165 168 Z" fill="var(--surface-muted)" stroke="var(--border-strong)" stroke-width="2" />
+                  <g id="balLeftWeights"></g>
+                </g>
+                <g id="balRightHang" class="pan-hang" style="transform-origin: 415px 92px;">
+                  <line x1="415" y1="92" x2="375" y2="168" stroke="var(--text-muted)" stroke-width="2" />
+                  <line x1="415" y1="92" x2="455" y2="168" stroke="var(--text-muted)" stroke-width="2" />
+                  <path d="M355 168 Q415 190 475 168 Z" fill="var(--surface-muted)" stroke="var(--border-strong)" stroke-width="2" />
+                  <g id="balRightWeights"></g>
+                </g>
+              </g>
+              <circle cx="260" cy="92" r="10" fill="var(--surface)" stroke="var(--primary)" stroke-width="4" />
+            </svg>
+          </div>
+
+          <div class="two-col">
+            <div class="subcard stack" style="gap:8px;">
+              <div class="row-between xs">
+                <strong>Plat Esquerre</strong>
+                <span id="balLeftTotal" class="mono muted">Total: 0</span>
+              </div>
+              <div id="balLeftControls" class="toolbar-group" style="gap:6px;"></div>
+              <div id="balLeftChips" class="chips-wrap"></div>
+            </div>
+
+            <div class="subcard stack" style="gap:8px;">
+              <div class="row-between xs">
+                <strong>Plat Dret</strong>
+                <span id="balRightTotal" class="mono muted">Total: 0</span>
+              </div>
+              <div id="balRightControls" class="toolbar-group" style="gap:6px;"></div>
+              <div id="balRightChips" class="chips-wrap"></div>
+            </div>
+          </div>
+          <p class="xs muted" style="margin:0;">Fes clic sobre una pesa per afegir-la al plat, o fes clic sobre qualsevol etiqueta d'un plat per treure-la.</p>
+        </section>
+
+        <!-- ==================== 5. GEOPLÀ ==================== -->
+        <section id="panel-geopla" class="tab-panel card stack hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <span class="xs muted">Color goma:</span>
+              <div id="geoColorPicker" class="toolbar-group" style="gap:6px;"></div>
+              <label class="check-label"><input id="geoShowGrid" type="checkbox" checked /> Quadrícula d'àrea</label>
+            </div>
+            <div class="toolbar-group">
+              <button id="geoPresetTri" type="button" class="btn btn-sm btn-soft">Triangle</button>
+              <button id="geoPresetRect" type="button" class="btn btn-sm btn-soft">Rectangle 3×2</button>
+              <button id="geoUndoBtn" type="button" class="btn btn-sm">↩ Desfés</button>
+              <button id="geoCloseBtn" type="button" class="btn btn-sm btn-primary">Tanca polígon</button>
+              <button id="geoClearBtn" type="button" class="btn btn-sm">Neteja</button>
+            </div>
+          </div>
+
+          <div class="geo-grid-layout">
+            <div class="subcard geo-board-box">
+              <svg id="geoSvg" viewBox="0 0 360 360" style="width:100%;height:auto;display:block;user-select:none;" role="img" aria-label="Geoplà interactiu 7x7"></svg>
+            </div>
+            <div class="stack">
+              <div class="subcard stack" style="gap:10px;">
+                <div class="row-between">
+                  <span class="guide-eyebrow">Figura activa</span>
+                  <span id="geoShapeName" class="pill">Sense tancar</span>
+                </div>
+                <div class="metrics-grid">
+                  <div class="metric-box">
+                    <div class="xs muted">Àrea</div>
+                    <div id="geoArea" class="metric-val tabular">—</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="xs muted">Perímetre</div>
+                    <div id="geoPerim" class="metric-val tabular">—</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="xs muted">Vèrtexs</div>
+                    <div id="geoVerts" class="metric-val tabular">0</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="xs muted">Figures</div>
+                    <div id="geoPolyCount" class="metric-val tabular">0</div>
+                  </div>
+                </div>
+                <p class="xs muted" style="margin:0;">Fes clic als claus per dibuixar els costats. Torna a clicar el primer clau (o «Tanca polígon») per calcular-ne l'àrea exacta.</p>
+              </div>
+              <div id="geoPolyList" class="chips-wrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. RELLOTGE ==================== -->
+        <section id="panel-rellotge" class="tab-panel card stack hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="check-label"><input id="clkShowQuarters" type="checkbox" checked /> Franges de quarts</label>
+              <label class="check-label"><input id="clkShowMins" type="checkbox" checked /> Minuts exteriors</label>
+              <label class="check-label"><input id="clkShowDigital" type="checkbox" checked /> Mostra lectura</label>
+            </div>
+            <div class="toolbar-group">
+              <button id="clkRandomBtn" type="button" class="btn btn-sm btn-soft">🎲 Hora aleatòria</button>
+              <button id="clkNowBtn" type="button" class="btn btn-sm">En punt (12:00)</button>
+            </div>
+          </div>
+
+          <div class="clock-layout">
+            <div class="stack" style="align-items:center;gap:8px;">
+              <div class="subcard clock-box">
+                <svg id="clkSvg" viewBox="0 0 280 280" style="width:100%;height:auto;display:block;cursor:pointer;touch-action:none;user-select:none;" role="img" aria-label="Rellotge analògic interactiu"></svg>
+              </div>
+              <p class="xs muted" style="margin:0;text-align:center;">Arrossega el minutero (agulla blava) o fes clic sobre l'esfera.</p>
+            </div>
+
+            <div class="stack">
+              <div id="clkReadoutBox" class="subcard clock-readout stack" style="gap:10px;">
+                <div class="row-between">
+                  <span id="clkDigital" class="clock-digital mono tabular">03:15</span>
+                  <button id="clkAmPmBtn" type="button" class="btn btn-sm">Matí / Tarda (+12h)</button>
+                </div>
+                <div style="padding-top:10px;border-top:1px solid var(--border);">
+                  <div class="xs muted">Sistema català de quarts:</div>
+                  <div id="clkCatalan" class="primary-text capitalize" style="font-size:17px;font-weight:700;margin-top:2px;">un quart de quatre</div>
+                </div>
+                <div class="xs muted">
+                  Lectura digital: <strong id="clkDigitalWords" style="color:var(--text);">les tres i quinze</strong>
+                </div>
+              </div>
+
+              <div class="subcard stack" style="gap:8px;">
+                <div class="xs muted" style="font-weight:600;">Salts ràpids de temps</div>
+                <div class="toolbar-group" style="gap:6px;">
+                  <button data-clk-delta="-60" class="clk-step btn btn-sm">−1 h</button>
+                  <button data-clk-delta="-15" class="clk-step btn btn-sm">−15 min</button>
+                  <button data-clk-delta="-5" class="clk-step btn btn-sm">−5 min</button>
+                  <button data-clk-delta="1" class="clk-step btn btn-sm btn-soft">+1 min</button>
+                  <button data-clk-delta="5" class="clk-step btn btn-sm btn-soft">+5 min</button>
+                  <button data-clk-delta="15" class="clk-step btn btn-sm btn-primary">+15 min (1 quart)</button>
+                  <button data-clk-delta="60" class="clk-step btn btn-sm btn-soft">+1 h</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 7. CAIXA D'EUROS ==================== -->
+        <section id="panel-euros" class="tab-panel card stack hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="check-label"><input id="eurShopMode" type="checkbox" /> Mode Botiga (càlcul del canvi)</label>
+              <button id="eurNewItemBtn" type="button" class="btn btn-sm btn-soft hidden">🛒 Nou producte</button>
+            </div>
+            <button id="eurClearBtn" type="button" class="btn btn-sm">Buida taulell</button>
+          </div>
+
+          <div id="eurShopBanner" class="subcard row-between hidden">
+            <div class="toolbar-group">
+              <span id="eurShopIcon" style="font-size:26px;" aria-hidden="true">📚</span>
+              <div>
+                <div id="eurShopName" style="font-weight:700;font-size:14px;">Llibre d'aventures</div>
+                <div class="xs muted">Preu: <strong id="eurShopPrice" class="mono" style="color:var(--text);">7,45 €</strong></div>
+              </div>
+            </div>
+            <div id="eurShopStatus" class="pill">Falten 7,45 €</div>
+          </div>
+
+          <div class="subcard row-between">
+            <div>
+              <div id="eurTotal" class="b10-big-num mono tabular">0,00 €</div>
+              <div id="eurBreakdown" class="xs primary-text" style="font-weight:600;margin-top:4px;">0 euros i 0 cèntims</div>
+            </div>
+            <div class="xs muted" style="text-align:right;">
+              <div>Monedes i bitllets al taulell: <strong id="eurCount" class="tabular" style="color:var(--text);">0</strong></div>
+              <div>Fes clic sobre qualsevol peça del taulell per retirar-la.</div>
+            </div>
+          </div>
+
+          <div class="euro-counter-area">
+            <div id="eurCounter" class="money-row"></div>
+            <p id="eurEmptyHint" class="xs muted" style="text-align:center;margin:22px 0;">Tria monedes o bitllets de la caixa inferior per col·locar-los al taulell.</p>
+          </div>
+
+          <div class="stack" style="gap:8px;">
+            <div class="xs muted" style="font-weight:600;">Monedes</div>
+            <div id="eurCoinsTray" class="money-row"></div>
+            <div class="xs muted" style="font-weight:600;margin-top:4px;">Bitllets</div>
+            <div id="eurBillsTray" class="money-row"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 8. RECTA NUMÈRICA ==================== -->
+        <section id="panel-recta" class="tab-panel card stack hidden">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <span class="xs muted">Rang:</span>
+              <div id="nlRangeBtns" class="toolbar-group" style="gap:6px;"></div>
+            </div>
+            <div class="toolbar-group">
+              <button id="nlUndoBtn" type="button" class="btn btn-sm">↩ Desfés salt</button>
+              <button id="nlClearBtn" type="button" class="btn btn-sm">Reinicia</button>
+            </div>
+          </div>
+
+          <div class="subcard row-between">
+            <div>
+              <div class="xs muted">Recorregut de càlcul mental:</div>
+              <div id="nlEquation" class="mono" style="font-size:18px;font-weight:700;margin-top:2px;">0</div>
+            </div>
+            <div class="xs muted">
+              Posició actual: <strong id="nlCurrentVal" class="mono tabular primary-text" style="font-size:18px;">0</strong>
+            </div>
+          </div>
+
+          <div class="nl-wrap">
+            <svg id="nlSvg" viewBox="0 0 640 210" class="nl-svg" role="img" aria-label="Recta numèrica interactiva"></svg>
+          </div>
+
+          <div class="stack" style="gap:8px;">
+            <p class="xs muted" style="margin:0;">Fes clic en un número de la recta per fixar el punt d'inici, o aplica salts:</p>
+            <div id="nlJumpControls" class="toolbar-group" style="gap:6px;"></div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Didactic Guide Sidebar -->
+      <aside id="guideSidebar" class="card">
+        <div class="guide-header">
+          <div>
+            <span class="guide-eyebrow">Guia docent</span>
+            <h2 id="guideTitle" class="guide-title">Reglets de Cuisenaire</h2>
+          </div>
+          <span id="guideCycles" class="pill">CI · CM</span>
+        </div>
+
+        <div class="stack" style="gap:10px;">
+          <div class="guide-block">
+            <h3>🎯 Sabers i sentit matemàtic</h3>
+            <p id="guideObjectives"></p>
+          </div>
+          <div class="guide-block">
+            <h3>💬 Bones preguntes per a la pissarra</h3>
+            <ul id="guideQuestions"></ul>
+          </div>
+          <div class="guide-block">
+            <h3>⚠️ Error freqüent a detectar</h3>
+            <p id="guideMisconception"></p>
+          </div>
+          <div class="guide-block">
+            <h3>♿ Suggeriment DUA (Inclusió)</h3>
+            <p id="guideDUA"></p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <footer class="site-footer">
+      <span>MatesLab · Recurs obert de didàctica de les matemàtiques per a Educació Primària</span>
+      <span>100% client-side · Sense registre ni dades d'alumnes · Llicència MIT</span>
+    </footer>
+  </div>
+
+  <!-- Scripts modulars (funciona tant a GitHub Pages com obrint index.html localment) -->
+  <script>
+/* ==========================================================================
+   MatesLab — Dades pedagògiques, reptes i utilitats lingüístiques en català
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  ML.numberToCatalan = function (n) {
+    if (n === 0) return "zero";
+    if (n >= 1000) {
+      const miles = Math.floor(n / 1000);
+      const rest = n % 1000;
+      const prefix = miles === 1 ? "mil" : `${ML.numberToCatalan(miles)} mil`;
+      return rest === 0 ? prefix : `${prefix} ${ML.numberToCatalan(rest)}`;
+    }
+    const units = ["", "un", "dos", "tres", "quatre", "cinc", "sis", "set", "vuit", "nou"];
+    const teens = ["deu", "onze", "dotze", "tretze", "catorze", "quinze", "setze", "disset", "divuit", "dinou"];
+    const tens = ["", "", "vint", "trenta", "quaranta", "cinquanta", "seixanta", "setanta", "vuitanta", "noranta"];
+
+    const c = Math.floor(n / 100);
+    const rem = n % 100;
+    const parts = [];
+
+    if (c === 1) parts.push("cent");
+    else if (c > 1) parts.push(`${units[c]}-cents`);
+
+    if (rem > 0) {
+      if (rem < 10) {
+        parts.push(units[rem]);
+      } else if (rem < 20) {
+        parts.push(teens[rem - 10]);
+      } else {
+        const d = Math.floor(rem / 10);
+        const u = rem % 10;
+        if (u === 0) parts.push(tens[d]);
+        else if (d === 2) parts.push(`vint-i-${units[u]}`);
+        else parts.push(`${tens[d]}-${units[u]}`);
+      }
+    }
+    return parts.join(" ");
+  };
+
+  ML.GUIDES = {
+    reglets: {
+      title: "Reglets de Cuisenaire",
+      cycles: "CI · CM",
+      objectives: "Descomposició additiva i multiplicativa, propietat commutativa, relació entre longitud i valor numèric, divisors i fraccions com a raó.",
+      questions: [
+        "De quantes maneres diferents podem construir la longitud del reglet taronja (10)?",
+        "Si el reglet groc valgués 1, quin reglet valdria 2? (treball de proporcionalitat)",
+        "Quants reglets vermells caben exactament dins d'un reglet blau fosc?"
+      ],
+      misconception: "Associar un color a un número fix per sempre. Cal recordar que el valor és relatiu a la unitat escollida (si amagues els nombres, pots treballar fraccions i proporcionalitat).",
+      dua: "Desactiva «Mostra nombres» per afavorir l'estimació visual i activa «Divisions unitat» per a alumnat que necessita suport en el recompte un a un."
+    },
+    base10: {
+      title: "Blocs Multibase (Base 10)",
+      cycles: "CI · CM",
+      objectives: "Valor posicional en el sistema decimal, composició i descomposició canònica i no canònica, algoritmes amb portades i càlcul mental.",
+      questions: [
+        "Si desagrupem una centena en desenes, canvia el valor total del nombre?",
+        "Quantes desenes senceres hi ha dins del nombre 135? (Resposta clau: 13, no només 3!)",
+        "Com podem representar el 120 fent servir exactament 12 peces?"
+      ],
+      misconception: "Confondre la xifra de les desenes amb la quantitat total de desenes d'un nombre. Desagrupar una centena ajuda a visualitzar-ho de cop.",
+      dua: "Combina simultàniament el model concret (blocs), simbòlic (243), desenvolupat (200 + 40 + 3) i verbal en català per garantir múltiples formes de representació."
+    },
+    fraccions: {
+      title: "Mur i Cercles de Fraccions",
+      cycles: "CM · CS",
+      objectives: "Concepte de fracció com a part d'un tot, equivalència de fraccions, comparació amb igual numerador o denominador, suma a la unitat i connexió amb decimals/percentatges.",
+      questions: [
+        "Per què 1/6 és més petit que 1/3 si 6 és més gran que 3?",
+        "Quines combinacions de peces diferents sumen exactament 1/2?",
+        "Com podem saber si 2/3 és més gran o més petit que 5/8 comparant les barres?"
+      ],
+      misconception: "Aplicar les regles dels nombres naturals al denominador (pensar que 1/8 > 1/4) o sumar numeradors i denominadors directament (1/2 + 1/2 = 2/4).",
+      dua: "Mostrar alhora el model lineal (barra) i el model d'àrea (cercle) evita que l'alumnat pensi que una fracció només existeix dins d'una pizza rodona."
+    },
+    balanca: {
+      title: "Balança d'Equivalències",
+      cycles: "CI · CM · CS",
+      objectives: "Comprensió relacional del signe igual (=), propietat d'equivalència en operacions, estratègies de compensació i iniciació al pensament algebraic (incògnites).",
+      questions: [
+        "Si afegim una pesa de 2 a cada plat, continuarà equilibrada? Per què?",
+        "Què podem treure dels dos plats alhora per descobrir quant pesa la caixa x?",
+        "Pot haver-hi una operació a tots dos costats del signe igual (ex. 5 + 3 = 6 + 2)?"
+      ],
+      misconception: "Interpretar el signe «=» com una ordre que vol dir «ara escriu el resultat» en comptes d'una relació d'equivalència entre dues expressions.",
+      dua: "El moviment físic immediat de la balança ofereix retroacció visual directa sense dependre de la lectura d'instruccions llargues."
+    },
+    geopla: {
+      title: "Geoplà (Geometria i Mesura)",
+      cycles: "CI · CM · CS",
+      objectives: "Classificació de polígons, propietats de costats i vèrtexs, diferència entre àrea i perímetre, composició/descomposició de figures i simetries.",
+      questions: [
+        "Podem construir dues figures diferents que tinguin exactament la mateixa àrea (6 u²) però perímetres diferents?",
+        "Un quadrat girat 45° continua sent un quadrat o es converteix en un rombe?",
+        "Com podem calcular l'àrea d'un triangle dividint un rectangle per la meitat?"
+      ],
+      misconception: "Confondre àrea i perímetre (pensar que a més perímetre sempre hi ha més àrea) o no reconèixer figures geomètriques quan estan inclinades respecte a l'horitzontal.",
+      dua: "La quadrícula d'àrea activable permet comptar quadrats sencers i migs quadrats visualment abans d'introduir fórmules simbòliques."
+    },
+    rellotge: {
+      title: "Rellotge Analògic i Digital",
+      cycles: "CI · CM",
+      objectives: "Mesura del temps, relació entre fraccions (quarts i mitges) i l'esfera del rellotge, lectura del sistema horari català de quarts i equivalència 12h/24h.",
+      questions: [
+        "Per què a «un quart de quatre» l'agulla petita ja ha passat del 3 i camina cap al 4?",
+        "Quants minuts falten des de «dos quarts de sis» fins a les sis en punt?",
+        "Com es relaciona dividir l'esfera en 4 quarts amb el Mur de Fraccions?"
+      ],
+      misconception: "Mirar només el número que assenyala el minutero (dir «les tres i tres» en comptes de «les tres i quinze») o confondre l'hora de referència en el sistema català de quarts.",
+      dua: "Activa les «Franges de quarts» i els «Minuts exteriors» com a bastida visual, i amaga la lectura digital quan vulguis fer pràctica de deducció."
+    },
+    euros: {
+      title: "Caixa d'Euros (Decimals i Canvi)",
+      cycles: "CI · CM · CS",
+      objectives: "Sistema monetari, relació entre euros i cèntims (centèsimes), composició d'una mateixa quantitat de maneres diferents i càlcul mental del canvi.",
+      questions: [
+        "De quantes maneres diferents podem aconseguir 1 € usant monedes de 50c, 20c i 10c?",
+        "Quina és la manera de pagar 6,75 € fent servir el mínim nombre possible de peces?",
+        "Si un llibre costa 7,45 € i paguem amb un bitllet de 10 €, com calculem el canvi completant fins a la següent unitat?"
+      ],
+      misconception: "Pensar que la moneda més gran físicament val més (ex. 2c vs 10c) o llegir 3,5 € com «3 euros i 5 cèntims» en comptes de «3 euros i 50 cèntims».",
+      dua: "El desglossament simultani «euros i cèntims» connecta la notació decimal amb el llenguatge quotidià del mercat."
+    },
+    recta: {
+      title: "Recta Numèrica Interactiva",
+      cycles: "CI · CM · CS",
+      objectives: "Ordre i magnitud dels nombres (naturals, enters i decimals), estratègies de càlcul mental per salts (completar la desena), diferència i nombres negatius.",
+      questions: [
+        "Per fer 27 + 15 mentalment, quins salts et resulten més còmodes (+10, +3, +2)?",
+        "En el rang de -10 a 10, per què sumar +7 des del -3 ens porta al +4?",
+        "Quants salts de +0,1 necessitem per anar del 0,4 fins a l'1,2?"
+      ],
+      misconception: "Comptar el punt de sortida com el primer salt (error de +1 en fer salts) o pensar que -8 és més gran que -3 perquè 8 > 3.",
+      dua: "Permet treballar tant la recta estructurada com estratègies lliures de salts personalitzats respectant el ritme i la lògica de cada infant."
+    }
+  };
+
+  ML.CHALLENGES = {
+    reglets: [
+      {
+        id: "r1",
+        label: "CI · Mur del 10",
+        prompt: "Construeix 3 files diferents que sumin exactament 10 cadascuna (ex. 10, 7+3, 6+4).",
+        hint: "Alinea els reglets horitzontalment en files separades de la graella.",
+        check: () => {
+          const rows = ML.reglets.getRows();
+          const tens = rows.filter(r => r.sum === 10);
+          const signatures = new Set(tens.map(r => r.values.slice().sort((a, b) => a - b).join("+")));
+          return signatures.size >= 3;
+        }
+      },
+      {
+        id: "r2",
+        label: "CM · Multiplicació 3 × 4",
+        prompt: "Representa 3 × 4 col·locant exactament 3 reglets iguals que sumin 12.",
+        hint: "Busca quin reglet repetit 3 vegades dóna 12.",
+        check: () => {
+          const pieces = ML.reglets.state.pieces;
+          return pieces.length === 3 && pieces.every(p => p.val === 4);
+        }
+      }
+    ],
+    base10: [
+      {
+        id: "b1",
+        label: "CI · Valor 135",
+        prompt: "Construeix el nombre 135 amb blocs Base 10.",
+        hint: "Afegeix centenes, desenes i unitats fins arribar a 135.",
+        check: () => ML.base10.getTotal() === 135
+      },
+      {
+        id: "b2",
+        label: "CM · 120 no canònic",
+        prompt: "Representa el nombre 120 fent servir exactament 12 peces (pista: desagrupa la centena!).",
+        hint: "Afegeix 1 centena i 2 desenes, i després fes clic sobre la centena per desagrupar-la.",
+        check: () => {
+          const s = ML.base10.state;
+          return ML.base10.getTotal() === 120 && (s.h + s.t + s.u) === 12;
+        }
+      }
+    ],
+    fraccions: [
+      {
+        id: "f1",
+        label: "CM · Equivalència de 1/2",
+        prompt: "Posa 1/2 a la Fila A i una combinació equivalent (sense usar 1/2) a la Fila B.",
+        hint: "Prova amb quarts (1/4), sisens (1/6) o vuitens (1/8) a la Fila B.",
+        check: () => {
+          const s = ML.fraccions.state;
+          const a = ML.fraccions.sum(s.a);
+          const b = ML.fraccions.sum(s.b);
+          return Math.abs(a - 0.5) < 1e-6 && Math.abs(b - 0.5) < 1e-6 && !s.b.includes(2);
+        }
+      },
+      {
+        id: "f2",
+        label: "CS · Suma la unitat",
+        prompt: "Completa exactament 1 unitat sencera a la Fila A combinant almenys 2 denominadors diferents.",
+        hint: "Per exemple: 1/2 + 1/4 + 1/4, o 1/2 + 1/3 + 1/6.",
+        check: () => {
+          const s = ML.fraccions.state;
+          const a = ML.fraccions.sum(s.a);
+          return Math.abs(a - 1) < 1e-6 && new Set(s.a).size >= 2;
+        }
+      }
+    ],
+    balanca: [
+      {
+        id: "bal1",
+        label: "CI · Equilibri del 12",
+        prompt: "Equilibra la balança amb un total de 12 a cada plat usant exactament 3 peces al plat dret.",
+        hint: "Posa 12 a l'esquerra (ex. 10 + 2) i busca 3 peses que sumin 12 a la dreta (ex. 5 + 5 + 2).",
+        check: () => !ML.balanca.state.algebra && ML.balanca.panSum("left") === 12 && ML.balanca.panSum("right") === 12 && ML.balanca.state.right.length === 3
+      },
+      {
+        id: "bal2",
+        label: "CS · Descobreix x",
+        prompt: "Activa el mode àlgebra i equilibra la balança fins trobar el valor exacte de la caixa misteriosa x.",
+        hint: "Afegeix o treu peses fins que la balança quedi plana (=) amb la caixa x en un plat.",
+        check: () => {
+          const s = ML.balanca.state;
+          return s.algebra && ML.balanca.panSum("left") === ML.balanca.panSum("right") && (s.left.includes("x") || s.right.includes("x"));
+        }
+      }
+    ],
+    geopla: [
+      {
+        id: "g1",
+        label: "CI · Construeix un triangle",
+        prompt: "Dibuixa i tanca un triangle al geoplà (3 vèrtexs i àrea superior a 0).",
+        hint: "Fes clic en 3 claus que no estiguin en línia recta i clica «Tanca polígon».",
+        check: () => ML.geopla.state.polygons.some(p => p.pts.length === 3 && ML.geopla.area(p.pts) > 0)
+      },
+      {
+        id: "g2",
+        label: "CM · Àrea de 6 u²",
+        prompt: "Construeix qualsevol polígon tancat que tingui una àrea exacta de 6 unitats quadrades.",
+        hint: "Pots fer un rectangle de 3×2, o un triangle de base 4 i alçada 3!",
+        check: () => ML.geopla.state.polygons.some(p => Math.abs(ML.geopla.area(p.pts) - 6) < 1e-6)
+      }
+    ],
+    rellotge: [
+      {
+        id: "c1",
+        label: "CI · Dos quarts de cinc",
+        prompt: "Posa el rellotge a «dos quarts de cinc» (04:30 o 16:30).",
+        hint: "Dos quarts vol dir mitja hora passada de les quatre (minutero al 6).",
+        check: () => (ML.rellotge.state.minutes % 720) === (4 * 60 + 30)
+      },
+      {
+        id: "c2",
+        label: "CM · Tres quarts de deu",
+        prompt: "Posa el rellotge a «tres quarts de deu» (09:45 o 21:45).",
+        hint: "Tres quarts de deu significa que falten 15 minuts per a les deu.",
+        check: () => (ML.rellotge.state.minutes % 720) === (9 * 60 + 45)
+      }
+    ],
+    euros: [
+      {
+        id: "e1",
+        label: "CI · Exactament 3,50 €",
+        prompt: "Col·loca exactament 3,50 € al taulell fent servir les monedes que vulguis.",
+        hint: "Pots provar amb 2€ + 1€ + 50c o altres combinacions equivalents.",
+        check: () => ML.euros.totalCents() === 350
+      },
+      {
+        id: "e2",
+        label: "CM · 6,75 € eficient",
+        prompt: "Aconsegueix exactament 6,75 € fent servir com a màxim 5 monedes o bitllets.",
+        hint: "Comença pel bitllet de 5 € i busca les peces més grans possibles.",
+        check: () => ML.euros.totalCents() === 675 && ML.euros.state.items.length <= 5
+      }
+    ],
+    recta: [
+      {
+        id: "nl1",
+        label: "CI · Del 4 al 15",
+        prompt: "En el rang 0 a 20, surt del 4 i arriba exactament al 15 fent almenys 2 salts.",
+        hint: "Fes clic al 4 de la recta i suma salts com +6 i +5 (o +10 i +1).",
+        check: () => {
+          const s = ML.recta.state;
+          return s.rangeKey === "0-20" && s.start === 4 && s.jumps.length >= 2 && Math.abs(ML.recta.current() - 15) < 1e-6;
+        }
+      },
+      {
+        id: "nl2",
+        label: "CS · Enters: del -3 al 4",
+        prompt: "Tria el rang -10 a 10, situa l'inici al -3 i arriba al +4 fent salts positius.",
+        hint: "Canvia el rang a «-10 a 10», clica al -3 i fes salts positius fins al 4.",
+        check: () => {
+          const s = ML.recta.state;
+          return s.rangeKey === "-10-10" && s.start === -3 && s.jumps.length >= 1 && s.jumps.every(j => j > 0) && Math.abs(ML.recta.current() - 4) < 1e-6;
+        }
+      }
+    ]
+  };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   Mòdul 1: Reglets de Cuisenaire
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const UNIT = 32;
+  const CUISENAIRE = [
+    { val: 1, name: "Blanc", bg: "#f8fafc", text: "#0f172a", border: "#94a3b8" },
+    { val: 2, name: "Vermell", bg: "#dc2626", text: "#ffffff", border: "#991b1b" },
+    { val: 3, name: "Verd clar", bg: "#84cc16", text: "#1a2e05", border: "#4d7c0f" },
+    { val: 4, name: "Rosa", bg: "#ec4899", text: "#ffffff", border: "#be185d" },
+    { val: 5, name: "Groc", bg: "#facc15", text: "#422006", border: "#ca8a04" },
+    { val: 6, name: "Verd fosc", bg: "#15803d", text: "#ffffff", border: "#14532d" },
+    { val: 7, name: "Negre", bg: "#1e293b", text: "#f8fafc", border: "#64748b" },
+    { val: 8, name: "Marró", bg: "#92400e", text: "#ffffff", border: "#78350f" },
+    { val: 9, name: "Blau", bg: "#2563eb", text: "#ffffff", border: "#1e40af" },
+    { val: 10, name: "Taronja", bg: "#f97316", text: "#ffffff", border: "#c2410c" }
+  ];
+
+  const state = {
+    pieces: [],
+    nextId: 1,
+    selectedId: null,
+    showNums: true,
+    showTicks: true
+  };
+
+  let rodBoard = null;
+  let lastTapId = null;
+  let lastTapTime = 0;
+
+  function getRows() {
+    const map = new Map();
+    state.pieces.filter(p => !p.vertical).forEach(p => {
+      if (!map.has(p.gy)) map.set(p.gy, []);
+      map.get(p.gy).push(p.val);
+    });
+    return Array.from(map.entries())
+      .sort((a, b) => a[0] - b[0])
+      .map(([gy, values]) => ({ gy, values, sum: values.reduce((s, v) => s + v, 0) }));
+  }
+
+  function updateControls() {
+    const hasSel = state.selectedId !== null && state.pieces.some(p => p.id === state.selectedId);
+    document.getElementById("rodRotateBtn").disabled = !hasSel;
+    document.getElementById("rodDupBtn").disabled = !hasSel;
+    document.getElementById("rodDelBtn").disabled = !hasSel;
+  }
+
+  function spawn(val, x = null, y = null, vertical = false) {
+    const boardCols = Math.floor(rodBoard.clientWidth / UNIT) || 18;
+    const idx = state.pieces.length;
+    const gx = x !== null ? x : Math.min(2 + (idx % 3), Math.max(0, boardCols - val));
+    const gy = y !== null ? y : (1 + (idx % 9));
+    const piece = { id: state.nextId++, val, gx, gy, vertical };
+    state.pieces.push(piece);
+    state.selectedId = piece.id;
+    render();
+  }
+
+  function render() {
+    rodBoard.querySelectorAll(".rod-piece").forEach(el => el.remove());
+    document.getElementById("rodEmptyHint").classList.toggle("hidden", state.pieces.length > 0);
+
+    state.pieces.forEach(p => {
+      const cfg = CUISENAIRE[p.val - 1];
+      const el = document.createElement("div");
+      el.className = `rod-piece${p.id === state.selectedId ? " selected" : ""}`;
+      el.dataset.id = p.id;
+      const w = (p.vertical ? 1 : p.val) * UNIT - 2;
+      const h = (p.vertical ? p.val : 1) * UNIT - 2;
+      el.style.width = `${w}px`;
+      el.style.height = `${h}px`;
+      el.style.left = `${p.gx * UNIT + 1}px`;
+      el.style.top = `${p.gy * UNIT + 1}px`;
+      el.style.backgroundColor = cfg.bg;
+      el.style.color = cfg.text;
+      el.style.border = `1.5px solid ${cfg.border}`;
+
+      if (state.showTicks && p.val > 1) {
+        const tickColor = cfg.text === "#ffffff" ? "rgba(255,255,255,0.28)" : "rgba(15,23,42,0.22)";
+        el.style.backgroundImage = p.vertical
+          ? `repeating-linear-gradient(to bottom, transparent 0, transparent ${UNIT - 1}px, ${tickColor} ${UNIT - 1}px, ${tickColor} ${UNIT}px)`
+          : `repeating-linear-gradient(to right, transparent 0, transparent ${UNIT - 1}px, ${tickColor} ${UNIT - 1}px, ${tickColor} ${UNIT}px)`;
+      }
+
+      el.textContent = state.showNums ? String(p.val) : "";
+
+      el.addEventListener("pointerdown", e => {
+        e.stopPropagation();
+        state.selectedId = p.id;
+        rodBoard.querySelectorAll(".rod-piece").forEach(n => n.classList.toggle("selected", Number(n.dataset.id) === p.id));
+        updateControls();
+
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const origLeft = p.gx * UNIT + 1;
+        const origTop = p.gy * UNIT + 1;
+        let moved = false;
+        el.setPointerCapture(e.pointerId);
+        el.classList.add("dragging");
+
+        const onMove = ev => {
+          const dx = ev.clientX - startX;
+          const dy = ev.clientY - startY;
+          if (Math.hypot(dx, dy) > 4) moved = true;
+          const maxLeft = Math.max(0, rodBoard.clientWidth - w - 2);
+          const maxTop = Math.max(0, rodBoard.clientHeight - h - 2);
+          el.style.left = `${Math.max(0, Math.min(maxLeft, origLeft + dx))}px`;
+          el.style.top = `${Math.max(0, Math.min(maxTop, origTop + dy))}px`;
+        };
+
+        const onUp = () => {
+          el.classList.remove("dragging");
+          el.removeEventListener("pointermove", onMove);
+          el.removeEventListener("pointerup", onUp);
+          el.removeEventListener("pointercancel", onUp);
+
+          if (!moved) {
+            const now = Date.now();
+            if (lastTapId === p.id && now - lastTapTime < 360) {
+              p.vertical = !p.vertical;
+              lastTapId = null;
+              lastTapTime = 0;
+            } else {
+              lastTapId = p.id;
+              lastTapTime = now;
+            }
+          }
+
+          const finalLeft = parseFloat(el.style.left) || 0;
+          const finalTop = parseFloat(el.style.top) || 0;
+          const maxGx = Math.max(0, Math.floor(rodBoard.clientWidth / UNIT) - (p.vertical ? 1 : p.val));
+          const maxGy = Math.max(0, Math.floor(rodBoard.clientHeight / UNIT) - (p.vertical ? p.val : 1));
+          p.gx = Math.max(0, Math.min(maxGx, Math.round(finalLeft / UNIT)));
+          p.gy = Math.max(0, Math.min(maxGy, Math.round(finalTop / UNIT)));
+          render();
+        };
+
+        el.addEventListener("pointermove", onMove);
+        el.addEventListener("pointerup", onUp);
+        el.addEventListener("pointercancel", onUp);
+      });
+
+      rodBoard.appendChild(el);
+    });
+
+    const total = state.pieces.reduce((acc, p) => acc + p.val, 0);
+    document.getElementById("rodCount").textContent = state.pieces.length;
+    document.getElementById("rodSum").textContent = total;
+
+    const rows = getRows();
+    document.getElementById("rodRowSummary").textContent = rows.length
+      ? rows.slice(0, 4).map(r => `${r.values.join("+")}=${r.sum}`).join("  |  ")
+      : "";
+
+    updateControls();
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    rodBoard = document.getElementById("rodBoard");
+    const pal = document.getElementById("rodPalette");
+    pal.innerHTML = "";
+
+    CUISENAIRE.forEach(c => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.title = `Afegeix reglet ${c.val} (${c.name})`;
+      btn.className = "rod-palette-btn";
+      btn.style.width = `${Math.max(32, c.val * 16 + 14)}px`;
+      btn.style.backgroundColor = c.bg;
+      btn.style.color = c.text;
+      btn.style.border = `1.5px solid ${c.border}`;
+      btn.textContent = c.val;
+      btn.addEventListener("click", () => spawn(c.val));
+      pal.appendChild(btn);
+    });
+
+    rodBoard.addEventListener("pointerdown", () => {
+      state.selectedId = null;
+      render();
+    });
+
+    document.getElementById("rodShowNums").addEventListener("change", e => { state.showNums = e.target.checked; render(); });
+    document.getElementById("rodShowTicks").addEventListener("change", e => { state.showTicks = e.target.checked; render(); });
+    document.getElementById("rodRotateBtn").addEventListener("click", () => {
+      const p = state.pieces.find(x => x.id === state.selectedId);
+      if (p) { p.vertical = !p.vertical; render(); }
+    });
+    document.getElementById("rodDupBtn").addEventListener("click", () => {
+      const p = state.pieces.find(x => x.id === state.selectedId);
+      if (p) spawn(p.val, p.gx, Math.min(10, p.gy + 1), p.vertical);
+    });
+    document.getElementById("rodDelBtn").addEventListener("click", () => {
+      state.pieces = state.pieces.filter(x => x.id !== state.selectedId);
+      state.selectedId = null;
+      render();
+    });
+    document.getElementById("rodClearBtn").addEventListener("click", () => {
+      state.pieces = [];
+      state.selectedId = null;
+      render();
+    });
+    document.getElementById("rodWallDemoBtn").addEventListener("click", () => {
+      state.pieces = [];
+      state.selectedId = null;
+      [[10], [9, 1], [8, 2], [7, 3], [6, 4], [5, 5]].forEach((row, rowIdx) => {
+        let col = 2;
+        row.forEach(v => {
+          state.pieces.push({ id: state.nextId++, val: v, gx: col, gy: 2 + rowIdx, vertical: false });
+          col += v;
+        });
+      });
+      render();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (ML.activeTab === "reglets" && state.selectedId !== null && (e.key === "Delete" || e.key === "Backspace")) {
+        if (document.activeElement.tagName !== "INPUT") {
+          state.pieces = state.pieces.filter(x => x.id !== state.selectedId);
+          state.selectedId = null;
+          render();
+        }
+      }
+    });
+
+    render();
+  }
+
+  ML.reglets = { state, getRows, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   Mòdul 2: Blocs Multibase (Base 10)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const state = { h: 1, t: 2, u: 4 };
+
+  function getTotal() {
+    return state.h * 100 + state.t * 10 + state.u;
+  }
+
+  function render() {
+    const total = getTotal();
+    document.getElementById("b10Total").textContent = total;
+    document.getElementById("b10Expanded").textContent = `${state.h * 100} + ${state.t * 10} + ${state.u}`;
+    document.getElementById("b10Words").textContent = ML.numberToCatalan(total);
+    document.getElementById("b10PieceCount").textContent = state.h + state.t + state.u;
+
+    document.getElementById("b10CountH").textContent = state.h;
+    document.getElementById("b10CountT").textContent = state.t;
+    document.getElementById("b10CountU").textContent = state.u;
+    document.getElementById("b10ValH").textContent = state.h * 100;
+    document.getElementById("b10ValT").textContent = state.t * 10;
+    document.getElementById("b10ValU").textContent = state.u;
+
+    const zH = document.getElementById("b10ZoneH");
+    zH.innerHTML = "";
+    for (let i = 0; i < state.h; i++) {
+      const blk = document.createElement("button");
+      blk.type = "button";
+      blk.title = "Fes clic per desagrupar 1 centena en 10 desenes";
+      blk.className = "b10-hundred pop-in";
+      blk.textContent = "100";
+      blk.onclick = () => { state.h -= 1; state.t += 10; render(); };
+      zH.appendChild(blk);
+    }
+
+    const zT = document.getElementById("b10ZoneT");
+    zT.innerHTML = "";
+    for (let i = 0; i < state.t; i++) {
+      const blk = document.createElement("button");
+      blk.type = "button";
+      blk.title = "Fes clic per desagrupar 1 desena en 10 unitats";
+      blk.className = "b10-ten pop-in";
+      blk.onclick = () => { state.t -= 1; state.u += 10; render(); };
+      zT.appendChild(blk);
+    }
+
+    const zU = document.getElementById("b10ZoneU");
+    zU.innerHTML = "";
+    for (let i = 0; i < state.u; i++) {
+      const blk = document.createElement("div");
+      blk.className = "b10-unit pop-in";
+      zU.appendChild(blk);
+    }
+
+    const actRow = document.getElementById("b10ActionRow");
+    actRow.innerHTML = "";
+    if (state.u >= 10) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-sm btn-primary";
+      btn.textContent = "⚡ Agrupa 10 unitats → 1 desena";
+      btn.onclick = () => { state.u -= 10; state.t += 1; render(); };
+      actRow.appendChild(btn);
+    }
+    if (state.t >= 10) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-sm btn-primary";
+      btn.style.backgroundColor = "#16a34a";
+      btn.style.borderColor = "#16a34a";
+      btn.textContent = "⚡ Agrupa 10 desenes → 1 centena";
+      btn.onclick = () => { state.t -= 10; state.h += 1; render(); };
+      actRow.appendChild(btn);
+    }
+
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    document.querySelectorAll(".b10-step").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.b10Add;
+        const delta = Number(btn.dataset.delta);
+        const cap = key === "h" ? 9 : 30;
+        state[key] = Math.max(0, Math.min(cap, state[key] + delta));
+        render();
+      });
+    });
+
+    document.getElementById("b10ClearBtn").addEventListener("click", () => { state.h = 0; state.t = 0; state.u = 0; render(); });
+    document.getElementById("b10SampleBtn").addEventListener("click", () => { state.h = 1; state.t = 3; state.u = 5; render(); });
+    document.getElementById("b10RandomBtn").addEventListener("click", () => {
+      const n = Math.floor(Math.random() * 489) + 12;
+      state.h = Math.floor(n / 100);
+      state.t = Math.floor((n % 100) / 10);
+      state.u = n % 10;
+      render();
+    });
+
+    render();
+  }
+
+  ML.base10 = { state, getTotal, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   Mòdul 3: Mur i Cercles de Fraccions
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const DENOMS = [
+    { d: 1, bg: "#dc2626", text: "#ffffff" },
+    { d: 2, bg: "#ea580c", text: "#ffffff" },
+    { d: 3, bg: "#d97706", text: "#ffffff" },
+    { d: 4, bg: "#65a30d", text: "#ffffff" },
+    { d: 5, bg: "#16a34a", text: "#ffffff" },
+    { d: 6, bg: "#0d9488", text: "#ffffff" },
+    { d: 8, bg: "#2563eb", text: "#ffffff" },
+    { d: 10, bg: "#4f46e5", text: "#ffffff" },
+    { d: 12, bg: "#be185d", text: "#ffffff" }
+  ];
+
+  const state = {
+    target: "a",
+    a: [2],
+    b: [4, 4],
+    showDecimal: true
+  };
+
+  function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+  function exactSum(denoms) {
+    if (denoms.length === 0) return { n: 0, d: 1 };
+    let num = 0, den = 1;
+    denoms.forEach(d => {
+      num = num * d + den;
+      den = den * d;
+      const g = gcd(num, den);
+      num /= g;
+      den /= g;
+    });
+    return { n: num, d: den };
+  }
+
+  function sum(denoms) {
+    return denoms.reduce((s, d) => s + 1 / d, 0);
+  }
+
+  function formatSummary(denoms) {
+    const exact = exactSum(denoms);
+    const val = sum(denoms);
+    const fracStr = exact.n === 0 ? "0" : (exact.d === 1 ? `${exact.n}` : `${exact.n}/${exact.d}`);
+    if (!state.showDecimal) return fracStr;
+    const dec = (Math.round(val * 1000) / 1000).toString().replace(".", ",");
+    const pct = Math.round(val * 1000) / 10;
+    return `${fracStr}  (${dec} · ${pct}%)`;
+  }
+
+  function drawPie(svgId, denoms) {
+    const svg = document.getElementById(svgId);
+    svg.innerHTML = "";
+    const NS = "http://www.w3.org/2000/svg";
+    const cx = 60, cy = 60, r = 50;
+
+    const bg = document.createElementNS(NS, "circle");
+    bg.setAttribute("cx", cx);
+    bg.setAttribute("cy", cy);
+    bg.setAttribute("r", r);
+    bg.setAttribute("fill", "var(--surface)");
+    bg.setAttribute("stroke", "var(--border)");
+    bg.setAttribute("stroke-width", "2");
+    svg.appendChild(bg);
+
+    let startAngle = -Math.PI / 2;
+    denoms.forEach(d => {
+      const cfg = DENOMS.find(x => x.d === d);
+      const sliceAngle = (2 * Math.PI) / d;
+      if (d === 1) {
+        const full = document.createElementNS(NS, "circle");
+        full.setAttribute("cx", cx);
+        full.setAttribute("cy", cy);
+        full.setAttribute("r", r - 1);
+        full.setAttribute("fill", cfg.bg);
+        svg.appendChild(full);
+        return;
+      }
+      const endAngle = startAngle + sliceAngle;
+      const x1 = cx + r * Math.cos(startAngle);
+      const y1 = cy + r * Math.sin(startAngle);
+      const x2 = cx + r * Math.cos(endAngle);
+      const y2 = cy + r * Math.sin(endAngle);
+      const largeArc = sliceAngle > Math.PI ? 1 : 0;
+
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`);
+      path.setAttribute("fill", cfg.bg);
+      path.setAttribute("stroke", "var(--surface-subtle)");
+      path.setAttribute("stroke-width", "1.5");
+      svg.appendChild(path);
+      startAngle = endAngle;
+    });
+  }
+
+  function renderBar(containerId, key) {
+    const bar = document.getElementById(containerId);
+    bar.innerHTML = "";
+    state[key].forEach((d, idx) => {
+      const cfg = DENOMS.find(x => x.d === d);
+      const piece = document.createElement("button");
+      piece.type = "button";
+      piece.title = "Fes clic per eliminar aquesta fracció";
+      piece.style.width = `${100 / d}%`;
+      piece.style.backgroundColor = cfg.bg;
+      piece.style.color = cfg.text;
+      piece.className = "frac-piece pop-in";
+      piece.textContent = d === 1 ? "1" : `1/${d}`;
+      piece.onclick = () => {
+        state[key].splice(idx, 1);
+        render();
+      };
+      bar.appendChild(piece);
+    });
+  }
+
+  function addPiece(d) {
+    const arr = state[state.target];
+    if (sum(arr) + 1 / d > 1.0001) return;
+    arr.push(d);
+    render();
+  }
+
+  function render() {
+    renderBar("fracBarA", "a");
+    renderBar("fracBarB", "b");
+    document.getElementById("fracSumA").textContent = formatSummary(state.a);
+    document.getElementById("fracSumB").textContent = formatSummary(state.b);
+    drawPie("fracPieA", state.a);
+    drawPie("fracPieB", state.b);
+
+    const sA = sum(state.a);
+    const sB = sum(state.b);
+    const badge = document.getElementById("fracEquivBadge");
+    if (state.a.length === 0 && state.b.length === 0) {
+      badge.textContent = "Afegeix peces del mur inferior";
+      badge.className = "pill";
+    } else if (Math.abs(sA - sB) < 1e-6) {
+      badge.textContent = "✨ A = B · Fraccions equivalents!";
+      badge.className = "pill pill-success";
+    } else if (sA > sB) {
+      badge.textContent = "Fila A > Fila B";
+      badge.className = "pill";
+    } else {
+      badge.textContent = "Fila A < Fila B";
+      badge.className = "pill";
+    }
+
+    document.getElementById("fracTargetA").classList.toggle("active", state.target === "a");
+    document.getElementById("fracTargetB").classList.toggle("active", state.target === "b");
+
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    const wall = document.getElementById("fracWall");
+    wall.innerHTML = "";
+    DENOMS.forEach(cfg => {
+      const row = document.createElement("div");
+      row.className = "frac-wall-row";
+      for (let i = 0; i < cfg.d; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.style.backgroundColor = cfg.bg;
+        btn.style.color = cfg.text;
+        btn.className = "frac-wall-btn";
+        btn.textContent = cfg.d === 1 ? "1" : `1/${cfg.d}`;
+        btn.onclick = () => addPiece(cfg.d);
+        row.appendChild(btn);
+      }
+      wall.appendChild(row);
+    });
+
+    document.getElementById("fracTargetA").addEventListener("click", () => { state.target = "a"; render(); });
+    document.getElementById("fracTargetB").addEventListener("click", () => { state.target = "b"; render(); });
+    document.getElementById("fracShowDecimal").addEventListener("change", e => { state.showDecimal = e.target.checked; render(); });
+    document.getElementById("fracClearA").addEventListener("click", () => { state.a = []; render(); });
+    document.getElementById("fracClearB").addEventListener("click", () => { state.b = []; render(); });
+    document.getElementById("fracClearBtn").addEventListener("click", () => { state.a = []; state.b = []; render(); });
+    document.getElementById("fracDemoBtn").addEventListener("click", () => { state.a = [2]; state.b = [4, 4]; render(); });
+
+    render();
+  }
+
+  ML.fraccions = { state, sum, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   Mòdul 4: Balança d'Equivalències
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const WEIGHT_VALUES = [1, 2, 3, 5, 10];
+  const state = {
+    left: [5, 3],
+    right: [5, 2, 1],
+    algebra: false,
+    mysteryX: 7,
+    revealed: false
+  };
+
+  function panSum(side) {
+    return state[side].reduce((acc, item) => acc + (item === "x" ? state.mysteryX : item), 0);
+  }
+
+  function formatPanExpr(arr) {
+    if (arr.length === 0) return "0";
+    return arr.map(v => (v === "x" ? (state.revealed ? `x(${state.mysteryX})` : "x") : v)).join(" + ");
+  }
+
+  function drawPanWeightsSVG(groupId, arr, centerX) {
+    const g = document.getElementById(groupId);
+    g.innerHTML = "";
+    const NS = "http://www.w3.org/2000/svg";
+    const maxPerRow = 4;
+
+    arr.forEach((item, idx) => {
+      const row = Math.floor(idx / maxPerRow);
+      const col = idx % maxPerRow;
+      const rowCount = Math.min(maxPerRow, arr.length - row * maxPerRow);
+      const spacing = 26;
+      const x = centerX - ((rowCount - 1) * spacing) / 2 + col * spacing;
+      const y = 156 - row * 24;
+
+      const rect = document.createElementNS(NS, "rect");
+      rect.setAttribute("x", x - 11);
+      rect.setAttribute("y", y - 11);
+      rect.setAttribute("width", 22);
+      rect.setAttribute("height", 22);
+      rect.setAttribute("rx", 4);
+      rect.setAttribute("fill", item === "x" ? "#d97706" : "var(--primary)");
+      rect.setAttribute("stroke", "var(--surface)");
+      rect.setAttribute("stroke-width", "1.5");
+      g.appendChild(rect);
+
+      const txt = document.createElementNS(NS, "text");
+      txt.setAttribute("x", x);
+      txt.setAttribute("y", y + 4);
+      txt.setAttribute("text-anchor", "middle");
+      txt.setAttribute("font-size", "12");
+      txt.setAttribute("font-weight", "bold");
+      txt.setAttribute("fill", item === "x" ? "#ffffff" : "var(--primary-fg)");
+      txt.textContent = item === "x" ? (state.revealed ? state.mysteryX : "x") : item;
+      g.appendChild(txt);
+    });
+  }
+
+  function setupMysteryEquation() {
+    const extraLeft = [1, 2, 3, 5][Math.floor(Math.random() * 4)];
+    let xVal = Math.floor(Math.random() * 9) + 2;
+    if (xVal + extraLeft === 10) xVal = xVal === 10 ? 8 : xVal + 1;
+    state.mysteryX = xVal;
+    state.revealed = false;
+    state.left = ["x", extraLeft];
+    state.right = [10];
+    render();
+  }
+
+  function render() {
+    const lSum = panSum("left");
+    const rSum = panSum("right");
+    const diff = rSum - lSum;
+    const angle = Math.max(-16, Math.min(16, diff * 1.8));
+
+    document.getElementById("balBeam").style.transform = `rotate(${angle}deg)`;
+    document.getElementById("balLeftHang").style.transform = `rotate(${-angle}deg)`;
+    document.getElementById("balRightHang").style.transform = `rotate(${-angle}deg)`;
+
+    drawPanWeightsSVG("balLeftWeights", state.left, 105);
+    drawPanWeightsSVG("balRightWeights", state.right, 415);
+
+    const sym = lSum === rSum ? "=" : (lSum < rSum ? "<" : ">");
+    document.getElementById("balEquation").textContent = `${formatPanExpr(state.left)}  ${sym}  ${formatPanExpr(state.right)}`;
+
+    document.getElementById("balLeftTotal").textContent = state.algebra && state.left.includes("x") && !state.revealed ? "Total: ?" : `Total: ${lSum}`;
+    document.getElementById("balRightTotal").textContent = state.algebra && state.right.includes("x") && !state.revealed ? "Total: ?" : `Total: ${rSum}`;
+
+    const badge = document.getElementById("balStateBadge");
+    if (lSum === rSum) {
+      badge.textContent = "✅ En equilibri (=)";
+      badge.className = "pill pill-success";
+    } else if (lSum > rSum) {
+      badge.textContent = "↙️ Pesa més l'esquerra (>)";
+      badge.className = "pill";
+    } else {
+      badge.textContent = "↘️ Pesa més la dreta (<)";
+      badge.className = "pill";
+    }
+
+    ["left", "right"].forEach(side => {
+      const box = document.getElementById(side === "left" ? "balLeftChips" : "balRightChips");
+      box.innerHTML = "";
+      state[side].forEach((val, idx) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.title = val === "x" ? "Caixa misteriosa (bloquejada en mode àlgebra)" : "Fes clic per treure del plat";
+        chip.className = val === "x" ? "chip chip-mystery" : "chip";
+        chip.textContent = val === "x" ? (state.revealed ? `x = ${state.mysteryX}` : "📦 x") : `${val} ×`;
+        if (val !== "x") {
+          chip.onclick = () => { state[side].splice(idx, 1); render(); };
+        }
+        box.appendChild(chip);
+      });
+    });
+
+    document.getElementById("balRevealXBtn").classList.toggle("hidden", !state.algebra);
+    document.getElementById("balNewMysteryBtn").classList.toggle("hidden", !state.algebra);
+    document.getElementById("balRevealXBtn").textContent = state.revealed ? "Amaga x" : "Descobreix x";
+
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    ["left", "right"].forEach(side => {
+      const container = document.getElementById(side === "left" ? "balLeftControls" : "balRightControls");
+      container.innerHTML = "";
+      WEIGHT_VALUES.forEach(w => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = `+${w}`;
+        btn.className = "btn btn-sm tabular";
+        btn.onclick = () => {
+          if (state[side].length >= 12) return;
+          state[side].push(w);
+          render();
+        };
+        container.appendChild(btn);
+      });
+    });
+
+    document.getElementById("balAlgebraMode").addEventListener("change", e => {
+      state.algebra = e.target.checked;
+      if (state.algebra) {
+        setupMysteryEquation();
+      } else {
+        state.left = [5, 3];
+        state.right = [5, 2, 1];
+        state.revealed = false;
+        render();
+      }
+    });
+    document.getElementById("balRevealXBtn").addEventListener("click", () => { state.revealed = !state.revealed; render(); });
+    document.getElementById("balNewMysteryBtn").addEventListener("click", setupMysteryEquation);
+    document.getElementById("balClearBtn").addEventListener("click", () => {
+      state.left = state.algebra ? ["x"] : [];
+      state.right = [];
+      render();
+    });
+
+    render();
+  }
+
+  ML.balanca = { state, panSum, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   Mòdul 5: Geoplà (Geometria i Mesura)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const COLORS = ["#2563eb", "#16a34a", "#dc2626", "#d97706", "#9333ea", "#0d9488"];
+  const GRID = 7;
+  const PAD = 30;
+  const STEP = 50;
+
+  const state = {
+    color: COLORS[0],
+    showGrid: true,
+    draft: [],
+    polygons: [
+      { color: "#2563eb", pts: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 4, y: 3 }, { x: 1, y: 3 }] }
+    ],
+    selectedIdx: 0
+  };
+
+  function area(pts) {
+    if (pts.length < 3) return 0;
+    let sum = 0;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      const b = pts[(i + 1) % pts.length];
+      sum += a.x * b.y - b.x * a.y;
+    }
+    return Math.abs(sum) / 2;
+  }
+
+  function perimeter(pts) {
+    if (pts.length < 2) return 0;
+    let perim = 0;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      const b = pts[(i + 1) % pts.length];
+      perim += Math.hypot(b.x - a.x, b.y - a.y);
+    }
+    return perim;
+  }
+
+  function nameCatalan(n) {
+    const names = {
+      3: "Triangle", 4: "Quadrilàter", 5: "Pentàgon",
+      6: "Hexàgon", 7: "Heptàgon", 8: "Octògon"
+    };
+    return names[n] || `Polígon (${n} costats)`;
+  }
+
+  function closeDraft() {
+    if (state.draft.length < 3) return;
+    state.polygons.push({ color: state.color, pts: state.draft.slice() });
+    state.selectedIdx = state.polygons.length - 1;
+    state.draft = [];
+    render();
+  }
+
+  function render() {
+    document.querySelectorAll("#geoColorPicker button").forEach(b => {
+      b.style.borderColor = b.dataset.color === state.color ? "var(--text)" : "transparent";
+    });
+
+    const svg = document.getElementById("geoSvg");
+    svg.innerHTML = "";
+    const NS = "http://www.w3.org/2000/svg";
+
+    if (state.showGrid) {
+      for (let i = 0; i < GRID; i++) {
+        const pos = PAD + i * STEP;
+        const hLine = document.createElementNS(NS, "line");
+        hLine.setAttribute("x1", PAD);
+        hLine.setAttribute("y1", pos);
+        hLine.setAttribute("x2", PAD + (GRID - 1) * STEP);
+        hLine.setAttribute("y2", pos);
+        hLine.setAttribute("stroke", "var(--border)");
+        hLine.setAttribute("stroke-dasharray", "3 3");
+        svg.appendChild(hLine);
+
+        const vLine = document.createElementNS(NS, "line");
+        vLine.setAttribute("x1", pos);
+        vLine.setAttribute("y1", PAD);
+        vLine.setAttribute("x2", pos);
+        vLine.setAttribute("y2", PAD + (GRID - 1) * STEP);
+        vLine.setAttribute("stroke", "var(--border)");
+        vLine.setAttribute("stroke-dasharray", "3 3");
+        svg.appendChild(vLine);
+      }
+    }
+
+    state.polygons.forEach((poly, idx) => {
+      const ptsStr = poly.pts.map(p => `${PAD + p.x * STEP},${PAD + p.y * STEP}`).join(" ");
+      const el = document.createElementNS(NS, "polygon");
+      el.setAttribute("points", ptsStr);
+      el.setAttribute("fill", poly.color);
+      el.setAttribute("fill-opacity", idx === state.selectedIdx ? "0.28" : "0.14");
+      el.setAttribute("stroke", poly.color);
+      el.setAttribute("stroke-width", idx === state.selectedIdx ? "3.5" : "2");
+      el.setAttribute("stroke-linejoin", "round");
+      el.style.cursor = "pointer";
+      el.addEventListener("click", () => { state.selectedIdx = idx; render(); });
+      svg.appendChild(el);
+    });
+
+    if (state.draft.length > 0) {
+      const ptsStr = state.draft.map(p => `${PAD + p.x * STEP},${PAD + p.y * STEP}`).join(" ");
+      const pl = document.createElementNS(NS, "polyline");
+      pl.setAttribute("points", ptsStr);
+      pl.setAttribute("fill", "none");
+      pl.setAttribute("stroke", state.color);
+      pl.setAttribute("stroke-width", "3");
+      pl.setAttribute("stroke-dasharray", "6 4");
+      svg.appendChild(pl);
+    }
+
+    for (let y = 0; y < GRID; y++) {
+      for (let x = 0; x < GRID; x++) {
+        const cx = PAD + x * STEP;
+        const cy = PAD + y * STEP;
+        const isStart = state.draft.length > 0 && state.draft[0].x === x && state.draft[0].y === y;
+        const inDraft = state.draft.some(p => p.x === x && p.y === y);
+
+        const hit = document.createElementNS(NS, "circle");
+        hit.setAttribute("cx", cx);
+        hit.setAttribute("cy", cy);
+        hit.setAttribute("r", 15);
+        hit.setAttribute("fill", "transparent");
+        hit.style.cursor = "pointer";
+
+        const peg = document.createElementNS(NS, "circle");
+        peg.setAttribute("cx", cx);
+        peg.setAttribute("cy", cy);
+        peg.setAttribute("r", isStart ? 7 : (inDraft ? 5.5 : 4.2));
+        peg.setAttribute("fill", isStart ? state.color : (inDraft ? state.color : "var(--text-muted)"));
+        peg.setAttribute("stroke", isStart ? "var(--surface)" : "none");
+        peg.setAttribute("stroke-width", isStart ? "2" : "0");
+        peg.style.pointerEvents = "none";
+
+        hit.addEventListener("click", () => {
+          if (state.draft.length >= 3 && state.draft[0].x === x && state.draft[0].y === y) {
+            closeDraft();
+            return;
+          }
+          const last = state.draft[state.draft.length - 1];
+          if (last && last.x === x && last.y === y) return;
+          state.draft.push({ x, y });
+          render();
+        });
+
+        svg.appendChild(hit);
+        svg.appendChild(peg);
+      }
+    }
+
+    const activePoly = state.draft.length > 0 ? null : state.polygons[state.selectedIdx];
+    if (state.draft.length > 0) {
+      document.getElementById("geoShapeName").textContent = "Dibuixant...";
+      document.getElementById("geoArea").textContent = "—";
+      document.getElementById("geoPerim").textContent = "—";
+      document.getElementById("geoVerts").textContent = state.draft.length;
+    } else if (activePoly) {
+      const a = area(activePoly.pts);
+      const p = perimeter(activePoly.pts);
+      document.getElementById("geoShapeName").textContent = nameCatalan(activePoly.pts.length);
+      document.getElementById("geoArea").textContent = `${a.toString().replace(".", ",")} u²`;
+      document.getElementById("geoPerim").textContent = `${(Math.round(p * 100) / 100).toString().replace(".", ",")} u`;
+      document.getElementById("geoVerts").textContent = activePoly.pts.length;
+    } else {
+      document.getElementById("geoShapeName").textContent = "Cap figura";
+      document.getElementById("geoArea").textContent = "—";
+      document.getElementById("geoPerim").textContent = "—";
+      document.getElementById("geoVerts").textContent = "0";
+    }
+    document.getElementById("geoPolyCount").textContent = state.polygons.length;
+
+    const list = document.getElementById("geoPolyList");
+    list.innerHTML = "";
+    state.polygons.forEach((poly, idx) => {
+      const chip = document.createElement("div");
+      chip.className = `poly-chip${idx === state.selectedIdx ? " selected" : ""}`;
+      const dot = document.createElement("span");
+      dot.style.cssText = `width:10px;height:10px;border-radius:50%;background:${poly.color};display:inline-block;`;
+      const lbl = document.createElement("span");
+      lbl.textContent = `${nameCatalan(poly.pts.length)} (${area(poly.pts)} u²)`;
+      lbl.onclick = () => { state.selectedIdx = idx; state.draft = []; render(); };
+      const del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "×";
+      del.style.cssText = "border:none;background:none;color:var(--text-muted);font-weight:700;cursor:pointer;padding:0 2px;";
+      del.onclick = e => {
+        e.stopPropagation();
+        state.polygons.splice(idx, 1);
+        state.selectedIdx = Math.max(0, state.polygons.length - 1);
+        render();
+      };
+      chip.append(dot, lbl, del);
+      list.appendChild(chip);
+    });
+
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    const picker = document.getElementById("geoColorPicker");
+    picker.innerHTML = "";
+    COLORS.forEach(c => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.style.backgroundColor = c;
+      btn.className = "color-dot-btn";
+      btn.dataset.color = c;
+      btn.title = "Canvia color de la goma";
+      btn.onclick = () => { state.color = c; render(); };
+      picker.appendChild(btn);
+    });
+
+    document.getElementById("geoShowGrid").addEventListener("change", e => { state.showGrid = e.target.checked; render(); });
+    document.getElementById("geoCloseBtn").addEventListener("click", closeDraft);
+    document.getElementById("geoUndoBtn").addEventListener("click", () => {
+      if (state.draft.length > 0) state.draft.pop();
+      else if (state.polygons.length > 0) {
+        state.polygons.pop();
+        state.selectedIdx = Math.max(0, state.polygons.length - 1);
+      }
+      render();
+    });
+    document.getElementById("geoClearBtn").addEventListener("click", () => {
+      state.draft = [];
+      state.polygons = [];
+      state.selectedIdx = 0;
+      render();
+    });
+    document.getElementById("geoPresetTri").addEventListener("click", () => {
+      state.draft = [];
+      state.polygons.push({ color: state.color, pts: [{ x: 1, y: 5 }, { x: 5, y: 5 }, { x: 3, y: 2 }] });
+      state.selectedIdx = state.polygons.length - 1;
+      render();
+    });
+    document.getElementById("geoPresetRect").addEventListener("click", () => {
+      state.draft = [];
+      state.polygons.push({ color: state.color, pts: [{ x: 1, y: 1 }, { x: 4, y: 1 }, { x: 4, y: 3 }, { x: 1, y: 3 }] });
+      state.selectedIdx = state.polygons.length - 1;
+      render();
+    });
+
+    render();
+  }
+
+  ML.geopla = { state, area, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   Mòdul 6: Rellotge Analògic i Digital (Sistema Català de Quarts)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const state = {
+    minutes: 3 * 60 + 15,
+    showQuarters: true,
+    showMins: true,
+    showDigital: true
+  };
+
+  const CAT_HOURS = ["dotze", "una", "dues", "tres", "quatre", "cinc", "sis", "set", "vuit", "nou", "deu", "onze", "dotze"];
+  function catHourArt(h12) { return h12 === 1 ? "la una" : `les ${CAT_HOURS[h12]}`; }
+  function catDeHour(h12) { return (h12 === 1 || h12 === 11) ? `d'${CAT_HOURS[h12]}` : `de ${CAT_HOURS[h12]}`; }
+  function catMinWord(m) { return m === 1 ? "un minut" : ML.numberToCatalan(m); }
+
+  function toCatalanQuarters(totalMinutes) {
+    const m = ((totalMinutes % 60) + 60) % 60;
+    const h24 = Math.floor((((totalMinutes % 1440) + 1440) % 1440) / 60);
+    const h12 = (h24 % 12) || 12;
+    const nextH12 = (h12 % 12) + 1;
+
+    if (m === 0) return `${catHourArt(h12)} en punt`;
+    if (m <= 7) return `${catHourArt(h12)} i ${catMinWord(m)}`;
+    if (m <= 14) return `un quart menys ${catMinWord(15 - m)} ${catDeHour(nextH12)}`;
+    if (m === 15) return `un quart ${catDeHour(nextH12)}`;
+    if (m <= 22) return `un quart i ${catMinWord(m - 15)} ${catDeHour(nextH12)}`;
+    if (m <= 29) return `dos quarts menys ${catMinWord(30 - m)} ${catDeHour(nextH12)}`;
+    if (m === 30) return `dos quarts ${catDeHour(nextH12)}`;
+    if (m <= 37) return `dos quarts i ${catMinWord(m - 30)} ${catDeHour(nextH12)}`;
+    if (m <= 44) return `tres quarts menys ${catMinWord(45 - m)} ${catDeHour(nextH12)}`;
+    if (m === 45) return `tres quarts ${catDeHour(nextH12)}`;
+    if (m <= 52) return `tres quarts i ${catMinWord(m - 45)} ${catDeHour(nextH12)}`;
+    return `${catHourArt(nextH12)} menys ${catMinWord(60 - m)}`;
+  }
+
+  function toCatalanDigital(totalMinutes) {
+    const m = ((totalMinutes % 60) + 60) % 60;
+    const h24 = Math.floor((((totalMinutes % 1440) + 1440) % 1440) / 60);
+    const h12 = (h24 % 12) || 12;
+    return m === 0 ? `${catHourArt(h12)} en punt` : `${catHourArt(h12)} i ${ML.numberToCatalan(m)}`;
+  }
+
+  function render() {
+    const norm = ((state.minutes % 1440) + 1440) % 1440;
+    state.minutes = norm;
+    const h24 = Math.floor(norm / 60);
+    const m = norm % 60;
+    const cx = 140, cy = 140, R = 110;
+
+    const svg = document.getElementById("clkSvg");
+    svg.innerHTML = "";
+    const NS = "http://www.w3.org/2000/svg";
+
+    const dial = document.createElementNS(NS, "circle");
+    dial.setAttribute("cx", cx);
+    dial.setAttribute("cy", cy);
+    dial.setAttribute("r", R);
+    dial.setAttribute("fill", "var(--surface)");
+    dial.setAttribute("stroke", "var(--border-strong)");
+    dial.setAttribute("stroke-width", "3");
+    svg.appendChild(dial);
+
+    if (state.showQuarters) {
+      [
+        { a1: -90, a2: 0, fill: "#2563eb" },
+        { a1: 0, a2: 90, fill: "#16a34a" },
+        { a1: 90, a2: 180, fill: "#d97706" },
+        { a1: 180, a2: 270, fill: "#dc2626" }
+      ].forEach(w => {
+        const rad1 = (w.a1 * Math.PI) / 180;
+        const rad2 = (w.a2 * Math.PI) / 180;
+        const rW = R - 2;
+        const x1 = cx + rW * Math.cos(rad1);
+        const y1 = cy + rW * Math.sin(rad1);
+        const x2 = cx + rW * Math.cos(rad2);
+        const y2 = cy + rW * Math.sin(rad2);
+        const path = document.createElementNS(NS, "path");
+        path.setAttribute("d", `M ${cx} ${cy} L ${x1} ${y1} A ${rW} ${rW} 0 0 1 ${x2} ${y2} Z`);
+        path.setAttribute("fill", w.fill);
+        path.setAttribute("opacity", "0.10");
+        svg.appendChild(path);
+      });
+    }
+
+    for (let i = 0; i < 60; i++) {
+      const ang = ((i * 6 - 90) * Math.PI) / 180;
+      const isMajor = i % 5 === 0;
+      const r1 = isMajor ? R - 12 : R - 6;
+      const r2 = R - 2;
+      const line = document.createElementNS(NS, "line");
+      line.setAttribute("x1", cx + r1 * Math.cos(ang));
+      line.setAttribute("y1", cy + r1 * Math.sin(ang));
+      line.setAttribute("x2", cx + r2 * Math.cos(ang));
+      line.setAttribute("y2", cy + r2 * Math.sin(ang));
+      line.setAttribute("stroke", isMajor ? "var(--text)" : "var(--text-muted)");
+      line.setAttribute("stroke-width", isMajor ? "2.4" : "1");
+      svg.appendChild(line);
+    }
+
+    for (let h = 1; h <= 12; h++) {
+      const ang = ((h * 30 - 90) * Math.PI) / 180;
+      const t = document.createElementNS(NS, "text");
+      t.setAttribute("x", cx + (R - 27) * Math.cos(ang));
+      t.setAttribute("y", cy + (R - 27) * Math.sin(ang) + 5);
+      t.setAttribute("text-anchor", "middle");
+      t.setAttribute("font-size", "16");
+      t.setAttribute("font-weight", "700");
+      t.setAttribute("fill", "var(--text)");
+      t.textContent = h;
+      svg.appendChild(t);
+
+      if (state.showMins) {
+        const mt = document.createElementNS(NS, "text");
+        mt.setAttribute("x", cx + (R + 15) * Math.cos(ang));
+        mt.setAttribute("y", cy + (R + 15) * Math.sin(ang) + 4);
+        mt.setAttribute("text-anchor", "middle");
+        mt.setAttribute("font-size", "12");
+        mt.setAttribute("font-weight", "600");
+        mt.setAttribute("fill", "var(--text-muted)");
+        mt.textContent = String((h * 5) % 60).padStart(2, "0");
+        svg.appendChild(mt);
+      }
+    }
+
+    const hAngle = (((h24 % 12) + m / 60) * 30 - 90) * (Math.PI / 180);
+    const hLine = document.createElementNS(NS, "line");
+    hLine.setAttribute("x1", cx);
+    hLine.setAttribute("y1", cy);
+    hLine.setAttribute("x2", cx + 56 * Math.cos(hAngle));
+    hLine.setAttribute("y2", cy + 56 * Math.sin(hAngle));
+    hLine.setAttribute("stroke", "#dc2626");
+    hLine.setAttribute("stroke-width", "6");
+    hLine.setAttribute("stroke-linecap", "round");
+    svg.appendChild(hLine);
+
+    const mAngle = (m * 6 - 90) * (Math.PI / 180);
+    const mTipX = cx + 88 * Math.cos(mAngle);
+    const mTipY = cy + 88 * Math.sin(mAngle);
+    const mLine = document.createElementNS(NS, "line");
+    mLine.setAttribute("x1", cx);
+    mLine.setAttribute("y1", cy);
+    mLine.setAttribute("x2", mTipX);
+    mLine.setAttribute("y2", mTipY);
+    mLine.setAttribute("stroke", "#2563eb");
+    mLine.setAttribute("stroke-width", "4");
+    mLine.setAttribute("stroke-linecap", "round");
+    svg.appendChild(mLine);
+
+    const handle = document.createElementNS(NS, "circle");
+    handle.setAttribute("cx", mTipX);
+    handle.setAttribute("cy", mTipY);
+    handle.setAttribute("r", 7);
+    handle.setAttribute("fill", "#2563eb");
+    handle.setAttribute("stroke", "var(--surface)");
+    handle.setAttribute("stroke-width", "2");
+    svg.appendChild(handle);
+
+    const pin = document.createElementNS(NS, "circle");
+    pin.setAttribute("cx", cx);
+    pin.setAttribute("cy", cy);
+    pin.setAttribute("r", 6);
+    pin.setAttribute("fill", "var(--text)");
+    svg.appendChild(pin);
+
+    const box = document.getElementById("clkReadoutBox");
+    box.classList.toggle("masked", !state.showDigital);
+    document.getElementById("clkDigital").textContent = `${String(h24).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+    document.getElementById("clkCatalan").textContent = toCatalanQuarters(norm);
+    document.getElementById("clkDigitalWords").textContent = toCatalanDigital(norm);
+
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    const svgEl = document.getElementById("clkSvg");
+    let dragging = false;
+
+    function updateFromPointer(e) {
+      const rect = svgEl.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 280 - 140;
+      const y = ((e.clientY - rect.top) / rect.height) * 280 - 140;
+      let deg = (Math.atan2(y, x) * 180) / Math.PI + 90;
+      if (deg < 0) deg += 360;
+      const newMin = Math.round(deg / 6) % 60;
+      const oldMin = state.minutes % 60;
+      let hourCarry = 0;
+      if (oldMin > 45 && newMin < 15) hourCarry = 60;
+      else if (oldMin < 15 && newMin > 45) hourCarry = -60;
+      const baseHour = Math.floor(state.minutes / 60) * 60;
+      state.minutes = baseHour + hourCarry + newMin;
+      render();
+    }
+
+    svgEl.addEventListener("pointerdown", e => {
+      dragging = true;
+      svgEl.setPointerCapture(e.pointerId);
+      updateFromPointer(e);
+    });
+    svgEl.addEventListener("pointermove", e => { if (dragging) updateFromPointer(e); });
+    svgEl.addEventListener("pointerup", () => { dragging = false; });
+    svgEl.addEventListener("pointercancel", () => { dragging = false; });
+
+    document.querySelectorAll(".clk-step").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.minutes += Number(btn.dataset.clkDelta);
+        render();
+      });
+    });
+
+    document.getElementById("clkShowQuarters").addEventListener("change", e => { state.showQuarters = e.target.checked; render(); });
+    document.getElementById("clkShowMins").addEventListener("change", e => { state.showMins = e.target.checked; render(); });
+    document.getElementById("clkShowDigital").addEventListener("change", e => { state.showDigital = e.target.checked; render(); });
+    document.getElementById("clkAmPmBtn").addEventListener("click", () => { state.minutes += 720; render(); });
+    document.getElementById("clkNowBtn").addEventListener("click", () => { state.minutes = 12 * 60; render(); });
+    document.getElementById("clkRandomBtn").addEventListener("click", () => {
+      state.minutes = Math.floor(Math.random() * 24) * 60 + Math.floor(Math.random() * 12) * 5;
+      render();
+    });
+
+    render();
+  }
+
+  ML.rellotge = { state, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   Mòdul 7: Caixa d'Euros (Monedes, Bitllets i Mode Botiga)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const COINS = [
+    { cents: 1, label: "1c", bg: "#b45309", border: "#78350f", text: "#ffffff", size: 34 },
+    { cents: 2, label: "2c", bg: "#b45309", border: "#78350f", text: "#ffffff", size: 36 },
+    { cents: 5, label: "5c", bg: "#b45309", border: "#78350f", text: "#ffffff", size: 38 },
+    { cents: 10, label: "10c", bg: "#eab308", border: "#a16207", text: "#422006", size: 38 },
+    { cents: 20, label: "20c", bg: "#eab308", border: "#a16207", text: "#422006", size: 41 },
+    { cents: 50, label: "50c", bg: "#eab308", border: "#a16207", text: "#422006", size: 44 },
+    { cents: 100, label: "1 €", bg: "#e2e8f0", border: "#ca8a04", text: "#0f172a", size: 44, ring: true },
+    { cents: 200, label: "2 €", bg: "#facc15", border: "#94a3b8", text: "#0f172a", size: 48, ring: true }
+  ];
+
+  const BILLS = [
+    { cents: 500, label: "5 €", bg: "#64748b", border: "#334155", text: "#ffffff" },
+    { cents: 1000, label: "10 €", bg: "#dc2626", border: "#991b1b", text: "#ffffff" },
+    { cents: 2000, label: "20 €", bg: "#2563eb", border: "#1e40af", text: "#ffffff" },
+    { cents: 5000, label: "50 €", bg: "#ea580c", border: "#9a3412", text: "#ffffff" }
+  ];
+
+  const SHOP_ITEMS = [
+    { icon: "📚", name: "Llibre d'aventures", cents: 745 },
+    { icon: "✏️", name: "Estoig complet", cents: 480 },
+    { icon: "⚽", name: "Pilota de pati", cents: 1290 },
+    { icon: "🥪", name: "Berenar saludable", cents: 235 },
+    { icon: "🎒", name: "Motxilla escolar", cents: 1850 },
+    { icon: "🎲", name: "Joc de taula", cents: 1525 }
+  ];
+
+  const state = {
+    items: [200, 100, 50],
+    shopMode: false,
+    shopIdx: 0
+  };
+
+  function totalCents() {
+    return state.items.reduce((s, c) => s + c, 0);
+  }
+
+  function formatEuros(cents) {
+    const sign = cents < 0 ? "-" : "";
+    const abs = Math.abs(cents);
+    return `${sign}${Math.floor(abs / 100)},${String(abs % 100).padStart(2, "0")} €`;
+  }
+
+  function makeMoneyButton(cents, onClick, isCounter) {
+    const coin = COINS.find(x => x.cents === cents);
+    const bill = BILLS.find(x => x.cents === cents);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.onclick = onClick;
+    if (coin) {
+      btn.className = `coin-btn${isCounter ? " pop-in" : ""}`;
+      btn.style.width = `${coin.size}px`;
+      btn.style.height = `${coin.size}px`;
+      btn.style.backgroundColor = coin.bg;
+      btn.style.color = coin.text;
+      btn.style.border = `${coin.ring ? 4 : 2}px solid ${coin.border}`;
+      btn.textContent = coin.label;
+    } else if (bill) {
+      btn.className = `bill-btn${isCounter ? " pop-in" : ""}`;
+      btn.style.backgroundColor = bill.bg;
+      btn.style.color = bill.text;
+      btn.style.border = `2px solid ${bill.border}`;
+      btn.textContent = bill.label;
+    }
+    return btn;
+  }
+
+  function render() {
+    const total = totalCents();
+    const e = Math.floor(total / 100);
+    const c = total % 100;
+
+    document.getElementById("eurTotal").textContent = formatEuros(total);
+    document.getElementById("eurBreakdown").textContent = `${e} ${e === 1 ? "euro" : "euros"} i ${c} ${c === 1 ? "cèntim" : "cèntims"}`;
+    document.getElementById("eurCount").textContent = state.items.length;
+
+    const counter = document.getElementById("eurCounter");
+    counter.innerHTML = "";
+    document.getElementById("eurEmptyHint").classList.toggle("hidden", state.items.length > 0);
+
+    state.items.forEach((cents, idx) => {
+      const el = makeMoneyButton(cents, () => {
+        state.items.splice(idx, 1);
+        render();
+      }, true);
+      el.title = "Fes clic per treure del taulell";
+      counter.appendChild(el);
+    });
+
+    const banner = document.getElementById("eurShopBanner");
+    const newBtn = document.getElementById("eurNewItemBtn");
+    banner.classList.toggle("hidden", !state.shopMode);
+    newBtn.classList.toggle("hidden", !state.shopMode);
+
+    if (state.shopMode) {
+      const item = SHOP_ITEMS[state.shopIdx];
+      document.getElementById("eurShopIcon").textContent = item.icon;
+      document.getElementById("eurShopName").textContent = item.name;
+      document.getElementById("eurShopPrice").textContent = formatEuros(item.cents);
+      const diff = total - item.cents;
+      const st = document.getElementById("eurShopStatus");
+      if (diff === 0) {
+        st.textContent = "✅ Pagament exacte!";
+        st.className = "pill pill-success";
+      } else if (diff < 0) {
+        st.textContent = `Falten ${formatEuros(-diff)}`;
+        st.className = "pill";
+      } else {
+        st.textContent = `💰 Canvi a tornar: ${formatEuros(diff)}`;
+        st.className = "pill pill-warning";
+      }
+    }
+
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    const cTray = document.getElementById("eurCoinsTray");
+    cTray.innerHTML = "";
+    COINS.forEach(c => {
+      cTray.appendChild(makeMoneyButton(c.cents, () => { state.items.push(c.cents); render(); }, false));
+    });
+
+    const bTray = document.getElementById("eurBillsTray");
+    bTray.innerHTML = "";
+    BILLS.forEach(b => {
+      bTray.appendChild(makeMoneyButton(b.cents, () => { state.items.push(b.cents); render(); }, false));
+    });
+
+    document.getElementById("eurShopMode").addEventListener("change", e => { state.shopMode = e.target.checked; render(); });
+    document.getElementById("eurNewItemBtn").addEventListener("click", () => {
+      state.shopIdx = (state.shopIdx + 1) % SHOP_ITEMS.length;
+      state.items = [];
+      render();
+    });
+    document.getElementById("eurClearBtn").addEventListener("click", () => { state.items = []; render(); });
+
+    render();
+  }
+
+  ML.euros = { state, totalCents, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   Mòdul 8: Recta Numèrica Interactiva (Càlcul Mental i Salts)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  const RANGES = {
+    "0-20": { label: "0 a 20", min: 0, max: 20, tickStep: 1, labelStep: 2, defaultStart: 4, jumps: [-5, -2, -1, 1, 2, 5, 10] },
+    "0-100": { label: "0 a 100", min: 0, max: 100, tickStep: 5, labelStep: 10, defaultStart: 20, jumps: [-10, -5, -1, 1, 2, 5, 10, 20] },
+    "-10-10": { label: "-10 a 10", min: -10, max: 10, tickStep: 1, labelStep: 2, defaultStart: -3, jumps: [-5, -2, -1, 1, 2, 5] },
+    "0-2": { label: "0 a 2 (decimals)", min: 0, max: 2, tickStep: 0.1, labelStep: 0.5, defaultStart: 0.4, jumps: [-0.5, -0.2, -0.1, 0.1, 0.2, 0.5, 1] }
+  };
+
+  const state = {
+    rangeKey: "0-20",
+    start: 4,
+    jumps: [6, 5]
+  };
+
+  function round(v) { return Math.round(v * 100) / 100; }
+  function fmt(v) { return round(v).toString().replace(".", ","); }
+  function current() { return round(state.start + state.jumps.reduce((s, j) => s + j, 0)); }
+
+  function render() {
+    const cfg = RANGES[state.rangeKey];
+
+    const rBox = document.getElementById("nlRangeBtns");
+    rBox.innerHTML = "";
+    Object.entries(RANGES).forEach(([k, v]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = v.label;
+      b.className = k === state.rangeKey ? "btn btn-sm btn-primary" : "btn btn-sm";
+      b.onclick = () => {
+        state.rangeKey = k;
+        state.start = v.defaultStart;
+        state.jumps = [];
+        render();
+      };
+      rBox.appendChild(b);
+    });
+
+    const jBox = document.getElementById("nlJumpControls");
+    jBox.innerHTML = "";
+    cfg.jumps.forEach(step => {
+      const b = document.createElement("button");
+      b.type = "button";
+      const isPos = step > 0;
+      b.textContent = `${isPos ? "+" : ""}${fmt(step)}`;
+      b.className = `btn btn-sm tabular ${isPos ? "jump-pos" : "jump-neg"}`;
+      b.onclick = () => {
+        const next = round(current() + step);
+        if (next < cfg.min - 1e-6 || next > cfg.max + 1e-6) return;
+        state.jumps.push(step);
+        render();
+      };
+      jBox.appendChild(b);
+    });
+
+    const svg = document.getElementById("nlSvg");
+    svg.innerHTML = "";
+    const NS = "http://www.w3.org/2000/svg";
+    const padL = 36, padR = 604, axisY = 148;
+    const toX = val => padL + ((val - cfg.min) / (cfg.max - cfg.min)) * (padR - padL);
+
+    const axis = document.createElementNS(NS, "line");
+    axis.setAttribute("x1", padL - 12);
+    axis.setAttribute("y1", axisY);
+    axis.setAttribute("x2", padR + 12);
+    axis.setAttribute("y2", axisY);
+    axis.setAttribute("stroke", "var(--text)");
+    axis.setAttribute("stroke-width", "2.5");
+    svg.appendChild(axis);
+
+    const stepsCount = Math.round((cfg.max - cfg.min) / cfg.tickStep);
+    for (let i = 0; i <= stepsCount; i++) {
+      const val = round(cfg.min + i * cfg.tickStep);
+      const x = toX(val);
+      const isZero = Math.abs(val) < 1e-6;
+      const isMajor = Math.abs((val - cfg.min) / cfg.labelStep - Math.round((val - cfg.min) / cfg.labelStep)) < 1e-4;
+
+      const tick = document.createElementNS(NS, "line");
+      tick.setAttribute("x1", x);
+      tick.setAttribute("y1", axisY - (isMajor ? 9 : 5));
+      tick.setAttribute("x2", x);
+      tick.setAttribute("y2", axisY + (isMajor ? 9 : 5));
+      tick.setAttribute("stroke", isZero ? "var(--primary)" : "var(--text)");
+      tick.setAttribute("stroke-width", isZero ? "3" : (isMajor ? "2" : "1"));
+      svg.appendChild(tick);
+
+      if (isMajor) {
+        const lbl = document.createElementNS(NS, "text");
+        lbl.setAttribute("x", x);
+        lbl.setAttribute("y", axisY + 26);
+        lbl.setAttribute("text-anchor", "middle");
+        lbl.setAttribute("font-size", "12");
+        lbl.setAttribute("font-weight", isZero ? "700" : "600");
+        lbl.setAttribute("fill", isZero ? "var(--primary)" : "var(--text-muted)");
+        lbl.textContent = fmt(val);
+        svg.appendChild(lbl);
+      }
+
+      const hit = document.createElementNS(NS, "rect");
+      hit.setAttribute("x", x - 9);
+      hit.setAttribute("y", axisY - 12);
+      hit.setAttribute("width", 18);
+      hit.setAttribute("height", 44);
+      hit.setAttribute("fill", "transparent");
+      hit.style.cursor = "pointer";
+      hit.addEventListener("click", () => {
+        state.start = val;
+        state.jumps = [];
+        render();
+      });
+      svg.appendChild(hit);
+    }
+
+    let cursor = state.start;
+    state.jumps.forEach((step, idx) => {
+      const next = round(cursor + step);
+      const x1 = toX(cursor);
+      const x2 = toX(next);
+      const midX = (x1 + x2) / 2;
+      const span = Math.abs(x2 - x1);
+      const arcHeight = Math.min(92, Math.max(30, span * 0.42 + (idx % 2) * 14));
+      const ctrlY = axisY - arcHeight;
+      const color = step > 0 ? "#2563eb" : "#d97706";
+
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", `M ${x1} ${axisY - 6} Q ${midX} ${ctrlY} ${x2} ${axisY - 6}`);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", color);
+      path.setAttribute("stroke-width", "2.6");
+      svg.appendChild(path);
+
+      const dot = document.createElementNS(NS, "circle");
+      dot.setAttribute("cx", x2);
+      dot.setAttribute("cy", axisY);
+      dot.setAttribute("r", 4.5);
+      dot.setAttribute("fill", color);
+      svg.appendChild(dot);
+
+      const jLbl = document.createElementNS(NS, "text");
+      jLbl.setAttribute("x", midX);
+      jLbl.setAttribute("y", Math.max(16, (axisY + ctrlY) / 2 - 4));
+      jLbl.setAttribute("text-anchor", "middle");
+      jLbl.setAttribute("font-size", "12");
+      jLbl.setAttribute("font-weight", "700");
+      jLbl.setAttribute("fill", color);
+      jLbl.textContent = `${step > 0 ? "+" : ""}${fmt(step)}`;
+      svg.appendChild(jLbl);
+
+      cursor = next;
+    });
+
+    const sDot = document.createElementNS(NS, "circle");
+    sDot.setAttribute("cx", toX(state.start));
+    sDot.setAttribute("cy", axisY);
+    sDot.setAttribute("r", 6.5);
+    sDot.setAttribute("fill", "#16a34a");
+    sDot.setAttribute("stroke", "var(--surface)");
+    sDot.setAttribute("stroke-width", "2");
+    svg.appendChild(sDot);
+
+    const endVal = current();
+    const eDot = document.createElementNS(NS, "circle");
+    eDot.setAttribute("cx", toX(endVal));
+    eDot.setAttribute("cy", axisY);
+    eDot.setAttribute("r", 7.5);
+    eDot.setAttribute("fill", "var(--primary)");
+    eDot.setAttribute("stroke", "var(--surface)");
+    eDot.setAttribute("stroke-width", "2");
+    svg.appendChild(eDot);
+
+    const eqParts = [fmt(state.start)];
+    state.jumps.forEach(j => eqParts.push(j > 0 ? `+ ${fmt(j)}` : `− ${fmt(Math.abs(j))}`));
+    document.getElementById("nlEquation").textContent = state.jumps.length > 0
+      ? `${eqParts.join(" ")} = ${fmt(endVal)}`
+      : `${fmt(state.start)} (afegeix salts)`;
+    document.getElementById("nlCurrentVal").textContent = fmt(endVal);
+
+    ML.evaluateChallenge();
+  }
+
+  function init() {
+    document.getElementById("nlUndoBtn").addEventListener("click", () => { state.jumps.pop(); render(); });
+    document.getElementById("nlClearBtn").addEventListener("click", () => {
+      state.jumps = [];
+      state.start = RANGES[state.rangeKey].defaultStart;
+      render();
+    });
+    render();
+  }
+
+  ML.recta = { state, current, init, render };
+})(window.MatesLab);
+
+
+/* ==========================================================================
+   MatesLab — Controlador principal (pestanyes, tema clar/fosc, guia i reptes)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  ML.activeTab = "reglets";
+  ML.challengeMode = false;
+  ML.activeChallengeIdx = {
+    reglets: 0, base10: 0, fraccions: 0, balanca: 0,
+    geopla: 0, rellotge: 0, euros: 0, recta: 0
+  };
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    try { localStorage.setItem("mateslab-theme", theme); } catch (_) {}
+    const btn = document.getElementById("themeToggleBtn");
+    if (btn) {
+      btn.innerHTML = theme === "dark"
+        ? '<span aria-hidden="true">☀️</span><span>Mode clar</span>'
+        : '<span aria-hidden="true">🌙</span><span>Mode fosc</span>';
+    }
+  }
+
+  function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem("mateslab-theme"); } catch (_) {}
+    if (saved === "light" || saved === "dark") {
+      applyTheme(saved);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      applyTheme("dark");
+    } else {
+      applyTheme("light");
+    }
+  }
+
+  ML.renderGuide = function () {
+    const g = ML.GUIDES[ML.activeTab];
+    if (!g) return;
+    document.getElementById("guideTitle").textContent = g.title;
+    document.getElementById("guideCycles").textContent = g.cycles;
+    document.getElementById("guideObjectives").textContent = g.objectives;
+    document.getElementById("guideMisconception").textContent = g.misconception;
+    document.getElementById("guideDUA").textContent = g.dua;
+    document.getElementById("guideQuestions").innerHTML = g.questions.map(q => `<li>${q}</li>`).join("");
+  };
+
+  ML.evaluateChallenge = function () {
+    if (!ML.challengeMode) return;
+    const list = ML.CHALLENGES[ML.activeTab];
+    if (!list) return;
+    const ch = list[ML.activeChallengeIdx[ML.activeTab] || 0];
+    const ok = ch.check();
+    const badge = document.getElementById("challengeStatus");
+    if (ok) {
+      badge.textContent = "✅ Repte aconseguit!";
+      badge.className = "pill pill-success";
+    } else {
+      badge.textContent = "⏳ En curs...";
+      badge.className = "pill";
+    }
+  };
+
+  ML.renderChallenges = function () {
+    const panel = document.getElementById("challengePanel");
+    panel.classList.toggle("hidden", !ML.challengeMode);
+    if (!ML.challengeMode) return;
+
+    const list = ML.CHALLENGES[ML.activeTab];
+    const idx = ML.activeChallengeIdx[ML.activeTab] || 0;
+    const ch = list[idx];
+
+    const sel = document.getElementById("challengeSelector");
+    sel.innerHTML = "";
+    list.forEach((item, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = item.label;
+      b.className = i === idx ? "btn btn-sm btn-primary" : "btn btn-sm";
+      b.onclick = () => {
+        ML.activeChallengeIdx[ML.activeTab] = i;
+        ML.renderChallenges();
+      };
+      sel.appendChild(b);
+    });
+
+    document.getElementById("challengePrompt").textContent = ch.prompt;
+    document.getElementById("challengeHint").textContent = "Pista: " + ch.hint;
+    ML.evaluateChallenge();
+  };
+
+  ML.setTab = function (tab) {
+    ML.activeTab = tab;
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+    const target = document.getElementById(`panel-${tab}`);
+    if (target) target.classList.remove("hidden");
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      const active = btn.dataset.tab === tab;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+
+    if (history.replaceState) {
+      history.replaceState(null, "", `#${tab}`);
+    }
+
+    ML.renderGuide();
+    ML.renderChallenges();
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initTheme();
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => ML.setTab(btn.dataset.tab));
+    });
+
+    document.getElementById("toggleGuideBtn").addEventListener("click", () => {
+      const sidebar = document.getElementById("guideSidebar");
+      const layout = document.getElementById("mainGrid");
+      const hidden = sidebar.classList.toggle("hidden");
+      layout.classList.toggle("guide-hidden", hidden);
+      document.getElementById("toggleGuideLabel").textContent = hidden ? "Mostra guia docent" : "Amaga guia docent";
+    });
+
+    document.getElementById("toggleChallengeBtn").addEventListener("click", () => {
+      ML.challengeMode = !ML.challengeMode;
+      ML.renderChallenges();
+    });
+
+    document.getElementById("closeChallengeBtn").addEventListener("click", () => {
+      ML.challengeMode = false;
+      ML.renderChallenges();
+    });
+
+    // Initialize all 8 manipulative modules
+    ML.reglets.init();
+    ML.base10.init();
+    ML.fraccions.init();
+    ML.balanca.init();
+    ML.geopla.init();
+    ML.rellotge.init();
+    ML.euros.init();
+    ML.recta.init();
+
+    // Respect URL hash if someone shares a direct link (e.g. #rellotge or #fraccions)
+    const hashTab = (window.location.hash || "").replace("#", "");
+    const validTabs = Object.keys(ML.GUIDES);
+    ML.setTab(validTabs.includes(hashTab) ? hashTab : "reglets");
+  });
+})(window.MatesLab);
+
+  </script>
+</body>
+</html>
