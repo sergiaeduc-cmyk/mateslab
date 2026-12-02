@@ -2197,11 +2197,11 @@ html, body {
 
       <div id="filterBar" class="filter-bar" aria-label="Filtres curriculars">
         <div class="filter-group">
-          <span class="filter-label">Cicle:</span>
+          <span class="filter-label">Cicle / Edat:</span>
           <button type="button" class="filter-chip filter-cycle-btn active" data-cycle="all">Tots</button>
-          <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CI">CI (1r–2n)</button>
-          <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CM">CM (3r–4t)</button>
-          <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CS">CS (5è–6è)</button>
+          <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CI">CI · 6–8 anys</button>
+          <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CM">CM · 8–10 anys</button>
+          <button type="button" class="filter-chip filter-cycle-btn" data-cycle="CS">CS · 10–12 anys</button>
         </div>
         <div class="filter-group">
           <span class="filter-label">Sentit:</span>
@@ -2229,6 +2229,7 @@ html, body {
       <div class="activity-summary-row">
         <div class="toolbar-group" style="flex:1;min-width:220px;">
           <span id="taskStarBadge" class="pill" style="background:var(--primary);color:var(--primary-fg);border-color:var(--primary);">★</span>
+          <span id="taskCycleBadge" class="pill" title="Cicle i franja d'edat activa">CM · 8–10</span>
           <p id="challengePrompt" class="activity-prompt-inline"></p>
         </div>
         <div class="toolbar-group">
@@ -2244,7 +2245,12 @@ html, body {
         <div class="challenge-top">
           <div class="toolbar-group">
             <strong id="taskTitle" class="small">Els murs del 10</strong>
-            <span id="taskCycle" class="pill">CI · CM</span>
+            <span id="taskCycle" class="pill hidden">CI · CM</span>
+            <div class="segmented" role="group" aria-label="Adapta l'activitat a l'edat">
+              <button type="button" class="task-cycle-btn" data-task-cycle="CI">CI (6–8)</button>
+              <button type="button" class="task-cycle-btn active" data-task-cycle="CM">CM (8–10)</button>
+              <button type="button" class="task-cycle-btn" data-task-cycle="CS">CS (10–12)</button>
+            </div>
           </div>
           <div id="challengeSelector" class="lthc-tiers"></div>
         </div>
@@ -3069,7 +3075,14 @@ html, body {
             <div id="guideTalkMoves" class="stack" style="gap:6px;margin-top:6px;"></div>
           </div>
           <div class="guide-block">
-            <h3>❓ Banc de bones preguntes per moment</h3>
+            <div class="row-between" style="margin-bottom:6px;">
+              <h3 style="margin:0;">❓ Banc de bones preguntes per edat i moment</h3>
+              <div class="segmented" role="group" aria-label="Edat de les preguntes">
+                <button type="button" class="q-cycle-btn" data-qcycle="CI">CI (6–8)</button>
+                <button type="button" class="q-cycle-btn active" data-qcycle="CM">CM (8–10)</button>
+                <button type="button" class="q-cycle-btn" data-qcycle="CS">CS (10–12)</button>
+              </div>
+            </div>
             <div id="guideQuestionCats" class="q-cat-tabs">
               <button type="button" class="filter-chip q-cat-btn active" data-qcat="llancament">Llançament</button>
               <button type="button" class="filter-chip q-cat-btn" data-qcat="desbloqueig">Desbloqueig</button>
@@ -3160,11 +3173,11 @@ html, body {
             <select id="genMaterialSel" class="gen-select"></select>
           </div>
           <div class="gen-field">
-            <label for="genCycleSel">Etapa / Cicle</label>
+            <label for="genCycleSel">Etapa / Cicle i edat</label>
             <select id="genCycleSel" class="gen-select">
-              <option value="CI">Cicle Inicial (1r–2n)</option>
-              <option value="CM" selected>Cicle Mitjà (3r–4t)</option>
-              <option value="CS">Cicle Superior (5è–6è)</option>
+              <option value="CI">Cicle Inicial (1r–2n · 6–8 anys)</option>
+              <option value="CM" selected>Cicle Mitjà (3r–4t · 8–10 anys)</option>
+              <option value="CS">Cicle Superior (5è–6è · 10–12 anys)</option>
             </select>
           </div>
           <div class="gen-field">
@@ -4489,8 +4502,8 @@ window.MatesLab = window.MatesLab || {};
 
 /* === js/generator.js === */
 /* ==========================================================================
-   MatesLab — Generador d'Activitats Riques i Guia de Conversa Matemàtica
-   (Enfocament Programa Florence + NRICH Maths + Moviments de Conversa)
+   MatesLab — Generador d'Activitats Riques per Edat i Guia de Conversa
+   (Programa Florence + NRICH Maths · Enfocat a CI 6–8, CM 8–10 i CS 10–12)
    ========================================================================== */
 
 window.MatesLab = window.MatesLab || {};
@@ -4500,8 +4513,14 @@ window.MatesLab = window.MatesLab || {};
 
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
+  ML.CYCLE_META = {
+    CI: { short: "CI", label: "Cicle Inicial (1r–2n · 6–8 anys)", age: "6–8 anys" },
+    CM: { short: "CM", label: "Cicle Mitjà (3r–4t · 8–10 anys)", age: "8–10 anys" },
+    CS: { short: "CS", label: "Cicle Superior (5è–6è · 10–12 anys)", age: "10–12 anys" }
+  };
+
   /* ========================================================================
-     BANC DE MOVIMENTS DE CONVERSA I BONES PREGUNTES PER AL PROFESSORAT
+     BANC DE MOVIMENTS DE CONVERSA I BONES PREGUNTES ADAPTADES PER EDAT
      ======================================================================== */
   ML.TALK_MOVES = [
     {
@@ -4510,506 +4529,1489 @@ window.MatesLab = window.MatesLab || {};
     },
     {
       name: "2. Reformular (Revoicing)",
-      tip: "«Aleshores, el que estàs dient és que…? Ho he entès bé?» — Clarifica una idea i dona rigor al vocabulari."
+      tip: "«Aleshores, el que estàs dient és que…? Ho he entès bé?» — Clarifica una idea i hi posa vocabulari matemàtic precís."
     },
     {
       name: "3. Repetir amb paraules pròpies",
-      tip: "«Algú podria explicar amb les seves paraules l'estratègia que acaba de fer la Laia?» — Activa l'escolta activa."
+      tip: "«Algú podria explicar amb les seves paraules què acaba de fer la Laia?» — Activa l'escolta activa entre iguals."
     },
     {
       name: "4. Raonar sobre la idea d'un company",
-      tip: "«Esteu d'acord o en desacord amb aquesta hipòtesi? Per què?» — Desplaça l'autoritat del docent cap als arguments matemàtics."
+      tip: "«Hi esteu d'acord o en desacord? Per què?» — Desplaça l'autoritat del docent cap als arguments matemàtics."
     },
     {
       name: "5. Afegir i connectar",
-      tip: "«Algú ho ha fet d'una manera diferent que també arribi al mateix resultat? En què s'assemblen totes dues?»"
+      tip: "«Algú ho ha fet d'una manera diferent que també funcioni? En què s'assemblen totes dues?»"
     }
   ];
 
-  ML.GOOD_QUESTIONS = {
-    llancament: [
-      "Què observeu abans de tocar res? Què creieu que passarà?",
-      "Com podríem començar a provar un cas senzill per entendre el problema?",
-      "Quina informació tenim i què és exactament el que volem esbrinar?"
-    ],
-    desbloqueig: [
-      "Què has provat fins ara i què n'has après, encara que no hagi funcionat?",
-      "I si provéssim primer amb un número més petit o menys peces?",
-      "Com podries dibuixar o representar això amb el manipulatiu per veure-ho més clar?"
-    ],
-    conjectures: [
-      "Notes algun patró o regularitat entre les solucions que has guardat?",
-      "Això que has descobert, passarà SEMPRE, DE VEGADES o MAI?",
-      "Si canviem una sola peça o un sol número, què predius que canviarà?"
-    ],
-    justificacio: [
-      "Com podries convèncer un company que dubta de la teva resposta?",
-      "Com podem estar segurs que hem trobat TOTES les solucions possibles i no ens en deixem cap?",
-      "Per què funciona aquesta estratègia? Funciona per sort o hi ha una raó matemàtica?"
-    ],
-    extensio: [
-      "I si ara canviéssim una regla del problema (més peces, un altre rang, una altra forma)?",
-      "Quina pregunta nova d'investigació podries inventar tu per a la resta de la classe?",
-      "On més hem vist una idea matemàtica semblant a aquesta (connexions)?"
-    ]
+  ML.GOOD_QUESTIONS_BY_CYCLE = {
+    CI: {
+      llancament: [
+        "Què veus aquí abans de tocar res? Què creus que passarà si ho provem?",
+        "Com podem començar fent un exemple petitó amb les peces?",
+        "Quantes peces o punts et sembla que hi ha a cop d'ull?"
+      ],
+      desbloqueig: [
+        "Què has provat fins ara? Ens ho ensenyes movent les peces al tauler?",
+        "I si comencem per un número més petit o menys peces?",
+        "Pots comptar-ho fent grupets en lloc d'anar d'un en un?"
+      ],
+      conjectures: [
+        "Què passa cada vegada que hi afegim una peça més (o la canviem de lloc)?",
+        "Creus que això passarà SEMPRE o només aquesta vegada? Ho comprovem?",
+        "Has vist algun truc que es repeteix?"
+      ],
+      justificacio: [
+        "Com li explicaries a un company com has sabut que era aquest resultat?",
+        "Com podem comprovar amb les peces que totes dues maneres valen el mateix?",
+        "Estàs segur que no ens en deixem cap? Com les podem ordenar per veure-ho?"
+      ],
+      extensio: [
+        "I si ara provem de fer-ho d'una manera ben diferent amb altres peces?",
+        "Et ve de gust inventar un repte semblant per a la teva parella?",
+        "On més has vist una cosa així a la vida real (a casa, al pati, a la botiga)?"
+      ]
+    },
+    CM: {
+      llancament: [
+        "Què observeu abans de manipular? Quina primera estimació o hipòtesi feu?",
+        "Com podríem organitzar un primer intent senzill per entendre el repte?",
+        "Quines dades tenim i què és exactament el que volem descobrir?"
+      ],
+      desbloqueig: [
+        "Què has provat fins ara i què n'has descobert, encara que no fos el resultat final?",
+        "I si simplifiquem el problema amb números més petits per veure el patró?",
+        "Com t'ajuda el dibuix o el manipulatiu a veure per què no encaixa encara?"
+      ],
+      conjectures: [
+        "Notes alguna regularitat entre les solucions que has guardat?",
+        "Això que has observat passa SEMPRE, DE VEGADES o MAI? Busca un exemple que ho posi a prova.",
+        "Si canviem una sola peça o condició, què predius que passarà?"
+      ],
+      justificacio: [
+        "Com podries convèncer un company que dubta de la teva estratègia?",
+        "Com podem ordenar les troballes per estar segurs que no n'hi falta cap?",
+        "Per què funciona aquest truc? Funciona per casualitat o hi ha una raó matemàtica?"
+      ],
+      extensio: [
+        "Quina estratègia seria la més ràpida si els nombres fossin el doble de grans?",
+        "I si ara canviem una regla del repte, continua funcionant el teu mètode?",
+        "Quina pregunta nova d'investigació podries proposar a la classe?"
+      ]
+    },
+    CS: {
+      llancament: [
+        "Quina conjectura inicial formuleu abans d'experimentar i en què la fonamenteu?",
+        "Quins casos extremals o senzills ens convé explorar primer per detectar l'estructura?",
+        "Quines variables intervenen en aquesta situació i quines es mantenen invariants?"
+      ],
+      desbloqueig: [
+        "Quina informació útil t'ha donat aquest intent fallit per descartar casos?",
+        "Com podries fer una taula o llista sistemàtica per no perdre el fil de les proves?",
+        "Pots traduir el que veus al manipulatiu a una fracció, percentatge o expressió?"
+      ],
+      conjectures: [
+        "Pots expressar la regularitat que has trobat com una regla general vàlida per a qualsevol cas?",
+        "Pots construir un CONTRAEXEMPLE que tombi aquesta afirmació?",
+        "Com es comportaria aquest model si féssim 10 vegades més proves o augmentéssim la mida a n?"
+      ],
+      justificacio: [
+        "Un exemple favorable no demostra un «sempre»: quin argument general ho garanteix?",
+        "Com demostres matemàticament que has trobat el conjunt complet de solucions?",
+        "Com es relacionen les dades experimentals obtingudes amb el model teòric esperat?"
+      ],
+      extensio: [
+        "Com generalitzaries el resultat per a un cas qualsevol de mida n?",
+        "Quina connexió hi ha entre aquesta activitat i altres sentits (fraccions, àlgebra, geometria)?",
+        "Quina nova restricció faria que el problema tingués una única solució o cap solució?"
+      ]
+    }
   };
 
+  // Backward-compatible default bank
+  ML.GOOD_QUESTIONS = ML.GOOD_QUESTIONS_BY_CYCLE.CM;
+
   /* ========================================================================
-     GENERADOR PARAMÈTRIC D'ACTIVITATS RIQUES (15 Materials × 3 Cicles × 4 Formats)
+     ARQUETIPS FLORENCE / NRICH AMB GUIA DE CONVERSA ADAPTADA PER CICLE
      ======================================================================== */
   const ARCHETYPES = {
     lthc: {
       name: "Investigació oberta (Llindar baix, sostre alt)",
-      convLaunch: "Demana a tothom que busqui una primera solució ràpida (llindar baix) abans de buscar-ne de noves.",
-      convExplore: "Quan algú trobi una solució, evita dir «Molt bé, ja has acabat!»; pregunta: «En pots trobar una altra de ben diferent?»",
-      convShare: "Ordena les solucions trobades al tauler i pregunta com podem saber si ja les tenim totes."
+      conv: {
+        CI: {
+          launch: "Mostra un primer exemple entre tots al tauler i anima tothom a construir-ne un de propi sense por d'equivocar-se.",
+          explore: "Quan un infant trobi una solució, celebra-la i convida'l: «I ara en podem fer una altra d'un color o forma diferent?».",
+          share: "Poseu 2 o 3 solucions de costat a la pissarra i demaneu als autors que expliquin amb les mans com ho han fet."
+        },
+        CM: {
+          launch: "Demana a tothom que trobi una primera solució ràpida (llindar baix) abans de buscar patrons o noves solucions.",
+          explore: "Evita dir «Molt bé, ja has acabat!»; pregunta: «Quantes maneres diferents creus que hi ha? Com les pots ordenar?».",
+          share: "Ordeneu les solucions trobades al tauler i debatiu com podem saber si ja les tenim totes."
+        },
+        CS: {
+          launch: "Planteja el repte amb una pregunta oberta i dona 2 minuts d'exploració silenciosa perquè cadascú formuli una primera hipòtesi.",
+          explore: "Convida les parelles a registrar sistemàticament les troballes i cercar una regla general o justificació.",
+          share: "Contrasta estratègies eficients i busca generalitzacions: «Què passaria si ampliéssim el cas a n?»."
+        }
+      }
     },
     sameDiff: {
       name: "«Què és igual i què és diferent?» (Comparació)",
-      convLaunch: "Mostra dues construccions (o demana que en facin dues) i dona 1 minut en silenci per observar semblances i diferències.",
-      convExplore: "Recull tant observacions superficials (color, mida) com propietats matemàtiques (valor, àrea, simetria, probabilitat).",
-      convShare: "Destaca les invariants: què s'ha conservat igual malgrat els canvis?"
+      conv: {
+        CI: {
+          launch: "Mostra dues construccions clares al tauler i dona mig minut per mirar-les bé en silenci.",
+          explore: "Valora primer les observacions visuals (color, llargada, quantitat) i ajuda'ls a fixar-se en el valor total.",
+          share: "Resumiu entre tots: «Encara que semblin diferents per fora, què tenen exactament igual?»."
+        },
+        CM: {
+          launch: "Demana que construeixin dues representacions i les capturin a «Posa en comú» per comparar-les costat per costat.",
+          explore: "Distingiu propietats superficials (ordre, color) de propietats matemàtiques (valor, àrea, perímetre, equivalència).",
+          share: "Destaqueu les invariants: què s'ha conservat igual malgrat els canvis i quina estratègia és més pràctica?"
+        },
+        CS: {
+          launch: "Presenta dues representacions o models contrastats i demana que n'anotin semblances i diferències estructurals.",
+          explore: "Fomenta el llenguatge precís (equivalència, invariant, proporcionalitat, distribució) per descriure les diferències.",
+          share: "Connecteu les dues mirades: quin avantatge analític aporta cadascuna i en quins problemes convé més?"
+        }
+      }
     },
     alwaysNever: {
       name: "«Sempre, de vegades o mai?» (Conjectures)",
-      convLaunch: "Llegeix l'afirmació i demana votació inicial a «Abans pensava» abans de manipular.",
-      convExplore: "Pels casos «de vegades», demana UN exemple on sigui cert i UN contraexemple on falli!",
-      convShare: "Debat col·lectiu: un sol contraexemple n'hi ha prou per tombar un «sempre», però un exemple no basta per demostrar-lo!"
+      conv: {
+        CI: {
+          launch: "Llegeix la frase com un misteri i feu votació ràpida amb el polze (amunt = sempre, al mig = de vegades, avall = mai).",
+          explore: "Convida'ls a provar-ho amb les peces: «Trobes algun exemple on passi? I algun on NO passi?».",
+          share: "Torneu a votar al final! Pregunta qui ha canviat d'opinió i per què («Abans pensava… Ara penso…»)."
+        },
+        CM: {
+          launch: "Llegeix l'afirmació i demana que anotin la seva idea inicial a «Abans pensava» abans de tocar el manipulatiu.",
+          explore: "Si creuen que és «de vegades», demana'ls UN exemple cert i UN contraexemple on falli.",
+          share: "Reflexioneu plegats: n'hi ha prou amb un sol contraexemple per descartar un «sempre»!"
+        },
+        CS: {
+          launch: "Demana posició argumentada inicial abans d'obrir el tauler: cal diferenciar intuïció de demostració.",
+          explore: "Exigeix casos frontera (zero, decimals, nombres negatius, mostres petites/grans) per posar a prova la conjectura.",
+          share: "Tancament formal: si és «sempre», cal un argument general (no només exemples); si és «de vegades», preciseu en quines condicions exactes es compleix."
+        }
+      }
     },
     pairGame: {
       name: "Repte / Joc en parelles (Estratègia)",
-      convLaunch: "Feu una ronda ràpida docent vs. classe perquè tothom entengui les regles sense llegir instruccions llargues.",
-      convExplore: "Anima les parelles a explicar en veu alta per què trien cada jugada i si descobreixen alguna estratègia guanyadora.",
-      convShare: "Comparteix tàctiques: «Aquest joc depèn només de la sort o hi ha una estratègia matemàtica per guanyar més sovint?»"
+      conv: {
+        CI: {
+          launch: "Feu una ronda ràpida mestre/a contra la classe perquè tothom entengui el joc jugant i sense llegir regles llargues.",
+          explore: "Passeja per les parelles escoltant com compten en veu alta i ajudant-los a respectar torns i comprovar resultats.",
+          share: "Pregunta en rotllana: «Què us ha ajudat a encertar-ho? Quina jugada us ha agradat més?»."
+        },
+        CM: {
+          launch: "Exemplifica una partida breu a la pissarra i demana que cada parella expliqui en veu alta el perquè de cada jugada.",
+          explore: "Anima'ls a detectar trucs: «Això que has fet ara ha estat per sort o ho havies planejat?».",
+          share: "Compartiu tàctiques guanyadores i analitzeu si el joc és just per a tots dos jugadors."
+        },
+        CS: {
+          launch: "Presenta el repte com un problema d'estratègia òptima o equitat matemàtica i feu una partida de prova.",
+          explore: "Demana a les parelles que registrin jugades i calculin si hi ha avantatge per a un jugador o una estratègia infal·lible.",
+          share: "Institucionalitzeu l'estratègia guanyadora o les condicions matemàtiques (ex. 50% vs 50%) que fan just el joc."
+        }
+      }
     }
   };
 
-  function generateActivity(materialId, cycle, archetypeKey) {
-    const g = ML.GUIDES[materialId];
-    const arch = ARCHETYPES[archetypeKey] || ARCHETYPES.lthc;
+  /* ========================================================================
+     15 MATERIALS × 3 CICLES (CI 6–8, CM 8–10, CS 10–12) × 4 ARQUETIPS
+     ======================================================================== */
+  function buildMaterialTemplates(cycle) {
+    const nCI = pick([6, 7, 8, 10]);
+    const nCM = pick([12, 14, 15, 16]);
+    const nCS = pick([18, 20, 24]);
 
-    // Parametric concrete numbers tailored by cycle
-    const nSmall = cycle === "CI" ? pick([6, 8, 9, 10]) : cycle === "CM" ? pick([12, 14, 15, 16]) : pick([18, 20, 24]);
-    const b10Num = cycle === "CI" ? pick([45, 62, 84, 115]) : cycle === "CM" ? pick([130, 145, 210, 240]) : pick([305, 420, 512]);
-    const areaTarget = cycle === "CI" ? pick([4, 6]) : cycle === "CM" ? pick([6, 8, 9]) : pick([8, 10, 12]);
-    const euroTarget = cycle === "CI" ? pick(["2,50 €", "3,20 €", "4,50 €"]) : cycle === "CM" ? pick(["6,40 €", "7,85 €", "9,35 €"]) : pick(["14,65 €", "18,90 €", "23,45 €"]);
-    const clockTarget = cycle === "CI" ? pick(["dos quarts de quatre", "un quart de set", "tres quarts de nou"]) : pick(["un quart i cinc de sis", "dos quarts menys cinc d'onze", "tres quarts i cinc de tres"]);
-    const fracTarget = cycle === "CI" ? "1/2" : cycle === "CM" ? pick(["1/2", "3/4", "2/3"]) : pick(["3/4", "5/6", "7/8"]);
+    const b10CI = pick([24, 36, 45, 52]);
+    const b10CM = pick([125, 140, 215, 234]);
+    const b10CS = pick([306, 420, 512, 608]);
 
-    const TEMPLATES = {
+    const euroCI = pick(["3,00 €", "4,50 €", "5,00 €"]);
+    const euroCM = pick(["6,75 €", "7,40 €", "8,65 €"]);
+    const euroCS = pick(["14,85 €", "18,35 €", "23,60 €"]);
+
+    const clkCI = pick(["les tres en punt (03:00)", "dos quarts de cinc (04:30)", "un quart de set (06:15)"]);
+    const clkCM = pick(["un quart de quatre (03:15)", "tres quarts de nou (08:45)", "dos quarts i cinc de sis (05:35)"]);
+    const clkCS = pick(["tres quarts menys cinc d'onze (10:40)", "un quart i set de dues (01:22)", "dos quarts menys quatre de vuit (07:26)"]);
+
+    const areaCM = pick([6, 8, 9]);
+    const areaCS = pick([8, 10, 12]);
+
+    const fracCM = pick(["1/2", "3/4", "2/3"]);
+    const fracCS = pick(["3/4", "5/6", "7/8"]);
+
+    return {
+      /* ---------------- 1. REGLETS DE CUISENAIRE ---------------- */
       reglets: {
-        lthc: {
-          title: `Murs i trens del ${nSmall}`,
-          entry: `Construeix una fila de reglets que sumi exactament ${nSmall}.`,
-          investigate: `Troba almenys 4 combinacions diferents que sumin ${nSmall} (prova amb 2, 3 o més reglets) i guarda-les.`,
-          extend: `Quants trens d'UN SOL COLOR (tots els reglets iguals) pots fer per a ${nSmall}? Quina relació té això amb els divisors de ${nSmall}?`
+        CI: {
+          lthc: {
+            title: `Les parelles amigues del ${nCI}`,
+            entry: `Agafa el reglet del ${nCI} i posa-hi a sota 2 reglets que junts facin exactament la mateixa llargada.`,
+            investigate: `Troba almenys 3 parelles diferents que sumin ${nCI} (com un mur de colors!) i guarda cada troballa.`,
+            extend: `Ara prova de fer una fila del ${nCI} fent servir 3 reglets! Quants colors diferents pots fer servir?`
+          },
+          sameDiff: {
+            title: `Dos trens igual de llargs (${nCI})`,
+            entry: `Fes dues files que valguin ${nCI}: una amb només 2 reglets i una altra amb 3 o més reglets.`,
+            investigate: `Mira-les bé: què tenen IGUAL (la llargada total) i què tenen DIFERENT (els colors i quantes peces hi ha)?`,
+            extend: `Treu el tic de «Mostra nombres»: encara pots saber sense números que les dues files valen el mateix? Com?`
+          },
+          alwaysNever: {
+            title: `El misteri dels dobles (6–8 anys)`,
+            entry: `Afirmació: «Si ajunto dos reglets del MATEIX color, sempre puc fer la mateixa llargada amb reglets vermells (de 2)». Sempre, de vegades o mai?`,
+            investigate: `Prova-ho amb dos de 3 (verds clars), dos de 4 (roses) i dos de 5 (grocs), posant reglets vermells a sota!`,
+            extend: `I si ajuntes dos reglets de colors DIFERENTS (ex. 2 + 3), sempre hi caben exactament reglets vermells?`
+          },
+          pairGame: {
+            title: `Joc en parelles: Endevina el reglet amagat`,
+            entry: `Un nen o nena tria un reglet del ${nCI} i hi posa a sota un reglet més curt. L'altre ha d'endevinar quin color falta per completar la fila!`,
+            investigate: `Jugueu 4 rondes canviant el reglet de dalt (fins al 10) i comproveu cada vegada si encaixa justet.`,
+            extend: `Ara amagueu els números («Mostra nombres») i jugueu només mirant les llargades i els colors!`
+          }
         },
-        sameDiff: {
-          title: `Compara dues construccions de valor ${nSmall}`,
-          entry: `Construeix ${nSmall} en dues files diferents: una amb el mínim de reglets possibles i una altra amb 3 o més reglets.`,
-          investigate: `Què és IGUAL i què és DIFERENT entre totes dues files? (longitud, color, quantitat de peces, operació).`,
-          extend: `Si amagues els nombres («Mostra nombres»), com podries demostrar igualment que totes dues valen el mateix?`
+        CM: {
+          lthc: {
+            title: `Murs i trens del ${nCM}`,
+            entry: `Construeix un tren de reglets que sumi exactament ${nCM}.`,
+            investigate: `Troba almenys 3 maneres diferents de construir ${nCM} (una amb 2 reglets, una amb 3 reglets i una tota d'un sol color!) i guarda-les.`,
+            extend: `Amb quins colors de reglet pots construir ${nCM} usant TOTS els reglets del mateix color (multiplicació)?`
+          },
+          sameDiff: {
+            title: `Sumar vs. Multiplicar amb reglets (${nCM})`,
+            entry: `Construeix ${nCM} de dues maneres: una barrejant reglets diferents i una altra repetint el mateix reglet diverses vegades.`,
+            investigate: `Què és igual i què és diferent entre les dues files? Quina es pot escriure com una multiplicació curta?`,
+            extend: `Pots construir un nombre entre 11 i 19 que NO es pugui fer amb cap tren d'un sol color (tret de l'1)?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Suma de dos senars`,
+            entry: `Afirmació: «Si ajunto dos reglets de valor SENAR (1, 3, 5, 7 o 9), la suma sempre és un nombre PARELL». Sempre, de vegades o mai?`,
+            investigate: `Posa-ho a prova al tauler ajuntant 3+5, 7+9, 5+5… i comprovant si es poden cobrir amb reglets de 2 (vermells).`,
+            extend: `Per què passa això? Què passa amb els «sobrants» d'1 unitat de cada reglet senar quan els ajuntem?`
+          },
+          pairGame: {
+            title: `Repte en parelles: El tren de 3 peces (${nCM})`,
+            entry: `En parella, cadascú construeix un tren que valgui ${nCM} amb exactament 3 reglets sense repetir el de la parella.`,
+            investigate: `Compareu els dos trens a «Posa en comú»: quants trens diferents de 3 peces es poden fer per a ${nCM}?`,
+            extend: `Ara canvieu la regla: cap reglet pot ser més gran que el 6. Quantes solucions queden?`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura amb reglets: parells i senars`,
-          entry: `Afirmació: «Qualsevol longitud construïda amb 2 reglets iguals sempre és un nombre PARELL». Sempre, de vegades o mai?`,
-          investigate: `Comprova-ho construint dobles (2+2, 3+3, 5+5, 7+7…) i comparant-los amb reglets de 2 (vermells).`,
-          extend: `I si ajuntem 2 nombres SENARS diferents (ex. 3+5 o 7+9)? La suma és sempre parella? Com ho demostres amb reglets?`
-        },
-        pairGame: {
-          title: `Repte en parelles: El tren misteriós (${nSmall})`,
-          entry: `Un membre amaga els nombres i construeix un tren que valgui ${nSmall} usant exactament 3 reglets.`,
-          investigate: `L'altre membre ha d'endevinar el valor total sense comptar d'un en un i proposar un altre tren equivalent d'un altre color.`,
-          extend: `Augmenteu el repte assignant el valor «1» al reglet vermell (2): quant val ara el vostre tren?`
+        CS: {
+          lthc: {
+            title: `Divisors i fracció d'un tren (${nCS})`,
+            entry: `Construeix un tren base de longitud ${nCS} (ex. 10 + ${nCS - 10}) a la part superior del tauler.`,
+            investigate: `Construeix a sota TOTS els trens d'UN SOL COLOR (tots els reglets iguals) que igualin exactament ${nCS} i guarda'ls.`,
+            extend: `Quina relació hi ha entre aquests trens i els divisors de ${nCS}? Quina fracció del tren representa cada reglet?`
+          },
+          sameDiff: {
+            title: `Canvi d'unitat: Si el vermell val 1…`,
+            entry: `Amaga els nombres («Mostra nombres»). Construeix una fila amb 1 taronja i una fila equivalent amb 5 vermells (o 2 grocs).`,
+            investigate: `Si ara decidim que el reglet VERMELL (2) és la nova unitat «1», quant valen el blanc, el groc i el taronja? Què ha canviat i què es manté igual?`,
+            extend: `I si el reglet MARRÓ (8) fos la unitat «1», quina fracció serien el rosa (4), el vermell (2) i el blanc (1)?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Múltiples comuns amb trens`,
+            entry: `Afirmació: «Si puc construir una longitud amb trens de 4 i també amb trens de 6, segur que també la puc fer amb trens de 2 i de 3». Sempre, de vegades o mai?`,
+            investigate: `Construeix el tren de 12 (mínim comú múltiple de 4 i 6) i comprova-ho també amb 24!`,
+            extend: `I a l'inrevés: qualsevol longitud feta amb trens de 2 i de 3 es pot fer sempre amb trens de 4? Busca un contraexemple!`
+          },
+          pairGame: {
+            title: `Repte en parelles: La nova escala secreta`,
+            entry: `Amagueu els nombres. Un alumne decideix en secret quin reglet val «1» i diu el valor d'un altre reglet (ex. «el marró val 2»).`,
+            investigate: `La parella ha de deduir quin reglet és la unitat «1» i quin valor (enter o fracció) té el reglet groc!`,
+            extend: `Proveu assignant «1» al reglet blau (9) o al verd fosc (6): quins reglets donen fraccions irreduïbles (1/3, 2/3, 1/2)?`
+          }
         }
       },
+
+      /* ---------------- 2. BLOCS BASE 10 ---------------- */
       base10: {
-        lthc: {
-          title: `Les múltiples cares del ${b10Num}`,
-          entry: `Construeix el nombre ${b10Num} amb blocs Base 10 i llegeix-lo en veu alta en català.`,
-          investigate: `Desagrupa peces (clicant sobre centenes o desenes) per obtenir 2 representacions NO canòniques del mateix ${b10Num} i guarda-les.`,
-          extend: `Quin és el nombre MÀXIM i el nombre MÍNIM de peces amb què es pot representar ${b10Num}?`
+        CI: {
+          lthc: {
+            title: `Construïm el número ${b10CI}`,
+            entry: `Construeix el nombre ${b10CI} posant barres de 10 (desenes) i cubs d'1 (unitats), i llegeix-lo en veu alta.`,
+            investigate: `Clica sobre UNA barra de 10 per trencar-la en 10 unitats soltes! Comprova que el número continua sent ${b10CI} i guarda la troballa.`,
+            extend: `Què passa si fas clic a «Reagrupa»? Quantes barres de 10 té el número ${b10CI} quan està ben ordenat?`
+          },
+          sameDiff: {
+            title: `24 vs. 42: L'ordre de les xifres importa!`,
+            entry: `Construeix primer el 24 (2 barres i 4 cubs), captura'l a «Posa en comú», i després construeix el 42 (4 barres i 2 cubs).`,
+            investigate: `Tots dos tenen un 2 i un 4! Què tenen igual i per què el 42 és molt més gran que el 24?`,
+            extend: `Fes el mateix experiment amb el 15 i el 51! Quina diferència de cubs hi ha entre tots dos?`
+          },
+          alwaysNever: {
+            title: `Conjectura: 10 cubs valen 1 barra`,
+            entry: `Afirmació: «Si tinc més de 10 cubs petits solts, puc canviar-los per una barra de 10 i el número continuarà valguent el mateix». Sempre, de vegades o mai?`,
+            investigate: `Posa 13 unitats soltes al tauler, prem «Reagrupa» i observa què passa amb el valor total!`,
+            extend: `I si tens 25 unitats soltes, quantes barres de 10 es formaran quan premis «Reagrupa»?`
+          },
+          pairGame: {
+            title: `Joc en parelles: Exactament 5 peces`,
+            entry: `Feu servir només barres de 10 i cubs d'1. Construeix un nombre usant exactament 5 peces en total.`,
+            investigate: `La parella ha de construir un nombre DIFERENT també amb 5 peces (ex. 23 vs. 41). Quin és més gran?`,
+            extend: `Quin és el nombre MÉS GRAN i quin el MÉS PETIT que podeu fer amb 5 peces (només desenes i unitats)?`
+          }
         },
-        sameDiff: {
-          title: `Representació canònica vs. desagrupada (${b10Num})`,
-          entry: `Construeix ${b10Num} de la manera més curta i apunta quantes peces té; després desagrupa una centena o desena.`,
-          investigate: `Què ha canviat i què s'ha mantingut exactament igual? Quantes desenes SENCERES hi ha dins de ${b10Num}?`,
-          extend: `Explica per què cada desagrupació fa augmentar el nombre de peces en +9 exactament.`
+        CM: {
+          lthc: {
+            title: `Les múltiples cares del ${b10CM}`,
+            entry: `Construeix el nombre ${b10CM} amb plaques de 100, barres de 10 i unitats, i llegeix-lo correctament en català.`,
+            investigate: `Desagrupa peces clicant sobre una centena o una desena per aconseguir 2 representacions NO canòniques del ${b10CM} i guarda-les.`,
+            extend: `Quantes DESENES SENCERES hi caben en total dins del nombre ${b10CM}? (Compte: no només la xifra de la columna D!)`
+          },
+          sameDiff: {
+            title: `Forma curta vs. Forma desagrupada (${b10CM})`,
+            entry: `Construeix ${b10CM} amb el mínim de peces (forma canònica) i després trenca 1 centena en 10 desenes.`,
+            investigate: `Què ha canviat (el nombre de peces) i què s'ha mantingut igual (el valor total ${b10CM})?`,
+            extend: `Per què aquesta idea de desagrupar és exactament el que fem quan restem «portant-ne» (ex. 200 − 45)?`
+          },
+          alwaysNever: {
+            title: `Conjectura: 3 xifres vs. 2 xifres`,
+            entry: `Afirmació: «Un nombre de 3 xifres sempre necessita més peces Base 10 que un nombre de 2 xifres». Sempre, de vegades o mai?`,
+            investigate: `Compara el nombre 100 (1 sola placa!) amb el nombre 99 (9 barres + 9 cubs = 18 peces!).`,
+            extend: `Quin nombre entre 100 i 300 necessita el MÍNIM nombre de peces? I quin en necessita més?`
+          },
+          pairGame: {
+            title: `Repte en parelles: Tots els nombres de 6 peces`,
+            entry: `Construïu un nombre de fins a 3 xifres usant exactament 6 peces (combinant C, D i U).`,
+            investigate: `Aneu guardant nombres diferents de 6 peces (ex. 600, 510, 411, 222…). Qui troba el més proper a 300?`,
+            extend: `Com sabeu si heu trobat tots els nombres de 3 xifres que es poden formar amb exactament 4 peces?`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura Base 10: El poder del zero`,
-          entry: `Afirmació: «Un nombre de 3 xifres sempre necessita més peces Base 10 que un nombre de 2 xifres». Sempre, de vegades o mai?`,
-          investigate: `Prova amb un exemple com 100 (1 sola peça!) comparat amb 99 (18 peces!).`,
-          extend: `Quin nombre menor que 1000 necessita MÉS peces en representació canònica? I quin en necessita menys?`
-        },
-        pairGame: {
-          title: `Repte en parelles: Exactament 6 peces`,
-          entry: `Construeix un nombre fent servir exactament 6 peces (combinant C, D i U com vulguis).`,
-          investigate: `En parella, anoteu tots els nombres diferents que podeu formar amb 6 peces. Quin és el més gran i quin el més petit?`,
-          extend: `Com sabeu si heu trobat TOTS els nombres possibles amb 6 peces (sense superar 9 en cada columna)?`
+        CS: {
+          lthc: {
+            title: `Valor posicional i descomposició del ${b10CS}`,
+            entry: `Construeix ${b10CS} i observa el paper del zero (o de cada ordre de magnitud) en l'escriptura posicional.`,
+            investigate: `Desagrupa per demostrar quantes desenes completes té ${b10CS} i guarda 3 descomposicions equivalents (ex. 2C + 22D + 0U).`,
+            extend: `Explica per què cada vegada que desagrupes una peça (C→10D o D→10U), el recompte total de peces augmenta exactament en +9.`
+          },
+          sameDiff: {
+            title: `Si la placa de 100 fos la unitat «1» (Decimals!)`,
+            entry: `Construeix ${b10CS} i imagina que ara cada placa gran (100) representa 1 unitat sencera (1,00).`,
+            investigate: `Què representarien llavors les barres (dècimes: 0,1) i els cubs petits (centèsimes: 0,01)? Quin nombre decimal seria ${b10CS}?`,
+            extend: `Compara el sistema enter (C, D, U) amb el decimal (U, d, c): quina llei de base 10 es manté idèntica en tots dos?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Suma de xifres i peces`,
+            entry: `Afirmació: «En representació canònica, el nombre de peces Base 10 d'un nombre sempre és igual a la suma de les seves xifres». Sempre, de vegades o mai?`,
+            investigate: `Comprova-ho amb 306 (3+0+6 = 9 peces), 420 (6 peces) i 512 (8 peces), i ara desagrupa una centena per veure què passa!`,
+            extend: `Si desagrupem k vegades qualsevol nombre, quina fórmula relaciona el nombre de peces amb la suma de xifres? (S + 9k!)`
+          },
+          pairGame: {
+            title: `Repte en parelles: El misteri dels 12 blocs`,
+            entry: `En parella, cerqueu nombres menors que 999 que en forma canònica facin servir exactament 12 peces (ex. 345 o 660).`,
+            investigate: `Trobeu-ne un que sigui múltiple de 5, un que sigui parell i el més petit possible (sense superar 9 peces per columna)!`,
+            extend: `Per què TOTS els nombres formats per exactament 12 peces en forma canònica són sempre múltiples de 3?`
+          }
         }
       },
+
+      /* ---------------- 3. MUR DE FRACCIONS ---------------- */
       fraccions: {
-        lthc: {
-          title: `Camins equivalents fins a ${fracTarget}`,
-          entry: `Construeix ${fracTarget} a la Fila A i busca una altra combinació equivalent a la Fila B.`,
-          investigate: `Troba almenys 3 combinacions diferents equivalents a ${fracTarget} (barrejant o no denominadors) i guarda-les.`,
-          extend: `Quins denominadors del mur NO serveixen sols per construir exactament ${fracTarget}? Per què?`
+        CI: {
+          lthc: {
+            title: `Meitats i quarts del pastís`,
+            entry: `Desactiva «Decimals i %». Posa 1 unitat sencera a la Fila A i cobreix exactament la mateixa llargada amb meitats (1/2) a la Fila B.`,
+            investigate: `Ara prova de fer la unitat sencera fent servir quarts (1/4) i també barrejant 1/2 amb 1/4! Guarda cada combinació.`,
+            extend: `Mira els dos cercles de sota: quants quarts (1/4) fan falta per omplir exactament mig cercle (1/2)?`
+          },
+          sameDiff: {
+            title: `Un mig (1/2) vs. Un quart (1/4)`,
+            entry: `Posa una peça de 1/2 a la Fila A i una peça de 1/4 a la Fila B, i mira les barres i els pastissos circulars.`,
+            investigate: `Quina peça és més gran? Per què 1/4 té un número 4 més gran a sota però el tros de pastís és més petit?`,
+            extend: `Quantes peces de 1/4 has d'ajuntar a la Fila B per empatar exactament amb la Fila A?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Dos trossos són més que un?`,
+            entry: `Afirmació: «Dos trossos del mur de fraccions sempre són més grans que un sol tros». Sempre, de vegades o mai?`,
+            investigate: `Prova de posar 1/2 a la Fila A i dos trossos d'1/6 (o d'1/8) a la Fila B! Què passa?`,
+            extend: `Quan guanyen dos trossos a un sol tros i quan empaten?`
+          },
+          pairGame: {
+            title: `Joc en parelles: Omple el pastís sencer!`,
+            entry: `Desactiveu «Decimals i %». Per torns, afegiu peces d'1/2, 1/4 o 1/8 a la Fila A intentant omplir exactament 1 pastís sencer.`,
+            investigate: `Si et passes d'1, treus la peça i cedeixes el torn. Quina peça us ajuda més a tancar el pastís just al final?`,
+            extend: `Feu una altra partida usant només peces d'1/3 i 1/6!`
+          }
         },
-        sameDiff: {
-          title: `Barra vs. Cercle: dues mirades de ${fracTarget}`,
-          entry: `Representa ${fracTarget} a la Fila A i una combinació equivalent a la Fila B observant alhora les barres i els cercles.`,
-          investigate: `Què t'ajuda a veure millor el model de barra i què es veu millor al model circular?`,
-          extend: `Activa «Decimals i %»: per què dues escriptures diferents (ex. 2/4 i 4/8) tenen exactament el mateix decimal i percentatge?`
+        CM: {
+          lthc: {
+            title: `Camins equivalents fins a ${fracCM}`,
+            entry: `Construeix ${fracCM} a la Fila A i busca una combinació equivalent a la Fila B fins que surti la insígnia verda d'equivalència.`,
+            investigate: `Troba almenys 3 combinacions diferents equivalents a ${fracCM} (d'un sol color o barrejant denominadors) i guarda-les.`,
+            extend: `Quins denominadors del mur (3, 4, 5, 6, 8, 10, 12) serveixen per fer exactament ${fracCM} i quins no?`
+          },
+          sameDiff: {
+            title: `Barra vs. Cercle: Dues mirades de ${fracCM}`,
+            entry: `Representa ${fracCM} a la Fila A i una fracció equivalent (ex. 2/4 o 6/8) a la Fila B mirant barres i cercles alhora.`,
+            investigate: `Què és igual (la porció total coberta) i què és diferent (en quantes parts hem tallat la unitat)?`,
+            extend: `Com pots obtenir una fracció equivalent multiplicant numerador i denominador pel mateix nombre?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Denominador més gran`,
+            entry: `Afirmació: «Com més gran és el denominador d'una fracció, més petita és la quantitat». Sempre, de vegades o mai?`,
+            investigate: `Compara 1/2 amb 1/8 (aquí sí!), però ara compara 1/2 amb 5/8 o 7/10! Què descobreixes?`,
+            extend: `Aquesta regla només funciona sempre quan el NUMERADOR és igual (per exemple, fraccions unitàries 1/n)! Explica-ho amb el mur.`
+          },
+          pairGame: {
+            title: `Joc en parelles: Empata la meva fracció`,
+            entry: `Un alumne posa 1 o 2 peces a la Fila A (ex. 2/3 o 3/4). La parella ha d'igualar exactament la longitud a la Fila B sense usar les mateixes peces.`,
+            investigate: `Canvieu de rol 4 vegades i anoteu les equivalències descobertes (ex. 2/3 = 4/6 = 8/12).`,
+            extend: `Hi ha alguna fracció de la Fila A (com 1/5 o 1/12) que sigui molt difícil o impossible d'empatar amb un sol color diferent?`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura de fraccions: Denominador més gran`,
-          entry: `Afirmació: «Com més gran és el denominador d'una fracció, més gran és la quantitat». Sempre, de vegades o mai?`,
-          investigate: `Compara al mur 1/2 amb 1/8, i després compara 5/6 amb 1/2 per veure tots els matisos!`,
-          extend: `Formula una regla precisa que expliqui quan funciona i quan no funciona comparar només denominadors.`
-        },
-        pairGame: {
-          title: `Joc en parelles: Cursa fins a la unitat (1)`,
-          entry: `Per torns, cada jugador afegeix una peça diferent a la Fila A sense passar-se d'1 unitat sencera.`,
-          investigate: `Guanya qui aconsegueix completar EXACTAMENT 1 unitat sencera! Quines peces finals són les més útils?`,
-          extend: `Si comencem ja amb 1/3 posat, quines combinacions de 2 peces més completen exactament la unitat?`
+        CS: {
+          lthc: {
+            title: `Fraccions, decimals i % de ${fracCS}`,
+            entry: `Activa «Decimals i %». Construeix ${fracCS} a la Fila A i observa el seu valor decimal i percentatge exactes.`,
+            investigate: `Construeix 3 sumes de fraccions amb denominadors DIFERENTS a la Fila B que igualin exactament ${fracCS} (ex. 1/2 + 1/4 = 3/4) i guarda-les.`,
+            extend: `Quines fraccions del mur donen decimals exactes (ex. 0,25; 0,5; 0,125) i quines donen decimals periòdics (0,333…; 0,166…)?`
+          },
+          sameDiff: {
+            title: `Mateix percentatge, fraccions diferents`,
+            entry: `Activa «Decimals i %». Construeix 50% (o 75%) amb dues escriptures diferents (ex. 3/6 vs. 5/10, o 3/4 vs. 9/12).`,
+            investigate: `Compara la barra, el cercle, la fracció, el decimal i el percentatge: quin llenguatge triaries en una botiga de rebaixes? I en una recepta?`,
+            extend: `Com demostres que 1/2 + 1/3 + 1/6 suma exactament 100% sense utilitzar calculadora?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Sumar fraccions pel camí directe`,
+            entry: `Afirmació: «Per sumar dues fraccions com 1/2 + 1/4, podem sumar numeradors i denominadors i obtenir 2/6». Sempre, de vegades o mai?`,
+            investigate: `Posa 1/2 + 1/4 a la Fila A i 2/6 a la Fila B! Per què 2/6 és fins i tot MÉS PETIT que 1/2?`,
+            extend: `Utilitza el mur per explicar per què necessitem un denominador comú (ex. 2/4 + 1/4 = 3/4) abans de sumar.`
+          },
+          pairGame: {
+            title: `Repte en parelles: Objectiu 100% amb 3 denominadors`,
+            entry: `En parella, heu d'omplir exactament 1 unitat sencera (100%) fent servir peces de 3 DENOMINADORS DIFERENTS (ex. 1/2 + 1/3 + 1/6).`,
+            investigate: `Trobeu almenys 3 solucions diferents i captureu-les a «Posa en comú» (pista: proveu també amb 1/2 + 1/4 + 2/8 o amb dotzens!).`,
+            extend: `Podeu completar exactament 1 unitat fent servir 4 denominadors diferents? Comproveu la suma reduint a denominador 12!`
+          }
         }
       },
+
+      /* ---------------- 4. BALANÇA D'EQUIVALÈNCIES ---------------- */
       balanca: {
-        lthc: {
-          title: `Equilibris múltiples del ${nSmall}`,
-          entry: `Equilibra la balança amb un valor total de ${nSmall} a cada plat usant peces diferents a cada costat.`,
-          investigate: `Guarda 3 equacions equilibrades diferents que sumin ${nSmall} a cada plat (o resol 2 equacions en Mode Àlgebra).`,
-          extend: `Si afegim la mateixa pesa a tots dos plats, l'equilibri es manté. Com utilitzes aquesta propietat per resoldre «x + a = b» sense provar números?`
+        CI: {
+          lthc: {
+            title: `Equilibrem la balança amb el ${nCI}`,
+            entry: `Deixa el «Mode àlgebra» desactivat. Posa peses al plat esquerre fins a sumar ${nCI}, i equilibra el plat dret fent servir altres peses!`,
+            investigate: `Troba 3 maneres diferents d'equilibrar la balança (ex. 5 + 2 = 2 + 2 + 2 + 1) i guarda cada equilibri.`,
+            extend: `Si la balança està equilibrada i afegeixes una pesa de 2 a un sol plat, què has de fer a l'altre plat perquè torni a estar recta?`
+          },
+          sameDiff: {
+            title: `Dues maneres de pesar 10`,
+            entry: `Posa una pesa de 10 al plat esquerre i equilibra el plat dret usant peses de 5, 2 i 1.`,
+            investigate: `Què tenen igual tots dos plats (el pes total!) i què tenen diferent (una sola pesa gran vs. diverses peses petites)?`,
+            extend: `Quina és la manera d'equilibrar el 10 fent servir NOMÉS peses de 2? Quantes n'hi caben?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Qui té més peses pesa més?`,
+            entry: `Afirmació: «El plat que té MÉS peses a sobre sempre baixa cap avall perquè pesa més». Sempre, de vegades o mai?`,
+            investigate: `Posa una pesa de 10 a l'esquerra i quatre peses d'1 a la dreta! Quin plat guanya?`,
+            extend: `Troba una situació on el plat amb MENYS peses pesi més, una on pesi menys i una on empatin!`
+          },
+          pairGame: {
+            title: `Joc en parelles: Imita el meu pes`,
+            entry: `Un infant posa 2 o 3 peses al plat esquerre (màxim 12). La parella ha d'equilibrar el plat dret sense fer servir les mateixes peses!`,
+            investigate: `Llegiu junts la igualtat que surt a dalt (ex. 5 + 2 = 2 + 2 + 2 + 1) i canvieu de torn 4 vegades.`,
+            extend: `Proveu ara un repte: equilibreu 10 fent servir EXACTAMENT 4 peses al plat dret!`
+          }
         },
-        sameDiff: {
-          title: `Igualtat aritmètica vs. Equació algebraica`,
-          entry: `Construeix primer 5 + 3 = 6 + 2 en mode normal, i després activa «Mode àlgebra» i equilibra la caixa x.`,
-          investigate: `En què s'assemblen i en què es diferencien les dues expressions? Què vol dir el signe «=» en tots dos casos?`,
-          extend: `Inventa una equació amb x que tingui solució x = 7 i explica a un company com resoldre-la.`
+        CM: {
+          lthc: {
+            title: `Equilibris i caixa misteriosa (${nCM})`,
+            entry: `Equilibra la balança sumant ${nCM} a cada plat amb combinacions diferents de peses.`,
+            investigate: `Activa ara «Mode àlgebra (caixa misteriosa x)»: equilibra la balança, dedueix quant pesa la caixa x abans de clicar «Descobreix x» i guarda 2 solucions.`,
+            extend: `Com pots trobar el valor de x més ràpidament traient les mateixes peses de tots dos plats?`
+          },
+          sameDiff: {
+            title: `Igualtat de nombres vs. Caixa misteriosa`,
+            entry: `Construeix primer 10 + 2 = 5 + 5 + 2 en mode normal, i després activa «Mode àlgebra» per veure la caixa x.`,
+            investigate: `Què significa el signe «=» a la balança? Per què NO vol dir «aquí ve el resultat» sinó «tots dos costats pesen igual»?`,
+            extend: `Escriu en un paper dues igualtats certes com 8 + 4 = 10 + 2 i comprova-les a la balança!`
+          },
+          alwaysNever: {
+            title: `Conjectura d'equilibri: Treure el mateix`,
+            entry: `Afirmació: «Si trec una pesa de 2 d'un plat i dues peses d'1 de l'altre plat d'una balança equilibrada, continua equilibrada». Sempre, de vegades o mai?`,
+            investigate: `Comprova-ho amb 3 equilibris diferents a la balança!`,
+            extend: `I si en lloc de treure el mateix valor, hi afegeixo el DOBLE de peses a tots dos plats? Continua equilibrada?`
+          },
+          pairGame: {
+            title: `Repte en parelles: Detectius de la caixa x`,
+            entry: `Activeu «Mode àlgebra» i premeu «Nova equació». Equilibreu la balança sense clicar «Descobreix x».`,
+            investigate: `Cada membre diu quin creu que és el valor de x i explica com ho ha calculat abans de comprovar-ho!`,
+            extend: `Aconseguiu encertar 3 equacions seguides sense fallar cap cop!`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura d'equivalència`,
-          entry: `Afirmació: «Si trec una pesa de 2 del plat esquerre i dues peses d'1 del plat dret d'una balança equilibrada, continuarà equilibrada». Sempre, de vegades o mai?`,
-          investigate: `Posa-ho a prova a la balança amb diversos valors i guarda l'abans i el després.`,
-          extend: `Quina regla general explica quins canvis preserven sempre l'equilibri?`
-        },
-        pairGame: {
-          title: `Repte en parelles: Aïlla la caixa x`,
-          entry: `Activeu el «Mode àlgebra» i premeu «Nova equació». Sense revelar x, equilibreu la balança.`,
-          investigate: `Deduïu el valor de x explicant el raonament abans de clicar «Descobreix x». Qui l'encerta 3 vegades seguides?`,
-          extend: `Com canviaria l'estratègia si al plat esquerre hi hagués DUES caixes x iguals?`
+        CS: {
+          lthc: {
+            title: `Equacions i propietats de la igualtat`,
+            entry: `Activa «Mode àlgebra», equilibra la balança i expressa l'equació resultant (ex. x + 5 = 12).`,
+            investigate: `Resol 3 equacions seguides aplicant l'operació inversa (restar la mateixa quantitat als dos membres) i guarda cada solució.`,
+            extend: `Com demostraries sense provar números a l'atzar que «x + a = b» sempre té com a única solució «x = b − a»?`
+          },
+          sameDiff: {
+            title: `Tanteig vs. Aïllament de la incògnita`,
+            entry: `Resol una equació provant números mentalment i la següent retirant peses iguals dels dos plats fins a deixar sola la caixa x.`,
+            investigate: `Quin mètode funciona encara que els nombres siguin grans o decimals (ex. x + 14,5 = 32,8)?`,
+            extend: `Què hauries de fer si al plat esquerre hi hagués 2 caixes iguals (2x + 4 = 14)?`
+          },
+          alwaysNever: {
+            title: `Conjectura algebraica: Transformar equacions`,
+            entry: `Afirmació: «Si multiplico per 2 (o divideixo per 2) el pes total dels dos plats d'una balança equilibrada, l'equilibri es conserva». Sempre, de vegades o mai?`,
+            investigate: `Construeix un equilibri (ex. 5 + 2 = 5 + 1 + 1), duplica exactament totes les peces de cada plat i verifica la igualtat.`,
+            extend: `Relaciona aquesta propietat amb la resolució d'equacions del tipus «2x = 18» o «3x + 2 = 17»!`
+          },
+          pairGame: {
+            title: `Repte en parelles: Crea l'equació inversa`,
+            entry: `En «Mode àlgebra», equilibreu la balança amb la caixa x i deixeu-hi peses extres a tots dos plats perquè l'equació sigui més rica (ex. x + 7 = 15).`,
+            investigate: `La parella ha de simplificar l'equació pas a pas fins a aïllar x i comprovar-ho clicant «Descobreix x».`,
+            extend: `Escriviu un enunciat de problema de la vida real que es pugui modelitzar amb aquesta mateixa equació!`
+          }
         }
       },
+
+      /* ---------------- 5. GEOPLÀ ---------------- */
       geopla: {
-        lthc: {
-          title: `Família de polígons d'àrea ${areaTarget} u²`,
-          entry: `Construeix i tanca un polígon que tingui exactament una àrea de ${areaTarget} u².`,
-          investigate: `Construeix 3 polígons de formes diferents (rectangle, triangle, forma en L…) que tinguin tots àrea ${areaTarget} u² i compara'n els perímetres!`,
-          extend: `Quina figura d'àrea ${areaTarget} u² té el perímetre MÉS PETIT i quina el MÉS GRAN?`
+        CI: {
+          lthc: {
+            title: `Fàbrica de triangles i quadrats`,
+            entry: `Fes clic als claus per construir un triangle (3 costats) i tanca'l clicant de nou el primer clau.`,
+            investigate: `Canvia de color de goma i construeix un quadrat i un rectangle al mateix geoplà! Guarda les teves figures.`,
+            extend: `Pots fer un triangle petit i un triangle molt gran? Quants claus toca cadascun?`
+          },
+          sameDiff: {
+            title: `Quadrat vs. Rectangle (6–8 anys)`,
+            entry: `Construeix un quadrat de 2×2 d'un color i un rectangle de 3×2 d'un altre color al geoplà.`,
+            investigate: `Què tenen igual (4 costats rectes, 4 puntes o vèrtexs) i què tenen diferent (al quadrat tots els costats mesuren el mateix)?`,
+            extend: `Com pots transformar el rectangle de 3×2 en un quadrat movent només un costat?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Tots els triangles són iguals?`,
+            entry: `Afirmació: «Tots els triangles tenen la punta mirant cap amunt i tots els costats iguals». Sempre, de vegades o mai?`,
+            investigate: `Construeix 3 triangles ben diferents al geoplà (un allargat, un cap per avall, un amb cantonada recta)!`,
+            extend: `Què és l'única cosa que necessiten tenir SEMPRE per ser un triangle? (3 costats rectes tancats i 3 vèrtexs!)`
+          },
+          pairGame: {
+            title: `Joc en parelles: Còpia el meu polígon`,
+            entry: `Un infant construeix una figura senzilla (triangle, quadrat o caseta de 5 puntes) i diu només quants vèrtexs té.`,
+            investigate: `La parella n'ha de dibuixar una amb el mateix nombre de vèrtexs d'un altre color. Han sortit iguals o diferents?`,
+            extend: `Intenteu construir un polígon de 5 costats (pentàgon) i un de 6 costats (hexàgon)!`
+          }
         },
-        sameDiff: {
-          title: `Quadrat recte vs. Quadrat inclinat`,
-          entry: `Dibuixa un quadrat de costats horitzontals/verticals i, al costat amb un altre color, un quadrat girat 45° (recolzat sobre un vèrtex).`,
-          investigate: `Què tenen igual (angles rectes, 4 costats iguals) i què tenen diferent (orientació, àrea, longitud del costat)?`,
-          extend: `Per què el quadrat inclinat petit té àrea 2 u² exactes i costat ~1,41 u?`
+        CM: {
+          lthc: {
+            title: `Figures diferents amb àrea ${areaCM} u²`,
+            entry: `Construeix un rectangle que tingui exactament àrea ${areaCM} u² (comprova-ho comptant els quadradets de la quadrícula).`,
+            investigate: `Construeix 2 figures MÉS (una forma en L, un altre rectangle o un triangle) que també tinguin àrea ${areaCM} u² i guarda-les!`,
+            extend: `Mira els perímetres de les figures d'àrea ${areaCM} u²: tenen totes el mateix perímetre o canvia?`
+          },
+          sameDiff: {
+            title: `Àrea vs. Perímetre en dos rectangles`,
+            entry: `Construeix un rectangle de 3×2 (àrea 6) i al costat un rectangle allargat de 6×1 (àrea 6).`,
+            investigate: `Què és igual (tots dos ocupen 6 quadradets!) i què és diferent (el contorn o perímetre: 10 u vs. 14 u)?`,
+            extend: `Imagina que són dos corrals d'ovelles: en quin necessites més metres de tanca tot i tenir la mateixa herba a dins?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Més perímetre = més àrea?`,
+            entry: `Afirmació: «Si una figura té el perímetre més llarg que una altra, la seva àrea també és més gran». Sempre, de vegades o mai?`,
+            investigate: `Construeix un quadrat de 2×2 (àrea 4, perímetre 8) i un rectangle de 4×1 (àrea 4, perímetre 10), o una L estreta!`,
+            extend: `Explica amb les teves paraules la diferència entre mesurar l'interior (àrea) i mesurar la vora (perímetre).`
+          },
+          pairGame: {
+            title: `Repte en parelles: Dictat geomètric`,
+            entry: `Un alumne construeix un polígon secret al geoplà i només diu a la parella: nom de la figura, vèrtexs i àrea.`,
+            investigate: `L'altre alumne construeix una figura que compleixi les pistes. Han sortit idèntiques o només amb la mateixa àrea?`,
+            extend: `Quina pista extra (ex. perímetre o longitud dels costats) cal afegir perquè surti exactament la mateixa figura?`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura geomètrica: Àrea i Perímetre`,
-          entry: `Afirmació: «Si augmento el perímetre d'una figura, la seva àrea també augmenta». Sempre, de vegades o mai?`,
-          investigate: `Cerca al geoplà un exemple on sigui cert i un contraexemple on el perímetre creixi mentre l'àrea es manté igual o baixa!`,
-          extend: `Com ho explicaries a algú que encara confon àrea (interior) amb perímetre (contorn)?`
-        },
-        pairGame: {
-          title: `Repte en parelles: Dictat geomètric`,
-          entry: `Un membre construeix un polígon secret al geoplà i només diu a l'altre el nom, el nombre de vèrtexs i l'àrea.`,
-          investigate: `L'altre membre ha de construir una figura que compleixi les pistes. Han sortit exactament iguals o només equivalents en àrea?`,
-          extend: `Quines pistes mínimes cal donar perquè la figura quedi determinada sense ambigüitat?`
+        CS: {
+          lthc: {
+            title: `Optimització d'àrea ${areaCS} u² i diagonals`,
+            entry: `Construeix 2 polígons diferents d'àrea ${areaCS} u² (un de costats rectes i un amb costats inclinats/diagonals).`,
+            investigate: `Construeix 3 polígons d'àrea ${areaCS} u² buscant el perímetre MÍNIM possible i el perímetre MÀXIM possible, i guarda'ls.`,
+            extend: `Com calcules l'àrea exacta d'un triangle o d'un polígon inclinat al geoplà descomponent-lo o emmarcant-lo en un rectangle?`
+          },
+          sameDiff: {
+            title: `Quadrat ortogonal vs. Quadrat girat 45°`,
+            entry: `Dibuixa un quadrat de 2×2 (àrea 4) i al costat un quadrat recolzat sobre un vèrtex amb diagonals de longitud 2 (àrea 2).`,
+            investigate: `Comprova que tots dos són quadrats (4 angles de 90°, 4 costats iguals): per què el quadrat girat té àrea 2 u² i costat ~1,41 u (√2)?`,
+            extend: `Construeix ara el quadrat inclinat següent (costat diagonal de 2×1): quina àrea exacta té? (Pista: 5 u²!)`
+          },
+          alwaysNever: {
+            title: `Conjectura: Àrees al geoplà`,
+            entry: `Afirmació: «Qualsevol polígon construït als claus del geoplà té una àrea que és un nombre enter o acaba en ,5». Sempre, de vegades o mai?`,
+            investigate: `Posa-ho a prova dibuixant triangles molt estranys, trapezis i figures inclinades observant l'indicador d'àrea!`,
+            extend: `Investiga el Teorema de Pick: com es relaciona l'àrea amb els claus interiors (I) i els claus de la vora (V)? (A = I + V/2 − 1)`
+          },
+          pairGame: {
+            title: `Repte en parelles: El polígon impossible?`,
+            entry: `En parella, intenteu construir al geoplà un polígon amb àrea 5 u² exactes i després un amb àrea 3,5 u².`,
+            investigate: `Ara un repte fort: podeu construir un quadrat d'àrea 5 u²? I un triangle equilàter perfecte als claus?`,
+            extend: `Justifiqueu per què un quadrat d'àrea 5 u² SÍ existeix (inclinat!) mentre que un triangle equilàter exacte és impossible en una graella quadrada.`
+          }
         }
       },
+
+      /* ---------------- 6. RELLOTGE CATALÀ DE QUARTS ---------------- */
       rellotge: {
-        lthc: {
-          title: `Viatge pels quarts: ${clockTarget}`,
-          entry: `Situa el rellotge exactament a «${clockTarget}» i observa on queda cada agulla.`,
-          investigate: `Fes avançar el rellotge 3 quarts d'hora (+45 min) i després 1 hora i mitja (+90 min), guardant cada hora en lectura catalana i digital.`,
-          extend: `Quin angle (en quarts de volta o graus) ha recorregut el minutero i quant s'ha mogut l'agulla de les hores?`
+        CI: {
+          lthc: {
+            title: `Hores en punt i dos quarts: ${clkCI}`,
+            entry: `Mou l'agulla blava (minuts) fins a marcar ${clkCI} i fixa't on apunta l'agulla curta (hores).`,
+            investigate: `Prem «+15 min (1 quart)» quatre vegades seguides i observa com fa una volta sencera! Guarda 3 hores diferents (en punt, un quart, dos quarts).`,
+            extend: `Quan són «dos quarts de quatre» (03:30), per què l'agulla petita està just al MIG del 3 i del 4?`
+          },
+          sameDiff: {
+            title: `En punt (12) vs. Dos quarts (6)`,
+            entry: `Posa les 04:00 (les quatre en punt) i després avança fins a les 04:30 (dos quarts de cinc).`,
+            investigate: `Què ha canviat a l'esfera del rellotge (mitja volta del minutero!) i què ha canviat en el nom de l'hora en català?`,
+            extend: `Si comencem a jugar al pati a les 11:00 i hi estem mitja hora, a quina hora tornem a classe?`
+          },
+          alwaysNever: {
+            title: `Conjectura: L'agulla petita es mou?`,
+            entry: `Afirmació: «Mentre l'agulla blava dels minuts fa la volta, l'agulla vermella de les hores es queda quieta fins al final». Sempre, de vegades o mai?`,
+            investigate: `Arrossega a poc a poc l'agulla blava des de les 02:00 fins a les 03:00 mirant fixament l'agulla vermella!`,
+            extend: `On és exactament l'agulla vermella quan són dos quarts de tres (02:30)?`
+          },
+          pairGame: {
+            title: `Joc en parelles: Quina hora és?`,
+            entry: `Treu el tic de «Mostra lectura». Un infant posa una hora en punt o de dos quarts, i la parella la diu en veu alta.`,
+            investigate: `Activeu «Mostra lectura» per comprovar-ho i canvieu de torn! Proveu ara també amb «un quart» (i 15).`,
+            extend: `Poseu l'hora que us lleveu, l'hora de dinar i l'hora d'anar a dormir!`
+          }
         },
-        sameDiff: {
-          title: `Lectura catalana de quarts vs. Lectura digital`,
-          entry: `Posa «${clockTarget}» i compara les dues lectures escrites al panell.`,
-          investigate: `Per què en català mencionem l'hora següent (ex. «de quatre» per 03:15) mentre que en format digital diem l'hora anterior?`,
-          extend: `Posa una hora aleatòria amb la lectura amagada i tradueix-la mentalment als dos sistemes!`
+        CM: {
+          lthc: {
+            title: `Viatge pels quarts: ${clkCM}`,
+            entry: `Situa el rellotge exactament a «${clkCM}» i compara la lectura catalana amb la lectura digital.`,
+            investigate: `Avança 3 quarts d'hora (+45 min) i després 1 hora i mitja (+90 min), guardant cada parada amb les dues lectures.`,
+            extend: `Si ara són les 09:45 (tres quarts de deu) i una pel·lícula dura 1 hora i 25 minuts, a quina hora s'acabarà?`
+          },
+          sameDiff: {
+            title: `Sistema català de quarts vs. Lectura digital`,
+            entry: `Posa «${clkCM}» i llegeix les dues frases del panell dret.`,
+            investigate: `Per què en català diem «un quart de QUATRE» quan el rellotge digital marca «03:15»? En què s'assemblen i en què es diferencien?`,
+            extend: `Fes clic a «Hora aleatòria» amb «Mostra lectura» desactivat i tradueix-la mentalment als dos sistemes!`
+          },
+          alwaysNever: {
+            title: `Conjectura: Quarts d'hora i mitges hores`,
+            entry: `Afirmació: «Tres quarts d'una hora sempre són 45 minuts, i falten exactament 15 minuts per a l'hora en punt següent». Sempre, de vegades o mai?`,
+            investigate: `Comprova-ho amb els botons «+15 min» des de les 05:00 fins a les 06:00 observant els minuts exteriors.`,
+            extend: `I quant són «un quart i cinc» (20 min) i «tres quarts menys cinc» (40 min)? Quants minuts hi ha entre tots dos?`
+          },
+          pairGame: {
+            title: `Joc en parelles: Salta 35 minuts endavant`,
+            entry: `Amagueu «Mostra lectura». Un alumne prem «Hora aleatòria» i l'altre diu quina hora és en el sistema català.`,
+            investigate: `Ara repte de càlcul mental: digues quina hora serà d'aquí a 35 minuts abans de clicar els botons de salt per comprovar-ho!`,
+            extend: `Prem «Matí / Tarda (+12h)» i digues la mateixa hora en format 24 hores (ex. 16:45).`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura del rellotge`,
-          entry: `Afirmació: «A l'hora en punt i a dos quarts, les dues agulles formen una línia recta». Sempre, de vegades o mai?`,
-          investigate: `Comprova-ho a les 6:00, a les 12:30, a les 3:00 i a les 9:30! Per què a les 12:30 NO formen una línia recta exacta?`,
-          extend: `A quina hora exacta les dues agulles es troben una damunt l'altra?`
-        },
-        pairGame: {
-          title: `Joc en parelles: Endevina l'hora amagada`,
-          entry: `Amagueu «Mostra lectura». Un jugador prem «Hora aleatòria» i l'altre llegeix l'hora en el sistema català de quarts.`,
-          investigate: `Després, el segon jugador ha de dir quina hora serà d'aquí a 35 minuts abans de comprovar-ho.`,
-          extend: `Canvieu entre matí i tarda (+12h) i practiqueu l'equivalència en format 24 hores!`
+        CS: {
+          lthc: {
+            title: `Precisió horària i angles: ${clkCS}`,
+            entry: `Situa el rellotge exactament a «${clkCS}» i analitza la posició de les dues agulles.`,
+            investigate: `Calcula intervals complexos (+1 h 47 min, −2 h 25 min) i guarda 3 lectures exactes en format 24h i sistema català.`,
+            extend: `Quants graus recorre el minutero cada 5 minuts (30°) i cada minut (6°)? Quin angle formen les agulles a les 03:00? I a les 02:30?`
+          },
+          sameDiff: {
+            title: `Format 12h (AM/PM) vs. Format 24h`,
+            entry: `Posa «${clkCS}» i alterna el botó «Matí / Tarda (+12h)» observant què canvia a l'esfera analògica i al panell digital.`,
+            investigate: `Per què els horaris de tren i avió usen el format 24h? Quina operació mental fas per convertir 19:40 al rellotge d'agulles?`,
+            extend: `Un vol surt a les 22:35 i dura 3 hores i 50 minuts. A quina hora arriba de l'endemà?`
+          },
+          alwaysNever: {
+            title: `Conjectura d'angles al rellotge`,
+            entry: `Afirmació: «A dos quarts (y:30), les dues agulles del rellotge formen una línia recta de 180°». Sempre, de vegades o mai?`,
+            investigate: `Comprova-ho a les 12:30 (l'agulla de les hores ja ha avançat mig camí cap a l'1 — l'angle és 165°, NO 180°!) i a les 06:00!`,
+            extend: `A quina hora exacta del dia sí formen 180° perfectes? I a quina hora se superposen exactament?`
+          },
+          pairGame: {
+            title: `Repte en parelles: Horari de viatge`,
+            entry: `Un alumne posa una hora de sortida (format 24h) i diu una durada (ex. 2 h 45 min); l'altre ha de predir l'hora d'arribada.`,
+            investigate: `Comproveu-ho avançant el rellotge i discutiu quin és el millor mètode: saltar fins a l'hora en punt o sumar hores i minuts per separat?`,
+            extend: `Calculeu quants graus ha girat l'agulla de les hores durant tot el trajecte! (Pista: 30° per hora!)`
+          }
         }
       },
+
+      /* ---------------- 7. CAIXA D'EUROS ---------------- */
       euros: {
-        lthc: {
-          title: `Totes les maneres de pagar ${euroTarget}`,
-          entry: `Col·loca exactament ${euroTarget} al taulell fent servir les monedes i bitllets que vulguis.`,
-          investigate: `Troba la manera que usa el MÍNIM nombre de peces i una altra manera que usi almenys el doble de peces; guarda totes dues.`,
-          extend: `Quin canvi et tornarien si paguessis ${euroTarget} amb un bitllet de 10 € (o 20 € / 50 €)? Explica l'estratègia del botiguer!`
+        CI: {
+          lthc: {
+            title: `Com podem pagar ${euroCI}?`,
+            entry: `Col·loca exactament ${euroCI} al taulell fent servir monedes d'1 €, 2 € o 50 cèntims (o bitllets petits).`,
+            investigate: `Troba 2 maneres diferents de formar ${euroCI} (una amb poques monedes i una altra amb més monedes!) i guarda-les.`,
+            extend: `Quantes monedes de 50 cèntims fan falta per tenir exactament 1 €? I per tenir 2 €?`
+          },
+          sameDiff: {
+            title: `1 moneda de 2 € vs. 4 monedes de 50 cèntims`,
+            entry: `Posa 2 € amb una sola moneda, captura-ho a «Posa en comú», i després posa 2 € amb monedes de 50 cèntims (o d'1 €).`,
+            investigate: `Què tenen igual (pots comprar exactament el mateix!) i què tenen diferent (quantes monedes pesen a la butxaca)?`,
+            extend: `Fes el mateix amb un bitllet de 5 € canviat en monedes de 2 € i 1 €!`
+          },
+          alwaysNever: {
+            title: `Conjectura: Qui té més monedes és més ric?`,
+            entry: `Afirmació: «Si jo tinc 5 monedes a la mà i tu només en tens 1, segur que jo tinc més diners». Sempre, de vegades o mai?`,
+            investigate: `Posa 5 monedes de 10 cèntims (0,50 €) i compara-les amb 1 sola moneda de 2 €! Qui té més diners?`,
+            extend: `Quin és l'import més gran que pots tenir amb 2 monedes? I el més petit?`
+          },
+          pairGame: {
+            title: `Juguem a la botiga! (6–8 anys)`,
+            entry: `Un infant tria un preu senzill (ex. 3 € o 4,50 €) i l'altre col·loca les monedes exactes al taulell per pagar-lo.`,
+            investigate: `Ara pagueu un objecte de 3 € amb un bitllet de 5 €: quant us han de tornar de canvi?`,
+            extend: `Activeu el «Mode Botiga» i intenteu pagar exactament un producte entre tots dos!`
+          }
         },
-        sameDiff: {
-          title: `Mateix import, diferents monedes (${euroTarget})`,
-          entry: `Construeix ${euroTarget} de dues maneres diferents i captura les dues estratègies a «Posa en comú».`,
-          investigate: `Quins canvis d'equivalència (ex. 1 € = 50c + 50c) permeten passar d'una combinació a l'altra sense alterar el valor?`,
-          extend: `Com es relaciona pagar cèntims amb les centèsimes dels nombres decimals?`
+        CM: {
+          lthc: {
+            title: `Totes les maneres de pagar ${euroCM}`,
+            entry: `Col·loca exactament ${euroCM} al taulell combinant euros i cèntims.`,
+            investigate: `Troba la combinació amb el MÍNIM nombre de peces possible i una altra amb almenys 3 peces més; guarda totes dues.`,
+            extend: `Si pagues ${euroCM} amb un bitllet de 10 €, quin canvi t'han de tornar? Explica com comptes des de ${euroCM} fins a 10 €!`
+          },
+          sameDiff: {
+            title: `Pagar exacte vs. Pagar amb canvi (${euroCM})`,
+            entry: `Activa «Mode Botiga» i paga un producte primer amb l'import exacte i després amb un bitllet de 10 € o 20 €.`,
+            investigate: `Compara les dues estratègies de càlcul del canvi: restar vs. «afegir fins a arribar al bitllet» (estratègia del botiguer).`,
+            extend: `Quina de les dues estratègies et resulta més segura per calcular el canvi mentalment sense paper?`
+          },
+          alwaysNever: {
+            title: `Conjectura: 100 cèntims són 1 euro`,
+            entry: `Afirmació: «Qualsevol quantitat de cèntims múltiple de 5 es pot pagar sense usar monedes d'1 cèntim ni de 2 cèntims». Sempre, de vegades o mai?`,
+            investigate: `Prova amb 15c, 35c, 65c, 85c i 95c al taulell usant només monedes de 5c, 10c, 20c i 50c!`,
+            extend: `I per què existeixen les monedes d'1c i 2c? Quin és el mínim de monedes per pagar 8 cèntims?`
+          },
+          pairGame: {
+            title: `Botiga en parelles: Comprador i botiguer`,
+            entry: `Activeu «Mode Botiga». Un alumne paga un producte amb un bitllet gran i l'altre calcula el canvi abans de mirar la pantalla.`,
+            investigate: `Intercanvieu rols amb 3 productes diferents i comproveu cada vegada si el canvi coincideix.`,
+            extend: `Quines monedes exactes tornaria el botiguer per donar el canvi amb el mínim de peces?`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura monetària`,
-          entry: `Afirmació: «Qui té més monedes a la mà sempre té més diners». Sempre, de vegades o mai?`,
-          investigate: `Construeix al taulell un contraexemple clar (ex. 10 monedes de 5c vs. 1 moneda de 2 €).`,
-          extend: `Quin és l'import més gran que pots tenir amb 3 monedes? I el més petit?`
-        },
-        pairGame: {
-          title: `Botiga en parelles: El càlcul del canvi`,
-          entry: `Activeu el «Mode Botiga». Un alumne fa de comprador (paga amb un bitllet gran) i l'altre calcula el canvi de cap.`,
-          investigate: `Comproveu el resultat a la pantalla i intercanvieu papers amb 3 productes diferents.`,
-          extend: `Si el comprador dona algunes monedes extra (ex. 10,45 € per un preu de 7,45 €), per què li tornen un canvi molt més fàcil?`
+        CS: {
+          lthc: {
+            title: `Decimals i estratègies de pagament (${euroCS})`,
+            entry: `Construeix ${euroCS} al taulell amb el MÍNIM nombre absolut de bitllets i monedes.`,
+            investigate: `Calcula mentalment el canvi pagant ${euroCS} amb 50 € i busca una estratègia de compensació (ex. donar monedes extra per rebre un canvi rodó), guardant 2 estratègies.`,
+            extend: `Si tens un descompte del 10% (o del 25%) sobre 20 €, quant pagues i com ho connectes amb els decimals d'euro?`
+          },
+          sameDiff: {
+            title: `Cèntims vs. Centèsimes decimals`,
+            entry: `Construeix 2,05 € i després 2,50 € al taulell observant l'escriptura numèrica de tots dos.`,
+            investigate: `Per què 2,05 € i 2,50 € es confonen sovint? Quantes centèsimes (monedes d'1 cèntim) hi ha en cada import?`,
+            extend: `Si un preu és 4,99 €, quina diferència real hi ha amb 5,00 € i per què els comerços fan servir aquesta estratègia?`
+          },
+          alwaysNever: {
+            title: `Conjectura: El truc del comprador`,
+            entry: `Afirmació: «Si un producte costa 13,45 € i pago amb 20,45 € (dono 45c extra!), el canvi sempre serà un nombre exacte d'euros sense cèntims». Sempre, de vegades o mai?`,
+            investigate: `Posa-ho a prova en «Mode Botiga» amb 3 productes diferents donant exactament els cèntims del preu!`,
+            extend: `Quina propietat de la resta estàs aplicant? ((A + c) − (B + c) = A − B, invariància de la diferència!)`
+          },
+          pairGame: {
+            title: `Repte en parelles: Pressupost de 20 €`,
+            entry: `En parella, calculeu quant us costarien 3 productes del «Mode Botiga» sumant mentalment euros i cèntims.`,
+            investigate: `Si teniu un bitllet de 20 €, us sobren o us falten diners? Quant exactament?`,
+            extend: `Si us aplicassin un 20% de descompte al total, quin seria el preu final arrodonit al cèntim?`
+          }
         }
       },
+
+      /* ---------------- 8. RECTA NUMÈRICA ---------------- */
       recta: {
-        lthc: {
-          title: `Camins de càlcul mental (+${nSmall})`,
-          entry: `Tria el rang adequat al teu cicle, fixa un punt de sortida i fes salts que sumin un desplaçament total de +${nSmall}.`,
-          investigate: `Guarda 2 camins de salts diferents que facin el mateix desplaçament (+${nSmall}), incloent-ne un que faci «pont» per la desena (o pel 0 en enters!).`,
-          extend: `Prova ara de fer un camí que combini un salt positiu i un de negatiu (compensació) per arribar al mateix destí!`
+        CI: {
+          lthc: {
+            title: `Salts de granota fins al ${nCI + 6} (0 a 20)`,
+            entry: `Tria el rang «0 a 20», posa el punt de sortida al 4 i fes salts fins a arribar exactament al ${nCI + 4}.`,
+            investigate: `Troba 2 camins diferents per anar del 6 al 15: un fent parada exacta al 10 (+4 i +5) i un altre diferent! Guarda'ls.`,
+            extend: `Per què fer una parada al 10 («fer el pont del 10») fa molt més fàcil sumar mentalment?`
+          },
+          sameDiff: {
+            title: `Sumar endavant vs. Restar enrere (0–20)`,
+            entry: `Ves del 7 al 13 fent salts cap a la dreta (+), i després torna del 13 al 7 fent salts cap a l'esquerra (−).`,
+            investigate: `Què tenen igual (la distància de 6 salts!) i què tenen diferent (el sentit de les fletxes i el signe + o −)?`,
+            extend: `Si saps que 7 + 6 = 13, pots saber de seguida quant és 13 − 6 sense comptar?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Saltar a la dreta fa créixer el número`,
+            entry: `Afirmació: «A la recta del 0 al 20, cada vegada que salto cap a la dreta el número es fa més gran». Sempre, de vegades o mai?`,
+            investigate: `Prova-ho començant des de 3 punts diferents (0, 5, 11) fent salts de +1, +2 i +5!`,
+            extend: `I què passa si fas un salt cap a la dreta (+5) i després el mateix salt cap a l'esquerra (−5)?`
+          },
+          pairGame: {
+            title: `Joc en parelles: La granota en 2 salts`,
+            entry: `En el rang «0 a 20», un infant tria un número de sortida (ex. 5) i un destí (ex. 14). La parella hi arriba en exactament 2 salts!`,
+            investigate: `L'altre ha de trobar uns altres 2 salts diferents per fer el mateix viatge (ex. +5 +4 vs. +10 −1).`,
+            extend: `Qui aconsegueix arribar del 3 al 18 fent el MÍNIM nombre de salts possible?`
+          }
         },
-        sameDiff: {
-          title: `Saltar endavant vs. Saltar enrere`,
-          entry: `Compara dues estratègies per anar d'un nombre a un altre: fent salts curts vs. fent un salt gran i compensant cap enrere.`,
-          investigate: `En què s'assemblen les dues expressions simbòliques i quina és més eficient per calcular mentalment?`,
-          extend: `Funciona la mateixa estratègia en el rang de decimals (0 a 2) i en el d'enters (-10 a 10)?`
+        CM: {
+          lthc: {
+            title: `Camins de càlcul mental (+${nCM}, rang 0–100)`,
+            entry: `Tria el rang «0 a 100», surt del 27 i fes salts fins a sumar exactament +${nCM}.`,
+            investigate: `Guarda 2 estratègies diferents per sumar +${nCM} des del 27: una passant per la desena exacta (30) i una altra saltant +10 primer!`,
+            extend: `Com sumaries +19 mentalment a la recta usant un salt cap endavant (+20) i un salt petit cap enrere (−1)?`
+          },
+          sameDiff: {
+            title: `Salts per desenes vs. Compensació`,
+            entry: `Calcula 38 + 19 de dues maneres: fent «+10, +2, +7» i fent «+20, −1», i compara les dues captures a «Posa en comú».`,
+            investigate: `En què s'assemblen les dues equacions i per què la compensació (+20 −1) és tan ràpida de cap?`,
+            extend: `Aplica la mateixa idea de compensació per calcular 64 − 19 (salta −20 i torna +1)!`
+          },
+          alwaysNever: {
+            title: `Conjectura: La distància es conserva`,
+            entry: `Afirmació: «La distància de 28 a 53 és exactament la mateixa que de 30 a 55». Sempre, de vegades o mai?`,
+            investigate: `Comprova tots dos viatges a la recta «0 a 100» i observa quant suma cada recorregut (+25)!`,
+            extend: `Com et pot ajudar aquest truc a calcular mentalment restes difícils com 73 − 28 (transformant-la en 75 − 30)?`
+          },
+          pairGame: {
+            title: `Repte en parelles: Del 18 al 73 en 3 salts`,
+            entry: `En el rang «0 a 100», competiu per trobar camins diferents del 18 al 73 fent servir exactament 3 salts.`,
+            investigate: `Compareu els camins: qui ha fet servir salts més fàcils de calcular mentalment?`,
+            extend: `Ara proveu un trajecte cap enrere: del 82 al 35 fent exactament 3 salts!`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura a la recta numèrica`,
-          entry: `Afirmació: «Quan fem un salt positiu cap a la dreta, el resultat sempre és més gran que el punt de sortida». Sempre, de vegades o mai?`,
-          investigate: `Comprova-ho amb naturals (0–20), amb decimals (0–2) i amb enters (-10 a 10, ex. de -6 a -2)!`,
-          extend: `Per què -2 és més gran que -6 si 6 és més gran que 2? Com ho fa evident la recta?`
-        },
-        pairGame: {
-          title: `Repte en parelles: Arriba en 3 salts exactes`,
-          entry: `Un alumne marca un punt de sortida i un destí; l'altre hi ha d'arribar fent EXACTAMENT 3 salts.`,
-          investigate: `Anoteu les equacions aconseguides. Hi ha més d'una solució en 3 salts?`,
-          extend: `Proveu el mateix joc en el rang «0 a 2 (decimals)»!`
+        CS: {
+          lthc: {
+            title: `Recta d'enters (−10 a 10) i decimals (0 a 2)`,
+            entry: `Tria el rang «−10 a 10 (enters)», surt de −4 i arriba fins a +5 fent una parada exacta al 0.`,
+            investigate: `Canvia ara al rang «0 a 2 (decimals)», surt de 0,3 i arriba fins a 1,75 de 2 maneres diferents; guarda totes dues troballes.`,
+            extend: `Quina distància hi ha entre −6 i +4? Per què no és 2 sinó 10?`
+          },
+          sameDiff: {
+            title: `Saltar pel 0 (enters) vs. Saltar per l'1 (decimals)`,
+            entry: `Compara fer pont pel 0 (de −3 a +4) amb fer pont per l'1 (de 0,7 a 1,4).`,
+            investigate: `Quina estructura de càlcul mental es repeteix exactament igual en enters, decimals i naturals?`,
+            extend: `Quants nombres decimals existeixen entre 0,4 i 0,5 encara que no estiguin dibuixats a la recta?`
+          },
+          alwaysNever: {
+            title: `Conjectura dels nombres negatius`,
+            entry: `Afirmació: «A la recta d'enters (−10 a 10), −7 és més gran que −2 perquè 7 és més gran que 2». Sempre, de vegades o mai?`,
+            investigate: `Situa −7 i −2 a la recta «−10 a 10» i observa quin està més a la dreta (pensa en temperatures: −2 °C vs. −7 °C!).`,
+            extend: `Formula una regla clara per ordenar sempre dos nombres negatius.`
+          },
+          pairGame: {
+            title: `Repte en parelles: Termòmetre i decimals`,
+            entry: `Un alumne proposa un canvi de temperatura (ex. «estàvem a −5 °C i ara som a +3 °C») i l'altre el representa amb salts a la recta.`,
+            investigate: `Després canvieu a «0 a 2 (decimals)»: arribeu de 0,25 a 1,60 fent exactament 3 salts!`,
+            extend: `Inventeu un salt combinat (positiu + negatiu) en decimals que tingui un resultat net de +0,45.`
+          }
         }
       },
+
+      /* ---------------- 9. AMPOLLA (ATZAR) ---------------- */
       ampolla: {
-        lthc: {
-          title: `Detectius d'atzar: Què hi ha dins?`,
-          entry: `Fes 20 tirades a l'ampolla oculta i formula una primera hipòtesi vàlida.`,
-          investigate: `Amplia fins a 100 tirades, guarda la teva hipòtesi abans i després i analitza si les dades confirmen o modifiquen la idea inicial.`,
-          extend: `Passa a Fase 2 (10 boles · 4 colors) i justifica quantes tirades creus que fan falta per tenir una estimació fiable.`
+        CI: {
+          lthc: {
+            title: `Quin color guanya dins l'ampolla? (Fase 1)`,
+            entry: `Deixa la «Fase 1 (5 boles · 2 colors)» i desactiva el % si vols. Fes 10 tirades clicant l'ampolla i mira quin color ha sortit més.`,
+            investigate: `Fes 10 tirades més (20 en total): quin color creus que té MÉS boles dins l'ampolla? Posa la teva hipòtesi i guarda-la!`,
+            extend: `Obre l'ampolla al final: hi havia més boles del color que pensaves? Podria sortir un color que NO hi és?`
+          },
+          sameDiff: {
+            title: `Segur, possible o impossible?`,
+            entry: `Amb l'ampolla en Fase 1 (boles grogues i verdes), fes 20 tirades i observa les dues barres.`,
+            investigate: `Digues un resultat POSSIBLE (ex. sortir groga), un resultat IMPOSSIBLE (ex. sortir una bola blava!) i mira quin color és MÉS PROBABLE.`,
+            extend: `Si totes 5 boles fossin grogues, com seria treure una bola groga? (SEGUR!) I una verda? (IMPOSSIBLE!)`
+          },
+          alwaysNever: {
+            title: `Conjectura: Si ha sortit groga, ara toca verda?`,
+            entry: `Afirmació: «Si surten 3 boles grogues seguides, a la següent tirada sortirà SEGUR una bola verda». Sempre, de vegades o mai?`,
+            investigate: `Fes tirades d'1 en 1 observant si l'ampolla «recorda» el que ha sortit abans o si cada tirada torna a començar!`,
+            extend: `Per què diem que l'atzar no té memòria?`
+          },
+          pairGame: {
+            title: `Joc en parelles: Endevina el color guanyador`,
+            entry: `Premeu «Nova ampolla oculta» (Fase 1). Feu 10 tirades i aposteu en secret quin color té més boles.`,
+            investigate: `Feu 20 tirades més: voleu mantenir la vostra aposta o canviar-la abans d'obrir l'ampolla?`,
+            extend: `Obriu l'ampolla i comproveu qui s'ha acostat més al nombre real de boles!`
+          }
         },
-        sameDiff: {
-          title: `Mostra de 10 tirades vs. Mostra de 100 tirades`,
-          entry: `Captura l'estat del gràfic quan portis 10 tirades i torna'l a capturar quan arribis a 100 tirades (sense canviar d'ampolla!).`,
-          investigate: `Compara les dues captures a «Posa en comú»: què ha canviat en els percentatges i en la confiança de la teva hipòtesi?`,
-          extend: `Per què dues parelles amb la mateixa ampolla poden obtenir percentatges lleugerament diferents?`
+        CM: {
+          lthc: {
+            title: `Detectius d'ampolla: 5 boles, 2 colors`,
+            entry: `En «Fase 1 (5 boles · 2 colors)», fes 20 tirades i formula la teva primera hipòtesi coherent.`,
+            investigate: `Amplia fins a 60 o 100 tirades, compara la teva idea d'abans i d'ara, i guarda la hipòtesi final abans d'obrir l'ampolla.`,
+            extend: `Si en 50 tirades han sortit 39 grogues i 11 verdes, per què 4 grogues i 1 verda és molt millor hipòtesi que 3 i 2?`
+          },
+          sameDiff: {
+            title: `10 tirades vs. 100 tirades`,
+            entry: `Captura el gràfic quan portis 10 tirades i torna'l a capturar quan arribis a 100 tirades (mateixa ampolla!).`,
+            investigate: `Compara les dues captures a «Posa en comú»: amb quina mostra et sents més segur de la teva hipòtesi? Per què?`,
+            extend: `Per què amb 10 tirades podem equivocar-nos fàcilment tot i comptar bé?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Si un color no surt en 5 tirades…`,
+            entry: `Afirmació: «Si faig 5 tirades i no surt cap bola verda, vol dir que NO hi ha boles verdes a l'ampolla». Sempre, de vegades o mai?`,
+            investigate: `Fes diverses ampolles noves fent només 5 tirades i després fes-ne 50 més per comprovar si apareix el color que semblava absent!`,
+            extend: `Quina diferència hi ha entre «poc probable» i «impossible»?`
+          },
+          pairGame: {
+            title: `Concurs d'hipòtesis en parelles`,
+            entry: `Premeu «Nova ampolla oculta» (Fase 1). Feu exactament 50 tirades i pacteu la composició de les 5 boles.`,
+            investigate: `Defenseu la vostra hipòtesi amb números (recompte absolut) abans d'obrir l'ampolla!`,
+            extend: `Feu 3 rondes: com millora la vostra precisió si compareu 20 tirades vs. 100 tirades?`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura d'atzar: Si un color no surt…`,
-          entry: `Afirmació: «Si faig 10 tirades i no surt cap bola verda, segur que no hi ha boles verdes dins l'ampolla». Sempre, de vegades o mai?`,
-          investigate: `Experimenta en Fase 2 (4 colors) fent sèries curtes de 10 tirades i observa si algun color tarda a aparèixer!`,
-          extend: `Quina diferència hi ha entre «poc probable» i «impossible»?`
-        },
-        pairGame: {
-          title: `Concurs d'hipòtesis fonamentades`,
-          entry: `En parelles, premeu «Nova ampolla oculta», feu exactament 50 tirades i pacteu la vostra millor hipòtesi (sense obrir l'ampolla!).`,
-          investigate: `Compareu la vostra hipòtesi amb una altra parella i argumenteu-la amb les freqüències relatives abans d'obrir l'ampolla al tancament.`,
-          extend: `Qui s'ha quedat més a prop? Ha estat per sort o per una bona anàlisi dels percentatges?`
+        CS: {
+          lthc: {
+            title: `Inferència estadística: 10 boles, 4 colors`,
+            entry: `Activa «Fase 2 (10 boles · 4 colors)» i «Mostra %». Fes 50 tirades i estima la fracció sobre 10 de cada color.`,
+            investigate: `Amplia fins a 200 tirades, ajusta la teva hipòtesi comparant freqüències relatives (%) amb dècimes (10%, 20%, 30%…) i guarda-la.`,
+            extend: `Obre l'ampolla i calcula la diferència entre el % observat i la probabilitat teòrica real. Quantes tirades caldrien per reduir l'error a menys del 2%?`
+          },
+          sameDiff: {
+            title: `Freqüència absoluta vs. Freqüència relativa (%)`,
+            entry: `Fes 50 tirades i després 200 tirades en Fase 2 observant tant el recompte absolut com el percentatge.`,
+            investigate: `Per què els nombres absoluts creixen sense parar mentre que els percentatges tendeixen a estabilitzar-se (Llei dels Grans Nombres)?`,
+            extend: `Si dues classes fan 100 tirades d'una ampolla idèntica (4-3-2-1), obtindran exactament els mateixos resultats? Per què?`
+          },
+          alwaysNever: {
+            title: `Conjectura: 100 tirades donen la proporció exacta?`,
+            entry: `Afirmació: «Si una ampolla té 4 grogues de 10 (40%), en fer exactament 100 tirades sortiran exactament 40 grogues». Sempre, de vegades o mai?`,
+            investigate: `Posa-ho a prova repetint blocs de 100 tirades sobre una mateixa ampolla i observant la variabilitat mostral!`,
+            extend: `Explica la diferència entre probabilitat teòrica (valor esperat) i freqüència experimental.`
+          },
+          pairGame: {
+            title: `Repte en parelles: Estimació amb pressupost de tirades`,
+            entry: `En Fase 2, decidiu quantes tirades mínimes us calen (30, 50, 100 o 200) per arriscar-vos a endevinar les 10 boles!`,
+            investigate: `Justifiqueu cada color traduint els percentatges a fraccions sobre 10 abans d'obrir l'ampolla.`,
+            extend: `Quin és l'error total (suma de diferències per color) de la vostra estimació?`
+          }
         }
       },
+
+      /* ---------------- 10. TANGRAM ---------------- */
       tangram: {
-        lthc: {
-          title: `Equivalències d'àrea amb les 7 peces`,
-          entry: `Explora les peces i comprova quantes unitats Tp val cada peça del Tangram.`,
-          investigate: `Construeix dues figures diferents (ex. Quadrat i Casa o Triangle) usant les mateixes 7 peces i compara'n l'àrea i el perímetre.`,
-          extend: `Expressa cada peça com a fracció del quadrat sencer (1/16, 1/8, 1/4) i comprova que totes 7 sumen 1.`
+        CI: {
+          lthc: {
+            title: `Descobrim les 7 peces del Tangram`,
+            entry: `Desactiva les àrees (Tp) i arrossega les peces per classificar-les: quants triangles hi ha? I quines altres dues formes?`,
+            investigate: `Fes servir els 2 triangles petits (Tp) per cobrir exactament el quadrat (Q) i després el triangle mitjà (Tm)! Guarda la teva construcció.`,
+            extend: `Tria la silueta «Casa» o «Quadrat» i intenta muntar una figura creativa girant les peces!`
+          },
+          sameDiff: {
+            title: `Triangle petit vs. Triangle gran`,
+            entry: `Posa un triangle petit (Tp) al costat d'un triangle gran (Tg) al centre del tauler.`,
+            investigate: `Què tenen igual (la mateixa forma de triangle amb cantonada recta!) i què tenen diferent (la mida)?`,
+            extend: `Quants triangles petits creus que hi caben dins d'un triangle gran? Comprova-ho!`
+          },
+          alwaysNever: {
+            title: `Conjectura: Si giro el quadrat, canvia de forma?`,
+            entry: `Afirmació: «Si giro el quadrat del Tangram 45° perquè quedi de punta (com un rombe), deixa de ser un quadrat». Sempre, de vegades o mai?`,
+            investigate: `Selecciona el quadrat (Q) i prem «↻ Gira 45°»: continuen sent iguals els 4 costats i les 4 cantonades rectes?`,
+            extend: `Fes el mateix girant un triangle! Per què moltes vegades ens confon la posició d'una figura?`
+          },
+          pairGame: {
+            title: `Joc en parelles: Construeix un quadrat amb 2 peces`,
+            entry: `En parella, construïu un quadrat fent servir exactament 2 peces del Tangram (pista: els 2 triangles iguals!).`,
+            investigate: `Ara un repte nou: construïu un triangle més gran fent servir 2 peces, i després amb 3 peces!`,
+            extend: `Munteu junts la silueta «Casa» alternant una peça cadascú!`
+          }
         },
-        sameDiff: {
-          title: `Quadrat (Q), Romboide (R) i Triangle mitjà (Tm)`,
-          entry: `Ajunta aquestes tres peces al centre del tauler i observa-les bé.`,
-          investigate: `Què tenen IGUAL (totes tres tenen àrea 2 Tp = 1/8 del total!) i què tenen DIFERENT (nombre de costats, angles, perímetre, simetria)?`,
-          extend: `Com demostres superposant els 2 triangles petits (Tp) que Q, R i Tm tenen exactament la mateixa superfície?`
+        CM: {
+          lthc: {
+            title: `Mesurem superfícies en unitats Tp`,
+            entry: `Activa les àrees relatives (Tp) i comprova quants triangles petits (Tp) val cada peça del Tangram.`,
+            investigate: `Construeix dues figures diferents (ex. Quadrat i Casa o Triangle) amb les 7 peces: comprova que totes dues tenen 16 Tp d'àrea i guarda-les.`,
+            extend: `Com pots demostrar encaixant peces que el quadrat (Q), el romboide (R) i el triangle mitjà (Tm) tenen exactament la mateixa superfície (2 Tp)?`
+          },
+          sameDiff: {
+            title: `Quadrat (Q), Romboide (R) i Triangle mitjà (Tm)`,
+            entry: `Col·loca Q, R i Tm junts al centre del tauler i observa'ls amb lupa geomètrica.`,
+            investigate: `Què tenen IGUAL (àrea = 2 Tp!) i què tenen DIFERENT (nombre de costats, angles, simetria i perímetre)?`,
+            extend: `Per què el romboide (R) és l'única peça del Tangram que de vegades necessita el botó «⇄ Volteja» per encaixar?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Mateixes 7 peces = mateix perímetre?`,
+            entry: `Afirmació: «Dues figures construïdes amb les mateixes 7 peces del Tangram sempre tenen el mateix perímetre». Sempre, de vegades o mai?`,
+            investigate: `Compara el preset «Quadrat» (molt compacte!) amb el preset «Casa» o una figura allargada per trobar un contraexemple clar.`,
+            extend: `Quina mesura SÍ es conserva SEMPRE que reorganitzem les 7 peces sense superposar-les?`
+          },
+          pairGame: {
+            title: `Repte en parelles: Cobreix la silueta`,
+            entry: `Trieu la silueta «Quadrat» o «Triangle» i munteu-la per torns (una peça cada alumne).`,
+            investigate: `Explica en veu alta cada moviment que fas (translació, gir de 45° o volteig del romboide).`,
+            extend: `Construïu ara un rectangle amb 3 peces i després un rectangle més gran amb totes 7 peces!`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura del Tangram`,
-          entry: `Afirmació: «Dues figures fetes amb les mateixes 7 peces del Tangram tenen sempre el mateix perímetre». Sempre, de vegades o mai?`,
-          investigate: `Compara el preset «Quadrat» amb el preset «Casa» o una figura allargada per trobar un contraexemple visual.`,
-          extend: `Què és el que SÍ es conserva SEMPRE quan reorganitzem les 7 peces sense superposar-les?`
-        },
-        pairGame: {
-          title: `Repte en parelles: Cobreix la silueta`,
-          entry: `Trieu una silueta (Quadrat, Rectangle o Triangle) i intenteu muntar-la alternant torns (una peça cadascú).`,
-          investigate: `Observeu en quin moment cal girar 45° o voltejar el romboide (R) per encaixar-lo.`,
-          extend: `Quina de les 3 siluetes té el perímetre més llarg tot i tenir totes tres exactament 16 Tp d'àrea?`
+        CS: {
+          lthc: {
+            title: `Fraccions del Tangram (1/16, 1/8, 1/4)`,
+            entry: `Pren el quadrat sencer de 7 peces com la unitat «1» (16 Tp) i determina la fracció exacta de cada peça.`,
+            investigate: `Construeix subfigures que representin exactament 3/8, 1/2 i 5/8 del quadrat total i guarda les descomposicions.`,
+            extend: `Comprova que la suma de les 7 fraccions (1/4 + 1/4 + 1/8 + 1/8 + 1/8 + 1/16 + 1/16) equival exactament a 1 (100%).`
+          },
+          sameDiff: {
+            title: `Simetria axial vs. Simetria rotacional al Tangram`,
+            entry: `Col·loca les 5 formes diferents (Tg, Tm, Tp, Q, R) separades al tauler i analitza'n els eixos de simetria.`,
+            investigate: `Quantes peces tenen eix de simetria (4!) i quina única peça NO en té cap però sí té simetria central de 180° (el romboide R)?`,
+            extend: `Explica per què aquesta manca de simetria axial fa necessari el botó «Volteja» (reflexió en el pla) només per al romboide.`
+          },
+          alwaysNever: {
+            title: `Conjectura: Polígons convexos amb 7 peces`,
+            entry: `Afirmació: «Amb les 7 peces del Tangram només es poden construir 3 polígons convexos: el quadrat, el rectangle i el triangle». Sempre, de vegades o mai?`,
+            investigate: `Construeix un trapezi o un paral·lelogram amb totes 7 peces (són convexos i diferents dels 3 primers!).`,
+            extend: `Sabies que hi ha exactament 13 polígons convexos possibles amb el Tangram? Quants n'aconsegueix descobrir la classe?`
+          },
+          pairGame: {
+            title: `Repte en parelles: Suma de fraccions geomètriques`,
+            entry: `Un alumne diu una fracció (ex. 7/16 o 11/16) i la parella ha d'ajuntar peces del Tangram que sumin exactament aquesta fracció del quadrat gran.`,
+            investigate: `Comproveu cada resultat convertint-lo a setzens (Tp) i a percentatge (1 Tp = 6,25%).`,
+            extend: `Quines fraccions entre 1/16 i 16/16 es poden construir amb un subconjunt de peces del Tangram? Totes!`
+          }
         }
       },
+
+      /* ---------------- 11. A COP D'ULL ---------------- */
       copdull: {
-        lthc: {
-          title: `Una imatge, múltiples mirades matemàtiques`,
-          entry: `Tria una figura del teu cicle, prem «⚡ Mostra a cop d'ull!» i pinta els grups que has reconegut.`,
-          investigate: `Escriu l'expressió numèrica de la teva mirada, guarda-la i busca 2 maneres totalment diferents d'agrupar els mateixos punts!`,
-          extend: `Quina de les vostres estratègies seria la més ràpida si la figura fos el doble de gran?`
+        CI: {
+          lthc: {
+            title: `Quants punts veus sense comptar d'un en un?`,
+            entry: `Tria una imatge de «CI» (Dau doble o Marc de 10), prem «⚡ Mostra a cop d'ull!» (3s o 5s) i digues quants punts has vist.`,
+            investigate: `Obre la imatge, pinta amb colors els grupets que has vist (ex. 5 i 3, o 4 i 4), escriu la suma i guarda-la!`,
+            extend: `Pots pintar la MATEIXA imatge d'una altra manera per veure una altra suma que doni el mateix número?`
+          },
+          sameDiff: {
+            title: `Dues maneres de veure els mateixos punts`,
+            entry: `En una imatge de CI, pinta els punts d'una manera (ex. dalt i baix) i captura-la; després esborra i pinta'ls d'una altra (esquerra i dreta).`,
+            investigate: `Què és igual (el total de punts no canvia!) i què és diferent (la suma que hem escrit)?`,
+            extend: `Quina de les dues maneres t'ha resultat més fàcil de veure en 3 segons?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Comptar de grups és més ràpid`,
+            entry: `Afirmació: «Quan la imatge només surt 2 segons, sempre va millor buscar grupets (com els dels daus) que comptar 1, 2, 3…». Sempre, de vegades o mai?`,
+            investigate: `Posa el temps a «2 segons» i comprova-ho amb les dues imatges de CI!`,
+            extend: `Quins grupets reconeixes de seguida sense comptar (2, 3, 4, 5)?`
+          },
+          pairGame: {
+            title: `Flash en parelles: Com ho has vist tu?`,
+            entry: `Premeu «⚡ Mostra a cop d'ull!» (3 segons). En silenci, digueu quants punts heu vist.`,
+            investigate: `Pinteu per torns la vostra manera de veure'ls i compareu si heu fet els mateixos grups o diferents!`,
+            extend: `Inventeu una altra suma que també doni el mateix resultat!`
+          }
         },
-        sameDiff: {
-          title: `Compara dues expressions d'una mateixa figura`,
-          entry: `Pinta una mateixa figura de dues maneres diferents (ex. per files vs. per columnes, o sumant vs. restant el buit) i captura les dues a «Posa en comú».`,
-          investigate: `Què és igual (el total de punts) i què és diferent (els grups pintats i les operacions)?`,
-          extend: `Connecta la comparació amb les propietats commutativa o distributiva!`
+        CM: {
+          lthc: {
+            title: `Una figura, múltiples expressions (CM)`,
+            entry: `Tria una figura de «CM» (Matriu 3×4 o Quadrat buit 4×4), fes el flash i pinta els grups que has vist.`,
+            investigate: `Escriu l'expressió multiplicativa o mixta (ex. 4×3 o 4×4 − 4), guarda-la i troba 2 maneres totalment diferents de veure els mateixos punts!`,
+            extend: `Quina estratègia seria la més ràpida si el quadrat buit tingués 6 punts per costat en lloc de 4?`
+          },
+          sameDiff: {
+            title: `Sumar grups vs. Restar el forat buit`,
+            entry: `Al «CM · Quadrat buit (4×4)», pinta una vegada sumant els costats (ex. 4+4+2+2 o 4×3) i una altra imaginant el 4×4 sencer menys els 4 del centre.`,
+            investigate: `Compara les dues captures a «Posa en comú»: per què expressions tan diferents donen totes 12?`,
+            extend: `Com es veu la propietat commutativa (3×4 = 4×3) a la «CM · Matriu 3×4»?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Multiplicar sempre evita comptar d'un en un`,
+            entry: `Afirmació: «Si tots els grups que pinto tenen el mateix nombre de punts, puc escriure el total amb una sola multiplicació». Sempre, de vegades o mai?`,
+            investigate: `Posa-ho a prova al Quadrat buit (4 grups de 3 = 4×3) i a la Matriu (3×4 o 2×6)!`,
+            extend: `I si hi sobren 1 o 2 punts fora dels grups iguals, com s'escriu l'expressió? (Ex. 3×4 + 2)`
+          },
+          pairGame: {
+            title: `Repte en parelles: Quantes expressions per al 12?`,
+            entry: `Al «CM · Quadrat buit», cada membre ha de pintar i escriure una expressió diferent sense repetir la de la parella.`,
+            investigate: `Aconseguiu trobar almenys 4 expressions equivalents (ex. 4×3, 4×4−4, 4+4+2+2, 2×5+2)?`,
+            extend: `Quina de les 4 us sembla la més elegant i clara d'explicar a la pissarra?`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura visual: Restar el que falta`,
-          entry: `Afirmació: «Sempre és més ràpid sumar grups petits que imaginar una figura completa i restar els punts que falten». Sempre, de vegades o mai?`,
-          investigate: `Posa-ho a prova amb «CM · Quadrat buit» (4×4 − 4) i «CS · Creu simètrica» (5×5 − 4)!`,
-          extend: `En quins tipus de configuracions resulta brillant l'estratègia de restar el que falta?`
-        },
-        pairGame: {
-          title: `Flash en parelles: Com ho has vist?`,
-          entry: `Poseu el temporitzador a 2 o 3 segons i premeu «⚡ Mostra a cop d'ull!». Sense parlar, cadascú anota quants punts ha vist.`,
-          investigate: `Obriu la imatge i pinteu per torns les vostres agrupacions comparant les expressions resultants.`,
-          extend: `Inventeu una regla general per calcular els punts d'una figura més gran amb la mateixa estructura!`
+        CS: {
+          lthc: {
+            title: `De la imatge visual a l'expressió general (CS)`,
+            entry: `Tria una figura de «CS» (Creu simètrica o Escala triangular), fes el flash de 2s i pinta l'estructura.`,
+            investigate: `Guarda 3 expressions equivalents diferents (ex. per a la Creu: 5×5 − 4, 4×4 + 5, 3×5 + 6) i justifica visualment per què són equivalents.`,
+            extend: `Generalitza el patró: quants punts tindria una escala triangular de 10 files? I un quadrat buit de costat n? (4n − 4 o 4(n−1)!)`
+          },
+          sameDiff: {
+            title: `Equivalència algebraica: 4n − 4 vs. 4(n − 1) vs. 2n + 2(n − 2)`,
+            entry: `Observa el «Quadrat buit» (4×4) i pinta les 3 maneres de descompondre el contorn: 4 costats sencers restant les 4 cantonades repetides, 4 grups de 3, o 2 files de 4 + 2 columnes de 2.`,
+            investigate: `Connecta cada pintura amb la seva fórmula general: per què totes tres donen exactament el mateix valor per a qualsevol n?`,
+            extend: `Calcula mentalment quants punts tindria un quadrat buit de 100×100 usant la fórmula més ràpida!`
+          },
+          alwaysNever: {
+            title: `Conjectura: Doble d'un nombre triangular = rectangle`,
+            entry: `Afirmació: «Si ajunto dues escales triangulars iguals (1+2+3+4+5), sempre puc encaixar-les formant un rectangle exacte». Sempre, de vegades o mai?`,
+            investigate: `Comprova-ho amb «CS · Escala triangular» (15 punts × 2 = 30 = rectangle de 5×6)!`,
+            extend: `Deduïu la famosa fórmula de Gauss per sumar de l'1 al 10 (o de l'1 a n): n×(n+1) / 2!`
+          },
+          pairGame: {
+            title: `Repte en parelles: Flash d'estructures (2s)`,
+            entry: `Poseu el temporitzador a 2 segons en una figura de CS. Cadascú estima el total i l'estructura vista.`,
+            investigate: `Compareu les vostres expressions numèriques i demostreu amb propietats (distributiva/associativa) que són equivalents.`,
+            extend: `Inventeu la figura següent de la sèrie (un pas més gran) i predigueu quants punts tindria!`
+          }
         }
       },
+
+      /* ---------------- 12. TAULA PITAGÒRICA ---------------- */
       pitagorica: {
-        lthc: {
-          title: `Caçadors de regularitats a la taula 10×10`,
-          entry: `Tria un color i pinta un patró curiós (diagonal, múltiples d'un nombre o parelles simètriques).`,
-          investigate: `Descobreix i guarda almenys 2 regularitats (ex. quants cops apareix el 12 o el 24, o com es relaciona la fila del 6 amb les del 2 i 4).`,
-          extend: `Quins nombres de tota la taula apareixen un nombre SENAR de vegades? Per què?`
+        CI: {
+          lthc: {
+            title: `Camins de 2 en 2, de 5 en 5 i de 10 en 10`,
+            entry: `Fes clic sobre la capçalera del 2 per pintar tota la fila del 2 i llegeix els números saltant de 2 en 2!`,
+            investigate: `Pinta amb un altre color la fila del 5 i la del 10: en quina xifra acaben tots els números de la fila del 5? I els del 10? Guarda 2 descobriments.`,
+            extend: `Prem «Diagonal»: mira els números dels quadrats (1, 4, 9, 16…) — què tenen d'especial la fila i la columna?`
+          },
+          sameDiff: {
+            title: `Fila del 5 vs. Fila del 10`,
+            entry: `Pinta la fila del 5 d'un color i la fila del 10 d'un altre color.`,
+            investigate: `Què tenen igual (els del 10 surten tots dins la del 5!) i què tenen diferent (els del 10 són sempre el DOBLE que els del 5)?`,
+            extend: `Com t'ajuda saber la taula del 10 per endevinar ràpid la del 5?`
+          },
+          alwaysNever: {
+            title: `Conjectura: La taula del 2 sempre acaba en parell`,
+            entry: `Afirmació: «Tots els números de la fila del 2 acaben en 0, 2, 4, 6 o 8». Sempre, de vegades o mai?`,
+            investigate: `Pinta la fila del 2 i comprova totes les caselles des del 2 fins al 20!`,
+            extend: `I què passa a la fila del 5? En quines dues xifres acaben sempre els números de la fila del 5?`
+          },
+          pairGame: {
+            title: `Joc en parelles: Els dobles a la taula`,
+            entry: `Activeu «Amaga productes». Un infant clica una casella de la fila del 2 (o del 5 o del 10) i la parella ha de dir el número abans de destapar-lo!`,
+            investigate: `Jugueu 6 rondes alternant torns i celebrant cada encert!`,
+            extend: `Ara proveu de destapar parelles bessones com 2×5 i 5×2: sempre donen el mateix!`
+          }
         },
-        sameDiff: {
-          title: `Fila del 3 vs. Fila del 6 (o ×4 vs. ×8)`,
-          entry: `Pinta amb dos colors diferents els múltiples del 3 i els múltiples del 6 (o dues files relacionades).`,
-          investigate: `Quines caselles coincideixen i quina relació numèrica hi ha entre cada parella de números d'una columna?`,
-          extend: `Com t'ajuda aquesta relació a deduir la taula del 6 o del 8 en mode «Amaga productes»?`
+        CM: {
+          lthc: {
+            title: `Simetries i trucs de la taula 10×10`,
+            entry: `Pinta amb el mateix color totes les caselles on apareix el número 12 (i després el 24) i observa la seva simetria respecte a la diagonal.`,
+            investigate: `Compara la fila del 2, la del 4 i la del 8 (o la del 3 i la del 6): descobreix com deduir una fila a partir d'una altra i guarda 2 regularitats.`,
+            extend: `Activa «Amaga productes»: com dedueixes 7×6 sumant 5×6 + 2×6 sense memoritzar-lo de memòria?`
+          },
+          sameDiff: {
+            title: `Fila del 3 vs. Fila del 6 (i ×4 vs. ×8)`,
+            entry: `Pinta la fila del 3 i la fila del 6 amb dos colors diferents.`,
+            investigate: `Quina relació hi ha entre cada parella de caselles de la mateixa columna? (La del 6 és el doble de la del 3!)`,
+            extend: `Si sumes cada casella de la fila del 2 amb la de la fila del 5, quina fila sencera obtens? (La del 7!)`
+          },
+          alwaysNever: {
+            title: `Conjectura: L'ordre dels factors`,
+            entry: `Afirmació: «A la taula pitagòrica, a×b i b×a sempre donen el mateix i són simètrics respecte a la diagonal». Sempre, de vegades o mai?`,
+            investigate: `Passa el ratolí per diverses caselles observant el ressaltat simètric automàtic!`,
+            extend: `Quantes multiplicacions de les 100 de la taula t'estalvies de memoritzar gràcies a aquesta simetria? (45 de 100!)`
+          },
+          pairGame: {
+            title: `Batalla de deducció: Taula buida`,
+            entry: `Activeu «Amaga productes». Un alumne assenyala una casella (ex. 6×8) i la parella explica el seu truc de càlcul abans de destapar-la.`,
+            investigate: `Només valen deduccions (dobles, suma de files, ×10 menys una vegada…), no recitar la taula des de l'1!`,
+            extend: `Quina casella us ha costat més i quin truc genial heu inventat per deduir-la en 2 segons?`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura de la taula: Parells i Senars`,
-          entry: `Afirmació: «Si multipliques un nombre parell per qualsevol altre nombre, el resultat és PARELL». Sempre, de vegades o mai?`,
-          investigate: `Prem «Parells / Senars» i comprova on queden concentrades les 25 caselles senars de tota la taula!`,
-          extend: `Explica per què exactament 3/4 parts (75%) de la taula pitagòrica són nombres parells.`
-        },
-        pairGame: {
-          title: `Batalla de deducció: Taula buida`,
-          entry: `Activeu «Amaga productes». Un jugador assenyala una casella (ex. 7×8) i l'altre ha d'explicar COM la dedueix abans de destapar-la.`,
-          investigate: `Valen estratègies com dobles (7×4×2), descomposició (5×8 + 2×8) o simetria (8×7)!`,
-          extend: `Quina és la casella més difícil de deduir de tota la taula i quin és el millor truc per recordar-la?`
+        CS: {
+          lthc: {
+            title: `Divisors, quadrats i paritat a la taula 10×10`,
+            entry: `Pinta tots els múltiples comuns del 2 i del 3 (on es creuen les dues files/columnes) i comprova que formen exactament els múltiples de 6.`,
+            investigate: `Investiga quants cops apareixen el 12, el 16, el 24 i el 25 a la taula i guarda almenys 2 conjectures sobre divisors i quadrats.`,
+            extend: `Quins nombres de tota la taula apareixen un nombre SENAR de vegades? Per què són exactament els quadrats perfectes de la diagonal?`
+          },
+          sameDiff: {
+            title: `Parells (75%) vs. Senars (25%) a la taula`,
+            entry: `Prem «Parells / Senars» i observa el patró de tauler d'escacs incomplet que apareix.`,
+            investigate: `Per què només hi ha 25 caselles senars i 75 de parells? En quines files i columnes es concentren els senars?`,
+            extend: `Demostra per què «senar × senar = senar» mentre que qualsevol multiplicació amb un factor parell dona sempre parell.`
+          },
+          alwaysNever: {
+            title: `Conjectura dels rectangles 2×2 en creu`,
+            entry: `Afirmació: «En qualsevol rectangle de 2×2 caselles de la taula pitagòrica, el producte de les dues diagonals en creu és sempre igual». Sempre, de vegades o mai?`,
+            investigate: `Prova-ho en 3 rectangles diferents (ex. 6, 8 / 9, 12 → 6×12 = 72 i 8×9 = 72!).`,
+            extend: `Demostra-ho algebraicament per a qualsevol posició (a×c)·(b×d) = (a×d)·(b×c)!`
+          },
+          pairGame: {
+            title: `Repte en parelles: Caçadors de salts a la diagonal`,
+            entry: `Premeu «Diagonal» i calculeu les diferències entre quadrats consecutius (1 → 4 → 9 → 16 → 25 → 36…).`,
+            investigate: `Quina seqüència de nombres surt? (+3, +5, +7, +9, +11… tots els senars seguits!) Prediu quant és 11² i 12² usant aquesta regla!`,
+            extend: `Podeu comprovar si la suma dels primers k nombres senars (1 + 3 + 5 + …) sempre dona k²?`
+          }
         }
       },
+
+      /* ---------------- 13. LABORATORI DE DAUS ---------------- */
       daus: {
-        lthc: {
-          title: `Cursa de cavalls: 1 dau vs. 2 daus`,
-          entry: `Amb 2 daus, tria el teu número favorit (2–12), fes 50 tirades i observa l'histograma.`,
-          investigate: `Arriba a 200 tirades i compara-ho amb el mode «1 dau». Quin gràfic queda pla i quin fa forma de muntanya?`,
-          extend: `Activa «Taula 6×6» i «% teòric»: per què el 7 guanya tantes vegades i el 2 o el 12 gairebé mai?`
+        CI: {
+          lthc: {
+            title: `El joc d'1 dau: Totes les cares tenen la mateixa sort?`,
+            entry: `Tria el mode «1 dau». Fes clic sobre el dau 10 vegades i mira quina cara ha sortit més.`,
+            investigate: `Prem «+50» tirades i observa totes 6 barres! Quina cara creies que guanyaria i com queden ara les barres? Guarda la troballa.`,
+            extend: `Si tires 1 dau una sola vegada, és més fàcil treure un 6 o un 1, o tots dos tenen les mateixes oportunitats?`
+          },
+          sameDiff: {
+            title: `10 tirades vs. 100 tirades amb 1 dau`,
+            entry: `En mode «1 dau», fes 10 tirades i captura el gràfic a «Posa en comú»; després prem «+50» dues vegades i torna a capturar.`,
+            investigate: `Quan les barres queden més igualades: amb poques tirades o amb moltes tirades?`,
+            extend: `Si ara tries «2 daus», quin és el número més petit que pot sortir? (2!) Pot sortir un 1 amb dos daus? (Mai!)`
+          },
+          alwaysNever: {
+            title: `Conjectura: El 6 costa més de treure?`,
+            entry: `Afirmació: «Quan tirem 1 sol dau, el número 6 és el més difícil de treure». Sempre, de vegades o mai?`,
+            investigate: `Fes 200 tirades amb 1 dau i compara l'alçada de la barra del 6 amb la de l'1, el 2, el 3, el 4 i el 5!`,
+            extend: `Per què quan juguem al parxís ens sembla que el 6 costa molt de sortir? (Perquè només volem 1 cara de les 6!)`
+          },
+          pairGame: {
+            title: `Cursa en parelles amb 1 dau`,
+            entry: `En mode «1 dau», un jugador guanya punt si surt 1, 2 o 3; l'altre guanya si surt 4, 5 o 6.`,
+            investigate: `Tireu el dau clicant-lo 10 vegades i mireu qui guanya! Després premeu «+50» — és un joc just per a tots dos?`,
+            extend: `Inventeu un altre repartiment just amb 1 dau (per exemple: parells vs. senars!).`
+          }
         },
-        sameDiff: {
-          title: `Distribució d'1 dau vs. Suma de 2 daus`,
-          entry: `Fes 200 tirades amb 1 dau, captura l'histograma a «Posa en comú», i fes-ne 200 més amb 2 daus i torna a capturar.`,
-          investigate: `Compara les dues captures costat per costat: per què en una totes les barres són semblants i en l'altra no?`,
-          extend: `Què creus que passaria si suméssim 3 daus (del 3 al 18)? Quins números guanyarien?`
+        CM: {
+          lthc: {
+            title: `Cursa de cavalls: 1 dau vs. 2 daus`,
+            entry: `En mode «2 daus», tria el teu número favorit (del 2 al 12) i fes 50 tirades per veure com puja.`,
+            investigate: `Arriba a 200 tirades i compara-ho amb el mode «1 dau». Quin gràfic queda pla i quin dibuixa una muntanya al centre? Guarda-ho!`,
+            extend: `Obre la «Taula 6×6» i compta de quantes maneres diferents pot sortir el 7 (6 maneres!) comparat amb el 2 o el 12 (només 1 manera!).`
+          },
+          sameDiff: {
+            title: `Gràfic pla (1 dau) vs. Muntanya (2 daus)`,
+            entry: `Fes 200 tirades amb «1 dau», captura'l a «Posa en comú», i fes 200 tirades amb «2 daus» i captura'l al costat.`,
+            investigate: `Què tenen diferent la forma dels dos histogrames? Per què amb 2 daus els números del mig (6, 7, 8) guanyen gairebé sempre?`,
+            extend: `Si tornéssim a jugar a la cursa de cavalls amb 2 daus, quin número triaries ara i per què?`
+          },
+          alwaysNever: {
+            title: `Conjectura: El 7 i el 12 tenen la mateixa sort?`,
+            entry: `Afirmació: «Amb 2 daus, treure suma 12 és igual de fàcil que treure suma 7 perquè depèn de la sort». Sempre, de vegades o mai?`,
+            investigate: `Fes 200 tirades amb 2 daus i obre la «Taula 6×6» per veure totes les parelles que sumen 7 vs. la sola parella (6+6) que suma 12!`,
+            extend: `Quin altre número té exactament les mateixes possibilitats que el 2? (El 12!) I que el 5? (El 9!)`
+          },
+          pairGame: {
+            title: `Joc en parelles: És just aquest joc de 2 daus?`,
+            entry: `Jugador A guanya si surt suma 5, 6, 7 o 8; Jugador B guanya amb la resta (2, 3, 4, 9, 10, 11, 12). Qui creieu que guanyarà?`,
+            investigate: `Feu 50 tirades per comprovar-ho i després compteu caselles a la «Taula 6×6» (A té 20 caselles; B només 16!).`,
+            extend: `Canvieu un sol número de bàndol per intentar que el joc quedi molt més igualat!`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura dels daus: Tots tenen la mateixa sort?`,
-          entry: `Afirmació: «Amb 2 daus, treure suma 12 és igual de probable que treure suma 7 perquè depèn de la sort». Sempre, de vegades o mai?`,
-          investigate: `Posa-ho a prova amb 200 tirades i destapa la taula 6×6 per comptar els casos favorables de cada suma.`,
-          extend: `Quines dues sumes diferents tenen exactament la mateixa probabilitat que el 4? (Resposta: el 10, totes dues 3/36!).`
-        },
-        pairGame: {
-          title: `Joc en parelles: Dissenya un joc just amb 2 daus`,
-          entry: `Jugador A guanya si surt suma 6, 7 o 8; Jugador B guanya amb la resta (2,3,4,5,9,10,11,12). És just aquest joc?`,
-          investigate: `Feu 50 tirades per comprovar qui guanya més, i després mireu la taula 6×6 (A té 5+6+5=16/36; B té 20/36!).`,
-          extend: `Modifiqueu el repartiment de números perquè els dos jugadors tinguin exactament 18/36 (50% i 50%)!`
+        CS: {
+          lthc: {
+            title: `Model teòric (Taula 6×6) vs. Freqüències (2 daus)`,
+            entry: `Activa «2 daus», «Taula 6×6» i «% teòric». Fes 50 tirades i compara les barres amb la línia teòrica.`,
+            investigate: `Augmenta fins a 400 tirades (+200 dues vegades): observa com convergeix l'histograma cap a la distribució triangular teòrica i guarda 2 captures (50 vs. 400).`,
+            extend: `Calcula la probabilitat exacta (fracció irreduïble i %) de treure suma 7 (6/36 = 1/6 ≈ 16,7%), suma parella (18/36 = 50%) i suma > 9 (6/36 = 1/6).`
+          },
+          sameDiff: {
+            title: `Equiprobabilitat vs. No-equiprobabilitat`,
+            entry: `Compara el % teòric d'1 dau (16,7% totes les cares) amb el de 2 daus (del 2,8% al 16,7%).`,
+            investigate: `Per què els 36 parells ordenats (dau 1, dau 2) SÍ són equiprobables (1/36 cadascun) però les 11 sumes possibles NO ho són?`,
+            extend: `Què creus que passaria amb la suma de 3 daus (del 3 al 18)? Quants casos totals hi hauria (6³ = 216) i quines sumes serien les més probables (10 i 11)?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Diferència o producte de 2 daus`,
+            entry: `Afirmació: «Amb 2 daus, és igual de probable que la suma sigui un nombre parell que un nombre senar». Sempre, de vegades o mai?`,
+            investigate: `Compta a la «Taula 6×6» quantes caselles sumen parell (18/36 = 50%) i quantes senar (18/36 = 50%), i comprova-ho amb 200 tirades!`,
+            extend: `I si en lloc de SUMAR els dos daus, els MULTIPLIQUÉSSIM? Continuaria sent 50% parell i 50% senar? (No! 75% parell, 25% senar!)`
+          },
+          pairGame: {
+            title: `Repte en parelles: Dissenya un joc 100% just (18/36)`,
+            entry: `A partir de la «Taula 6×6», repartiu les sumes del 2 al 12 entre Jugador A i Jugador B de manera que cadascú tingui EXACTAMENT 18/36 (50%)!`,
+            investigate: `Trobeu un repartiment diferent del clàssic «parells vs. senars» (ex. A = {6, 7, 8, 2, 12} = 5+6+5+1+1 = 18/36!) i poseu-lo a prova amb 200 tirades.`,
+            extend: `Podeu dissenyar un joc exactament just per a 3 jugadors (12/36 cadascú)? Comproveu-ho sumant les caselles!`
+          }
         }
       },
+
+      /* ---------------- 14. RULETA D'ATZAR ---------------- */
       ruleta: {
-        lthc: {
-          title: `Arquitectes de ruletes d'atzar`,
-          entry: `Edita els sectors de la ruleta perquè un color sigui clarament el més probable i comprova-ho amb 20 girs.`,
-          investigate: `Crea una ruleta de 6 o 8 sectors on dos colors tinguin exactament la mateixa probabilitat i un tercer en tingui el doble.`,
-          extend: `Fes 100 girs i compara la freqüència observada (%) amb la probabilitat teòrica (fracció). Per què s'hi apropa però no és exacta?`
+        CI: {
+          lthc: {
+            title: `Crea una ruleta on guanyi el teu color!`,
+            entry: `Tria 4 sectors i desactiva «Mostra probabilitat teòrica». Pinta 3 sectors del teu color preferit i 1 d'un altre color.`,
+            investigate: `Gira la ruleta 10 vegades (o prem «+10»): quin color surt més vegades? Guarda la teva ruleta!`,
+            extend: `Ara fes una ruleta de 4 sectors on dos colors tinguin EXACTAMENT les mateixes oportunitats de guanyar (2 i 2).`
+          },
+          sameDiff: {
+            title: `Ruleta justa vs. Ruleta carregada`,
+            entry: `Carrega el preset «Justa» (4 colors iguals), observa-la i compara-la amb el preset «Carregada».`,
+            investigate: `En quina ruleta és més fàcil endevinar quin color sortirà? Per què l'altra diem que és «justa»?`,
+            extend: `Pots pintar una ruleta on el color vermell sigui IMPOSSIBLE que surti? Com?`
+          },
+          alwaysNever: {
+            title: `Conjectura: El color més gran guanya sempre?`,
+            entry: `Afirmació: «Si pinto 3 trossos blaus i només 1 tros groc, en girar la ruleta 1 vegada sortirà SEMPRE blau». Sempre, de vegades o mai?`,
+            investigate: `Gira la ruleta 10 vegades d'una en una: ha sortit algun cop el groc encara que sigui més petit?`,
+            extend: `Quina diferència hi ha entre «és més fàcil que surti blau» i «és segur que sortirà blau»?`
+          },
+          pairGame: {
+            title: `Joc en parelles: Aquesta ruleta és justa?`,
+            entry: `Un infant pinta una ruleta de 4 o 6 sectors amb 2 colors i pregunta a la parella: «És justa per jugar-hi tots dos?».`,
+            investigate: `L'altre diu si és justa o no i per què, i si és injusta la modifica canviant el mínim de sectors!`,
+            extend: `Feu una ruleta justa de 6 sectors per a 3 jugadors (2 sectors cadascú)!`
+          }
         },
-        sameDiff: {
-          title: `Ruleta de 4 sectors vs. Ruleta de 8 sectors`,
-          entry: `Compara una ruleta de 4 sectors (2 blaus, 2 grocs) amb una de 8 sectors (4 blaus, 4 grocs).`,
-          investigate: `Què és igual (probabilitat 1/2 = 50% cadascun!) i què és diferent (nombre de divisions)?`,
-          extend: `Si els 4 sectors blaus estan alternats (blau-groc-blau-groc…) en lloc d'estar junts, canvia la probabilitat?`
+        CM: {
+          lthc: {
+            title: `Arquitectes de ruletes (6 i 8 sectors)`,
+            entry: `Tria 6 o 8 sectors i pinta la ruleta perquè un color tingui exactament el DOBLE de probabilitat que un altre.`,
+            investigate: `Fes 50 girs i observa si la barra del color doble surt aproximadament el doble de vegades; guarda 2 dissenys diferents.`,
+            extend: `Activa «Mostra probabilitat teòrica»: quina fracció té cada color a la teva ruleta?`
+          },
+          sameDiff: {
+            title: `4 sectors (2 blaus) vs. 8 sectors (4 blaus)`,
+            entry: `Construeix una ruleta de 4 sectors (2 blaus, 2 grocs) i després una de 8 sectors (4 blaus, 4 grocs).`,
+            investigate: `Què és igual (en totes dues la meitat de la ruleta és blava: 1/2!) i què és diferent (el nombre de talls)?`,
+            extend: `Si poses els 4 sectors blaus alternats (blau-groc-blau-groc) en lloc d'estar junts, canvia la probabilitat de sortir blau?`
+          },
+          alwaysNever: {
+            title: `Conjectura: 4 colors en 4 girs`,
+            entry: `Afirmació: «En una ruleta justa de 4 colors iguals, si la giro 4 vegades sortirà exactament una vegada cada color». Sempre, de vegades o mai?`,
+            investigate: `Fes 5 proves seguides de 4 girs (reiniciant cada vegada): quants cops han sortit exactament 1 de cada?`,
+            extend: `Ara fes 50 girs seguits: per què les barres s'assemblen molt més amb 50 girs que amb 4?`
+          },
+          pairGame: {
+            title: `Repte en parelles: Repte de fraccions a la ruleta`,
+            entry: `Un alumne demana una condició (ex. «vull 1/2 blau, 1/4 groc i 1/4 verd») i la parella construeix la ruleta.`,
+            investigate: `Comproveu-ho activant la probabilitat teòrica i fent 50 girs!`,
+            extend: `Ara proveu amb 8 sectors: «1/2 blau, 3/8 groc i 1/8 verd»!`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura de la ruleta justa`,
-          entry: `Afirmació: «En una ruleta justa de 4 colors (25% cadascun), si la giro 4 vegades sortirà una vegada cada color». Sempre, de vegades o mai?`,
-          investigate: `Fes diverses proves de 4 girs (i després de 50 girs) i observa la diferència entre mostres petites i grans!`,
-          extend: `Què vol dir realment que un color tingui una probabilitat del 25%?`
-        },
-        pairGame: {
-          title: `Repte en parelles: La ruleta misteriosa`,
-          entry: `Un alumne dissenya una ruleta de 8 sectors (amaguant la probabilitat teòrica) i proposa una aposta justa o injusta.`,
-          investigate: `L'altre alumne ha de calcular mentalment la fracció de cada color i posar-la a prova amb 50 girs.`,
-          extend: `Podeu dissenyar una ruleta justa per a 3 jugadors? Quants sectors necessiteu com a mínim?`
+        CS: {
+          lthc: {
+            title: `Disseny probabilístic: Fracció, decimal i %`,
+            entry: `Tria 8 o 10 sectors i dissenya una ruleta on un color tingui exactament el 50%, un altre el 30% i un tercer el 20% (en 10 sectors!).`,
+            investigate: `Fes 100 girs (+50 dues vegades) comparant el % experimental amb el % teòric i guarda les observacions.`,
+            extend: `Quants sectors necessites com a mínim per dissenyar una ruleta amb probabilitats 1/2, 1/3 i 1/6? (6 sectors!)`
+          },
+          sameDiff: {
+            title: `Ruleta de 8 sectors vs. Ruleta de 10 sectors`,
+            entry: `Prova d'aconseguir exactament un 25% (1/4) en una ruleta de 8 sectors i intenta-ho en una de 10 sectors.`,
+            investigate: `Per què 25% es pot construir exactament en 4 i 8 sectors (2/8), però NO en 6 ni en 10 sectors sencers?`,
+            extend: `Quins percentatges exactes (múltiples de 10% vs. múltiples de 12,5%) permet cada divisió de la ruleta?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Probabilitat del 25%`,
+            entry: `Afirmació: «Si un color té una probabilitat del 25%, en 100 girs la seva freqüència s'acostarà al 25%, però no té per què ser exactament 25». Sempre, de vegades o mai?`,
+            investigate: `Fes 3 experiments de 100 girs sobre la ruleta justa de 4 colors i anota els resultats reals obtinguts (ex. 23%, 28%, 24%).`,
+            extend: `Com canvia el marge de variació si fas 20 girs vs. 200 girs?`
+          },
+          pairGame: {
+            title: `Repte en parelles: La ruleta justa per a 3 o 4`,
+            entry: `Un alumne crea una ruleta de 8 o 10 sectors amagant la probabilitat teòrica i proposa un joc de punts (ex. blau = 1 punt, groc = 3 punts).`,
+            investigate: `La parella calcula l'esperança de cada jugador (sectors × punts) per descobrir si l'aposta és justa abans de fer 100 girs!`,
+            extend: `Dissenyeu una ruleta asimètrica (ex. 6 blaus i 2 grocs) però amb un sistema de punts que la faci 100% justa (blau 1 pt, groc 3 pts)!`
+          }
         }
       },
+
+      /* ---------------- 15. GRÀFICS I MITJANA (ESTADÍSTICA) ---------------- */
       estadistica: {
-        lthc: {
-          title: `Equilibristes de dades (Mitjana = ${cycle === "CI" ? 3 : cycle === "CM" ? 5 : 6})`,
-          entry: `Observa el gràfic de torres i prem «⚖️ Anivella les torres» per descobrir visualment la mitjana.`,
-          investigate: `Construeix 2 conjunts DIFERENTS de 5 torres que tinguin exactament la mateixa mitjana (sense fer totes les torres iguals!) i guarda'ls.`,
-          extend: `Com pots modificar dues torres alhora sense que la línia de la mitjana es mogui ni un mil·límetre?`
+        CI: {
+          lthc: {
+            title: `Llegim i canviem les torres de dades!`,
+            entry: `Observa el gràfic de «📚 Llibres llegits»: quina torre és la més alta? Quina és la més baixa? Quants blocs té cada torre?`,
+            investigate: `Fes clic a «+» i «−» per posar totes les torres a la mateixa alçada (ex. 4 blocs cada una) i guarda la teva troballa.`,
+            extend: `Prem «⚖️ Anivella les torres» en un altre conjunt (ex. «🐶 Mascotes»): què ha fet el botó amb els blocs de les torres altes?`
+          },
+          sameDiff: {
+            title: `Torre més alta vs. Torre més baixa`,
+            entry: `En «📚 Llibres llegits», mira la torre més alta i la torre més baixa.`,
+            investigate: `Quants blocs li falten a la torre més baixa per arribar a ser igual d'alta que la més alta?`,
+            extend: `Si treus 1 bloc d'una torre alta i el poses a una torre baixa, canvia el TOTAL de blocs del gràfic?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Repartir a parts iguals`,
+            entry: `Afirmació: «Si passo blocs d'una torre alta a una torre baixa, el total de blocs de totes les torres juntes es queda igual». Sempre, de vegades o mai?`,
+            investigate: `Comprova-ho clicant «−» en una torre i «+» en una altra, mirant el total de dades!`,
+            extend: `Quan repartim tots els blocs perquè les 5 torres quedin iguals, hem trobat el repartiment just (la mitjana)!`
+          },
+          pairGame: {
+            title: `Joc en parelles: Fes les torres del grup`,
+            entry: `Un infant diu 5 nombres petits (del 1 al 6) i la parella els construeix amb les torres del gràfic.`,
+            investigate: `Descobriu junts quina torre guanya (la moda/màxim) i quants blocs hi ha en total!`,
+            extend: `Intenteu moure blocs perquè totes 5 torres quedin exactament a la mateixa alçada!`
+          }
         },
-        sameDiff: {
-          title: `Mitjana vs. Mediana davant un valor extrem`,
-          entry: `Construeix 4 torres baixes (ex. 2, 2, 2, 2) i 1 torre molt alta (12), i compara la Mitjana amb la Mediana.`,
-          investigate: `Quina mesura representa millor el grup real i per què la mitjana s'ha disparat cap amunt?`,
-          extend: `Canvia al conjunt «🚲 Transport»: per què en aquest gràfic té sentit la Moda però NO té sentit la Mitjana?`
+        CM: {
+          lthc: {
+            title: `Equilibristes de la mitjana (Mitjana = 4)`,
+            entry: `Observa el gràfic i prem «⚖️ Anivella les torres» per veure com la mitjana és l'alçada en repartir tots els blocs a parts iguals.`,
+            investigate: `Construeix 2 conjunts DIFERENTS de 5 torres (que NO siguin totes iguals!) que tinguin exactament Mitjana = 4 (total 20 blocs) i guarda'ls.`,
+            extend: `Com pots pujar una torre en +2 i modificar-ne una altra perquè la línia de la mitjana no es mogui ni un mil·límetre?`
+          },
+          sameDiff: {
+            title: `Dues classes amb la mateixa mitjana`,
+            entry: `Construeix «4, 4, 4, 4, 4» (mitjana 4), captura-ho a «Posa en comú», i després construeix «1, 2, 4, 6, 7» (també mitjana 4!).`,
+            investigate: `Què tenen igual (la mitjana = 4 i el total = 20!) i què tenen diferent (les diferències entre la torre alta i la baixa = el Rang)?`,
+            extend: `En quina de les dues classes les notes o llibres estan més repartits de manera desigual?`
+          },
+          alwaysNever: {
+            title: `Conjectura: La mitjana és sempre una de les torres?`,
+            entry: `Afirmació: «La mitjana sempre coincideix amb l'alçada d'alguna de les torres del gràfic». Sempre, de vegades o mai?`,
+            investigate: `Construeix 5 torres com «2, 2, 5, 5, 5» (mitjana 3,8!) o «2, 2, 2, 6, 8» (mitjana 4, i cap torre mesura 4!).`,
+            extend: `Pot ser mai la mitjana MÉS GRAN que la torre més alta o MÉS PETITA que la més baixa? Per què no?`
+          },
+          pairGame: {
+            title: `Repte en parelles: Mateixa mitjana, torres diferents`,
+            entry: `Les dues parelles heu de crear un gràfic de 5 torres amb Mitjana = 5 (total = 25 blocs).`,
+            investigate: `Una parella intenta que el RANG sigui molt petit (ex. 2) i l'altra que el RANG sigui el més gran possible! Compareu-ho a «Posa en comú».`,
+            extend: `Quina dada extra (a part de la mitjana) necessitem per descriure bé un grup?`
+          }
         },
-        alwaysNever: {
-          title: `Conjectura estadística`,
-          entry: `Afirmació: «La mitjana sempre és un número que apareix en alguna de les torres del gràfic». Sempre, de vegades o mai?`,
-          investigate: `Cerca un conjunt de 5 torres on la mitjana sigui un nombre decimal (ex. 3,4) o un enter que cap torre té!`,
-          extend: `I la mitjana pot ser alguna vegada MÉS GRAN que la torre més alta o MÉS PETITA que la més baixa? Per què?`
-        },
-        pairGame: {
-          title: `Repte en parelles: Mateixa mitjana, rang oposat`,
-          entry: `Les dues parelles heu de crear 5 torres amb mitjana 4 (total = 20 blocs).`,
-          investigate: `Una parella busca el RANG més petit possible i l'altra el RANG més gran possible! Captureu els dos gràfics a «Posa en comú».`,
-          extend: `Per què dos grups amb exactament la mateixa mitjana poden ser tan diferents en realitat?`
+        CS: {
+          lthc: {
+            title: `Mitjana, Mediana, Moda i valors extrems`,
+            entry: `Construeix 4 torres baixes (ex. 2, 2, 3, 3) i 1 torre molt alta (10) i observa simultàniament la Mitjana, la Mediana i la Moda.`,
+            investigate: `Modifica només la torre extrema (puja-la a 12): observa com es dispara la Mitjana mentre la Mediana NO es mou gens! Guarda 2 comparacions.`,
+            extend: `Canvia al conjunt «🚲 Transport»: justifica estadísticament per què en variables qualitatives té sentit la Moda però NO la Mitjana.`
+          },
+          sameDiff: {
+            title: `Mitjana vs. Mediana davant un outlier`,
+            entry: `Compara «2, 3, 3, 4, 3» (simètric) amb «2, 3, 3, 4, 13» (amb valor extrem) capturant tots dos a «Posa en comú».`,
+            investigate: `Quina mesura representa millor un alumne típic del segon grup? Quan convé informar de la mediana (ex. sous d'una empresa) en lloc de la mitjana?`,
+            extend: `Què hauria de passar perquè la Mitjana, la Mediana i la Moda coincidissin exactament en el mateix valor?`
+          },
+          alwaysNever: {
+            title: `Conjectura: Si afegeixo +1 a totes les torres…`,
+            entry: `Afirmació: «Si sumo +2 a totes les torres del gràfic, la mitjana, la mediana i la moda augmenten en +2, però el RANG no canvia». Sempre, de vegades o mai?`,
+            investigate: `Posa-ho a prova amb qualsevol gràfic sumant +2 a cada una de les 5 torres i observant els 4 indicadors!`,
+            extend: `I què passaria amb la mitjana i amb el rang si MULTIPLIQUÉSSIM totes les torres per 2? (Tots dos es dupliquen!)`
+          },
+          pairGame: {
+            title: `Repte en parelles: Enginyeria estadística inversa`,
+            entry: `En parella, construïu un conjunt de 5 torres que compleixi alhora: Mitjana = 5, Mediana = 4 i Moda = 4!`,
+            investigate: `Captureu la solució (ex. 3, 4, 4, 4, 10 → suma 25, mitjana 5, mediana 4, moda 4!) i busqueu si n'hi ha una altra de diferent.`,
+            extend: `Ara un repte propi: inventeu unes condicions de Mitjana, Mediana i Rang per desafiar una altra parella!`
+          }
         }
       }
     };
+  }
 
-    const spec = (TEMPLATES[materialId] && TEMPLATES[materialId][archetypeKey]) || TEMPLATES.reglets.lthc;
+  function generateActivity(materialId, cycle, archetypeKey) {
+    const safeCycle = (cycle === "CI" || cycle === "CM" || cycle === "CS") ? cycle : "CM";
+    const g = ML.GUIDES[materialId] || ML.GUIDES.reglets;
+    const arch = ARCHETYPES[archetypeKey] || ARCHETYPES.lthc;
+    const allTemplates = buildMaterialTemplates(safeCycle);
+
+    const matBlock = allTemplates[materialId] || allTemplates.reglets;
+    const cycBlock = matBlock[safeCycle] || matBlock.CM;
+    const spec = cycBlock[archetypeKey] || cycBlock.lthc;
+    const convByCycle = arch.conv[safeCycle] || arch.conv.CM;
+    const qBank = ML.GOOD_QUESTIONS_BY_CYCLE[safeCycle] || ML.GOOD_QUESTIONS_BY_CYCLE.CM;
+    const cycleMeta = ML.CYCLE_META[safeCycle];
 
     return {
       materialId,
       materialName: g.title,
-      cycle,
+      cycle: safeCycle,
+      cycleLabel: cycleMeta.label,
+      ageLabel: cycleMeta.age,
+      archetypeKey: archetypeKey || "lthc",
       archetypeName: arch.name,
       title: spec.title,
       entry: spec.entry,
       investigate: spec.investigate,
       extend: spec.extend,
       conversation: {
-        launch: arch.convLaunch,
-        explore: arch.convExplore,
-        share: arch.convShare,
+        launch: convByCycle.launch,
+        explore: convByCycle.explore,
+        share: convByCycle.share,
         questions: [
-          pick(ML.GOOD_QUESTIONS.llancament),
-          pick(ML.GOOD_QUESTIONS.desbloqueig),
-          g.questions[0],
-          pick(ML.GOOD_QUESTIONS.justificacio),
-          pick(ML.GOOD_QUESTIONS.extensio)
+          pick(qBank.llancament),
+          pick(qBank.desbloqueig),
+          pick(qBank.conjectures),
+          pick(qBank.justificacio),
+          pick(qBank.extensio)
         ]
       }
     };
@@ -8239,10 +9241,13 @@ window.MatesLab = window.MatesLab || {};
   ML.activityDetailsOpen = false;
   ML.activeGuideTab = "fonament";
   ML.activeQuestionCat = "llancament";
+  ML.activeQuestionCycle = "CM";
   ML.filterCycle = "all";
   ML.filterSense = "all";
   let currentGenerated = null;
 
+  ML.activeCycle = {};
+  ML.customCycleLoaded = {};
   ML.activeTierIdx = {};
   ML.hintLevel = {};
   ML.findings = {};
@@ -8251,6 +9256,9 @@ window.MatesLab = window.MatesLab || {};
   ML.classConclusion = {};
 
   ALL_TABS.forEach(t => {
+    const meta = ML.CATALOG && ML.CATALOG[t];
+    ML.activeCycle[t] = (meta && meta.cycles && meta.cycles[0]) || "CM";
+    ML.customCycleLoaded[t] = false;
     ML.activeTierIdx[t] = 0;
     ML.hintLevel[t] = 0;
     ML.findings[t] = [];
@@ -8384,10 +9392,16 @@ window.MatesLab = window.MatesLab || {};
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
-  ML.openMaterial = function (tab) {
+  ML.openMaterial = function (tab, forcedCycle) {
     ML.view = "workspace";
     ML.activeTab = tab;
     ML.activityDetailsOpen = false;
+
+    const targetCycle = forcedCycle || (ML.filterCycle !== "all" ? ML.filterCycle : null);
+    if (targetCycle && (!ML.customCycleLoaded[tab] || targetCycle !== ML.activeCycle[tab])) {
+      applyCycleActivity(tab, targetCycle, false);
+    }
+    ML.activeQuestionCycle = ML.activeCycle[tab] || "CM";
 
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
     const target = document.getElementById(`panel-${tab}`);
@@ -8512,18 +9526,24 @@ window.MatesLab = window.MatesLab || {};
     `).join("");
   }
 
-  function renderGoodQuestions(cat) {
-    if (!ML.GOOD_QUESTIONS || !ML.GOOD_QUESTIONS[cat]) return;
+  function renderGoodQuestions(cat, cycle) {
+    const safeCycle = cycle || ML.activeQuestionCycle || "CM";
+    const bank = (ML.GOOD_QUESTIONS_BY_CYCLE && ML.GOOD_QUESTIONS_BY_CYCLE[safeCycle]) || ML.GOOD_QUESTIONS;
+    if (!bank || !bank[cat]) return;
     ML.activeQuestionCat = cat;
+    ML.activeQuestionCycle = safeCycle;
     document.querySelectorAll(".q-cat-btn").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.qcat === cat);
     });
+    document.querySelectorAll(".q-cycle-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.qcycle === safeCycle);
+    });
     const list = document.getElementById("guideGoodQuestionsList");
     if (!list) return;
-    list.innerHTML = ML.GOOD_QUESTIONS[cat].map(q => `<li>${escapeHtml(q)}</li>`).join("");
+    list.innerHTML = bank[cat].map(q => `<li>${escapeHtml(q)}</li>`).join("");
   }
 
-  /* -------------------- Generador d'Activitats Riques i Guia de Conversa -------------------- */
+  /* -------------------- Generador d'Activitats Riques per Edat i Guia de Conversa -------------------- */
   function populateGeneratorMaterials() {
     const sel = document.getElementById("genMaterialSel");
     if (!sel) return;
@@ -8539,7 +9559,7 @@ window.MatesLab = window.MatesLab || {};
     const act = ML.generator.generateActivity(matId, cycle, archetype);
     currentGenerated = act;
 
-    document.getElementById("genMetaBadge").textContent = `${act.cycle} · ${act.materialName}`;
+    document.getElementById("genMetaBadge").textContent = `${act.cycle} (${act.ageLabel}) · ${act.materialName}`;
     document.getElementById("genActTitle").textContent = act.title;
     document.getElementById("genActEntry").textContent = act.entry;
     document.getElementById("genActInvestigate").textContent = act.investigate;
@@ -8558,21 +9578,22 @@ window.MatesLab = window.MatesLab || {};
     const matSel = document.getElementById("genMaterialSel");
     const cycSel = document.getElementById("genCycleSel");
     if (matSel) matSel.value = matId;
-    const meta = ML.CATALOG[matId];
-    if (cycSel && meta && meta.cycles && !meta.cycles.includes(cycSel.value)) {
-      cycSel.value = meta.cycles[0];
+    if (cycSel) {
+      const preferredCycle = ML.view === "workspace"
+        ? ML.activeCycle[matId]
+        : (ML.filterCycle !== "all" ? ML.filterCycle : ML.activeCycle[matId]);
+      cycSel.value = preferredCycle || "CM";
     }
     runGenerator();
     document.getElementById("generatorModal").classList.remove("hidden");
   }
 
-  function applyGeneratedActivity() {
-    if (!currentGenerated) return;
-    const act = currentGenerated;
+  function applyActivityObject(act) {
+    if (!act) return;
     const task = ML.LTHC_TASKS[act.materialId];
     if (task && task.tiers && task.tiers.length >= 3) {
       task.title = act.title;
-      task.cycle = act.cycle;
+      task.cycle = `${act.cycle} · ${act.ageLabel}`;
       task.tiers[0].prompt = act.entry;
       task.tiers[0].hints = [
         "Comença provant un cas senzill al tauler i prem «📌 Guarda troballa» quan trobis la primera solució.",
@@ -8599,22 +9620,40 @@ window.MatesLab = window.MatesLab || {};
       ML.GUIDES[act.materialId].questions = act.conversation.questions.slice();
     }
 
+    ML.activeCycle[act.materialId] = act.cycle;
+    ML.customCycleLoaded[act.materialId] = true;
+    ML.activeQuestionCycle = act.cycle;
     ML.activeTierIdx[act.materialId] = 0;
     ML.hintLevel[act.materialId] = 0;
     ML.findings[act.materialId] = [];
+  }
 
+  function applyCycleActivity(tab, cycle, shouldRender) {
+    if (!ML.generator) return;
+    const act = ML.generator.generateActivity(tab, cycle, "lthc");
+    applyActivityObject(act);
+    if (shouldRender) {
+      ML.renderGuide();
+      ML.renderChallenges();
+    }
+  }
+
+  function applyGeneratedActivity() {
+    if (!currentGenerated) return;
+    const act = currentGenerated;
+    applyActivityObject(act);
     document.getElementById("generatorModal").classList.add("hidden");
-    ML.openMaterial(act.materialId);
+    ML.openMaterial(act.materialId, act.cycle);
   }
 
   function exportGeneratedActivity() {
     if (!currentGenerated) return;
     const act = currentGenerated;
     const lines = [
-      `MATESLAB · ACTIVITAT RICA I GUIA DE CONVERSA`,
-      `============================================`,
+      `MATESLAB · ACTIVITAT RICA PER EDAT I GUIA DE CONVERSA`,
+      `=====================================================`,
       `Material: ${act.materialName}`,
-      `Cicle: ${act.cycle}`,
+      `Etapa / Edat: ${act.cycleLabel}`,
       `Format: ${act.archetypeName}`,
       `Títol: ${act.title}`,
       ``,
@@ -8623,7 +9662,7 @@ window.MatesLab = window.MatesLab || {};
       `  ★★ Investigació: ${act.investigate}`,
       `  ★★★ Sostre alt: ${act.extend}`,
       ``,
-      `GUIA DE CONVERSA PER AL PROFESSORAT:`,
+      `GUIA DE CONVERSA PER AL PROFESSORAT (${act.cycle} · ${act.ageLabel}):`,
       `  1. Llançament (Q0): ${act.conversation.launch}`,
       `  2. Durant l'exploració: ${act.conversation.explore}`,
       `  3. Posa en comú i tancament: ${act.conversation.share}`,
@@ -8857,11 +9896,18 @@ window.MatesLab = window.MatesLab || {};
     const task = ML.LTHC_TASKS[ML.activeTab];
     const idx = ML.activeTierIdx[ML.activeTab] || 0;
     const tier = task.tiers[idx];
+    const activeCyc = ML.activeCycle[ML.activeTab] || "CM";
+    const metaCyc = ML.CYCLE_META && ML.CYCLE_META[activeCyc];
 
     document.getElementById("taskStarBadge").textContent = tier.stars;
+    document.getElementById("taskCycleBadge").textContent = metaCyc ? `${activeCyc} · ${metaCyc.age.replace(" anys", "")}` : activeCyc;
     document.getElementById("taskTitle").textContent = task.title;
     document.getElementById("taskCycle").textContent = task.cycle;
     document.getElementById("challengePrompt").textContent = tier.prompt;
+
+    document.querySelectorAll(".task-cycle-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.taskCycle === activeCyc);
+    });
 
     const det = document.getElementById("activityDetails");
     det.classList.toggle("hidden", !ML.activityDetailsOpen);
@@ -8945,7 +9991,8 @@ window.MatesLab = window.MatesLab || {};
 
     document.getElementById("copyStudentLinkBtn").addEventListener("click", () => {
       const base = window.location.href.split("?")[0].split("#")[0];
-      const url = `${base}?mode=alumnat#${ML.activeTab}`;
+      const cyc = ML.activeCycle[ML.activeTab] || "CM";
+      const url = `${base}?mode=alumnat&cicle=${cyc}#${ML.activeTab}`;
       const btn = document.getElementById("copyStudentLinkBtn");
       const showCopied = () => {
         btn.textContent = "✅ Copiat!";
@@ -8960,10 +10007,16 @@ window.MatesLab = window.MatesLab || {};
       }
     });
 
-    // Collapsible Activity Ribbon Details
+    // Collapsible Activity Ribbon Details + Inline Age/Cycle Switcher
     document.getElementById("toggleActivityDetailsBtn").addEventListener("click", () => {
       ML.activityDetailsOpen = !ML.activityDetailsOpen;
       ML.renderChallenges();
+    });
+
+    document.querySelectorAll(".task-cycle-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        applyCycleActivity(ML.activeTab, btn.dataset.taskCycle, true);
+      });
     });
 
     document.getElementById("challengeHintBtn").addEventListener("click", () => {
@@ -9027,9 +10080,12 @@ window.MatesLab = window.MatesLab || {};
       updatePrintSummary();
     });
 
-    // Conversation Good Questions category tabs
+    // Conversation Good Questions category & cycle/age tabs
     document.querySelectorAll(".q-cat-btn").forEach(btn => {
-      btn.addEventListener("click", () => renderGoodQuestions(btn.dataset.qcat));
+      btn.addEventListener("click", () => renderGoodQuestions(btn.dataset.qcat, ML.activeQuestionCycle));
+    });
+    document.querySelectorAll(".q-cycle-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderGoodQuestions(ML.activeQuestionCat, btn.dataset.qcycle));
     });
 
     // Activity Generator & Conversation Guide Modal
@@ -9075,16 +10131,19 @@ window.MatesLab = window.MatesLab || {};
     ML.pitagorica.init();
 
     renderTalkMoves();
-    renderGoodQuestions("llancament");
+    renderGoodQuestions("llancament", "CM");
 
     const params = new URLSearchParams(window.location.search);
     ML.setRoleMode(params.get("mode") === "alumnat" ? "alumnat" : "docent");
     ML.setGuideSubTab("fonament");
 
+    const urlCycle = (params.get("cicle") || "").toUpperCase();
+    const validUrlCycle = (urlCycle === "CI" || urlCycle === "CM" || urlCycle === "CS") ? urlCycle : null;
+
     // Direct deep link opens that material; root URL opens the clean Home Selection Page!
     const hashTab = (window.location.hash || "").replace("#", "");
     if (ALL_TABS.includes(hashTab)) {
-      ML.openMaterial(hashTab);
+      ML.openMaterial(hashTab, validUrlCycle);
     } else {
       ML.showHome();
     }
