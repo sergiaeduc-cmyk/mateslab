@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MatesLab — Laboratori Manipulatiu de Matemàtiques per a Primària</title>
   <meta name="author" content="Sergi Sànchez Martí" />
-  <meta name="description" content="Laboratori manipulatiu digital amb 15 entorns interactius de matemàtiques per a Educació Primària, activitats riques per edat i guia docent. Disseny de Sergi Sànchez Martí, basat en idees del Programa Florence i NRICH MATHS." />
+  <meta name="description" content="Laboratori manipulatiu digital amb 15 entorns interactius de matemàtiques per a Educació Primària, activitats riques per edat i guia docent. Disseny de Sergi Sànchez Martí, basat en el Programa Florence i NRICH MATHS." />
   <meta property="og:title" content="MatesLab · Laboratori Manipulatiu de Matemàtiques" />
-  <meta property="og:description" content="15 materials manipulatius interactius en català i guia didàctica per a Educació Primària. Disseny de Sergi Sànchez Martí, basat en idees del Programa Florence i NRICH MATHS." />
+  <meta property="og:description" content="15 materials manipulatius interactius en català i guia didàctica per a Educació Primària. Disseny de Sergi Sànchez Martí, basat en el Programa Florence i NRICH MATHS." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxZDRlZDgiLz4KICA8cmVjdCB4PSIxMiIgeT0iMTQiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmYWNjMTUiLz4KICA8cmVjdCB4PSIzMiIgeT0iMTQiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmOTczMTYiLz4KICA8cmVjdCB4PSIxMiIgeT0iMjgiIHdpZHRoPSI0MCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiMyMmM1NWUiLz4KICA8cmVjdCB4PSIxMiIgeT0iNDIiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNlYzQ4OTkiLz4KICA8cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmOGZhZmMiLz4KPC9zdmc+Cg==" />
   <style>
@@ -2161,6 +2161,150 @@ html, body {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 14%, transparent);
 }
 
+/* ==========================================================================
+   Millores Alumnat (TTS, Progrés graons) i Mode Pissarra Interactiva (PDI)
+   ========================================================================== */
+
+.speak-btn {
+  flex-shrink: 0;
+  padding: 4px 8px;
+}
+.speak-btn.speaking {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+}
+
+.tier-btn.tier-done {
+  border-color: #16a34a;
+}
+.tier-btn.tier-done:not(.active) {
+  color: #15803d;
+  background: color-mix(in srgb, #16a34a 10%, var(--surface));
+}
+
+body.pdi-mode .site-header,
+body.pdi-mode .site-footer {
+  display: none !important;
+}
+
+body.pdi-mode .app-shell {
+  max-width: 1520px;
+  padding: 12px 18px 92px;
+}
+
+body.pdi-mode .activity-prompt-inline {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+body.pdi-mode .btn {
+  min-height: 38px;
+  font-size: 14px;
+}
+
+body.pdi-mode .btn-sm {
+  min-height: 34px;
+  font-size: 13px;
+}
+
+.pdi-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.pdi-canvas.drawing-enabled {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.pdi-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 70;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: calc(100vw - 20px);
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+}
+
+.pdi-dock-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-right: 8px;
+  border-right: 1px solid var(--border);
+}
+.pdi-dock-group:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.pdi-tool-btn.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+}
+
+.pdi-color-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--border-strong);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 120ms ease;
+}
+.pdi-color-dot:hover { transform: scale(1.12); }
+.pdi-color-dot.active {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 2.5px var(--primary);
+}
+
+.pdi-timer-display {
+  font-size: 13.5px;
+  font-weight: 800;
+  min-width: 44px;
+  text-align: center;
+  color: var(--text);
+}
+
+.pdi-timer-box.timer-done .pdi-timer-display {
+  color: #dc2626;
+  animation: pdiPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes pdiPulse {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0.55; transform: scale(1.08); }
+}
+
+@media (max-width: 820px) {
+  .pdi-dock {
+    border-radius: var(--radius-md);
+    bottom: 8px;
+  }
+  .pdi-dock-group {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+
   </style>
 </head>
 <body>
@@ -2184,10 +2328,13 @@ html, body {
       </div>
 
       <div class="header-actions">
-        <div class="role-switch" role="group" aria-label="Mode de visualització">
+        <div id="roleSwitchGroup" class="role-switch" role="group" aria-label="Mode de visualització">
           <button id="roleStudentBtn" type="button"><span aria-hidden="true">🧒</span> Alumnat</button>
           <button id="roleTeacherBtn" type="button" class="active"><span aria-hidden="true">👩‍🏫</span> Docent</button>
         </div>
+        <button id="openPdiBtn" type="button" class="btn btn-soft hidden" title="Mode Pissarra Interactiva (pantalla completa, llapis i temporitzador)">
+          <span aria-hidden="true">🖥️</span><span>Pissarra</span>
+        </button>
         <button id="openGuideBtn" type="button" class="btn btn-primary hidden">
           <span aria-hidden="true">📘</span><span>Guia docent</span>
         </button>
@@ -2202,7 +2349,7 @@ html, body {
       <div class="row-between">
         <div class="home-hero">
           <h2>Tria un material manipulatiu</h2>
-          <p>15 entorns interactius per a l'aula de primària. Disseny de <strong>Sergi Sànchez Martí</strong>, basat en idees del <strong>Programa Florence</strong> i <strong>NRICH MATHS</strong>.</p>
+          <p>15 entorns interactius de matemàtiques per a l'aula de primària.</p>
         </div>
         <button id="openGeneratorHomeBtn" type="button" class="btn btn-primary">
           <span aria-hidden="true">✨</span><span>Generador d'activitats</span>
@@ -2245,8 +2392,10 @@ html, body {
           <span id="taskStarBadge" class="pill" style="background:var(--primary);color:var(--primary-fg);border-color:var(--primary);">★</span>
           <span id="taskCycleBadge" class="pill" title="Cicle i franja d'edat activa">CM · 8–10</span>
           <p id="challengePrompt" class="activity-prompt-inline"></p>
+          <button id="speakPromptBtn" type="button" class="btn btn-sm btn-soft speak-btn" title="Escolta la consigna en veu alta (català)" aria-label="Escolta la consigna">🔊</button>
         </div>
         <div class="toolbar-group">
+          <span id="tierProgressBadge" class="pill tabular" title="Graons assolits d'aquesta activitat">0/3 ★</span>
           <div id="challengeStatus" class="pill">⏳ Explorant…</div>
           <button id="toggleActivityDetailsBtn" type="button" class="btn btn-sm btn-soft" aria-expanded="false">
             Més opcions ▾
@@ -2260,7 +2409,7 @@ html, body {
           <div class="toolbar-group">
             <strong id="taskTitle" class="small">Els murs del 10</strong>
             <span id="taskCycle" class="pill hidden">CI · CM</span>
-            <div class="segmented" role="group" aria-label="Adapta l'activitat a l'edat">
+            <div id="taskCycleGroup" class="segmented" role="group" aria-label="Adapta l'activitat a l'edat">
               <button type="button" class="task-cycle-btn" data-task-cycle="CI">CI (6–8)</button>
               <button type="button" class="task-cycle-btn active" data-task-cycle="CM">CM (8–10)</button>
               <button type="button" class="task-cycle-btn" data-task-cycle="CS">CS (10–12)</button>
@@ -2271,10 +2420,12 @@ html, body {
 
         <div class="toolbar-group">
           <button id="challengeHintBtn" type="button" class="btn btn-sm">💡 M'he encallat (Pista 1)</button>
+          <button id="speakHintBtn" type="button" class="btn btn-sm btn-soft speak-btn hidden" title="Escolta les pistes en veu alta">🔊 Escolta pistes</button>
           <button id="saveFindingBtn" type="button" class="btn btn-sm btn-primary">📌 Guarda troballa (<span id="findingsCount" class="tabular">0</span>)</button>
           <button id="captureStrategyBtn" type="button" class="btn btn-sm">📸 Captura estratègia</button>
           <button id="openCompareBtn" type="button" class="btn btn-sm btn-soft">🪞 Posa en comú (0)</button>
           <button id="toggleJournalBtn" type="button" class="btn btn-sm btn-soft">📝 Abans pensava | Ara penso</button>
+          <button id="exportStudentWorkBtn" type="button" class="btn btn-sm btn-soft" title="Descarrega les teves troballes i el diari per entregar al docent">📥 Desa el meu treball</button>
           <button id="openGeneratorWorkBtn" type="button" class="btn btn-sm btn-soft">✨ Genera altra activitat</button>
         </div>
 
@@ -3259,9 +3410,45 @@ html, body {
     </div>
 
     <footer class="site-footer">
-      <span><strong>MatesLab</strong> · Disseny de <strong>Sergi Sànchez Martí</strong> · Basat en idees del <strong>Programa Florence</strong> i <strong>NRICH MATHS</strong></span>
+      <span><strong>MatesLab</strong> · Disseny de <strong>Sergi Sànchez Martí</strong> · Basat en el <strong>Programa Florence</strong> i <strong>NRICH MATHS</strong></span>
       <span>Recurs obert per a Educació Primària · 100% client-side · Sense registre ni dades d'alumnes</span>
     </footer>
+  </div>
+
+  <!-- Mode Pissarra Interactiva (PDI): Capa d'anotació tàctil + Barra flotant -->
+  <canvas id="pdiCanvas" class="pdi-canvas hidden" aria-hidden="true"></canvas>
+  <div id="pdiDock" class="pdi-dock hidden" role="toolbar" aria-label="Barra de Pissarra Interactiva">
+    <div class="pdi-dock-group">
+      <button type="button" class="btn btn-sm pdi-tool-btn active" data-pdi-tool="interact" title="Mode manipular el material">🖱️ Manipula</button>
+      <button type="button" class="btn btn-sm pdi-tool-btn" data-pdi-tool="pen" title="Dibuixa amb llapis sobre el tauler">✏️ Llapis</button>
+      <button type="button" class="btn btn-sm pdi-tool-btn" data-pdi-tool="highlighter" title="Subratlla en groc fluorescent">🖍️ Subratlla</button>
+    </div>
+
+    <div class="pdi-dock-group" role="group" aria-label="Color del llapis">
+      <button type="button" class="pdi-color-dot" data-pdi-color="ink" style="background:#0f172a;" title="Negre / Blanc"></button>
+      <button type="button" class="pdi-color-dot active" data-pdi-color="#2563eb" style="background:#2563eb;" title="Blau"></button>
+      <button type="button" class="pdi-color-dot" data-pdi-color="#dc2626" style="background:#dc2626;" title="Vermell"></button>
+      <button type="button" class="pdi-color-dot" data-pdi-color="#16a34a" style="background:#16a34a;" title="Verd"></button>
+    </div>
+
+    <div class="pdi-dock-group">
+      <button id="pdiUndoBtn" type="button" class="btn btn-sm btn-soft" title="Desfés l'últim traç">↩</button>
+      <button id="pdiClearBtn" type="button" class="btn btn-sm btn-soft" title="Esborra tots els traços">🧹</button>
+    </div>
+
+    <div id="pdiTimerBox" class="pdi-dock-group pdi-timer-box" aria-label="Temporitzador d'aula">
+      <span id="pdiTimerDisplay" class="mono tabular pdi-timer-display">00:00</span>
+      <button type="button" class="btn btn-sm btn-soft pdi-timer-preset" data-pdi-sec="30" title="30 segons de pensament silenciós">30s</button>
+      <button type="button" class="btn btn-sm btn-soft pdi-timer-preset" data-pdi-sec="120" title="2 minuts en parelles">2m</button>
+      <button type="button" class="btn btn-sm btn-soft pdi-timer-preset" data-pdi-sec="300" title="5 minuts d'exploració">5m</button>
+      <button id="pdiTimerToggleBtn" type="button" class="btn btn-sm btn-soft" title="Inicia o pausa el temporitzador">▶️</button>
+      <button id="pdiTimerResetBtn" type="button" class="btn btn-sm btn-soft" title="Reinicia el temporitzador">↺</button>
+    </div>
+
+    <div class="pdi-dock-group">
+      <button id="pdiCompareBtn" type="button" class="btn btn-sm btn-soft" title="Obre Posa en comú per comparar i anotar estratègies">🪞 Posa en comú</button>
+      <button id="pdiExitBtn" type="button" class="btn btn-sm btn-danger" title="Surt del Mode Pissarra (Esc)">✕ Surt</button>
+    </div>
   </div>
 
   <!-- Scripts modulars (funciona tant a GitHub Pages com obrint index.html localment) -->
@@ -10592,6 +10779,364 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/pdi.js === */
+/* ==========================================================================
+   MatesLab — Mode Pissarra Interactiva (PDI), Anotació Tàctil, Temporitzador
+              d'Aula i Lectura en Veu Alta (TTS català per a DUA / CI)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  /* -------------------- Lectura en veu alta (Català · Web Speech API) -------------------- */
+  let activeSpeakBtn = null;
+
+  function resetSpeakBtn() {
+    if (activeSpeakBtn) {
+      activeSpeakBtn.classList.remove("speaking");
+      activeSpeakBtn.textContent = activeSpeakBtn.dataset.origLabel || "🔊";
+      activeSpeakBtn = null;
+    }
+  }
+
+  ML.stopSpeaking = function () {
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    resetSpeakBtn();
+  };
+
+  ML.speakText = function (text, btn) {
+    if (!window.speechSynthesis || !text) return;
+    const wasSame = activeSpeakBtn && activeSpeakBtn === btn;
+    ML.stopSpeaking();
+    if (wasSame) return;
+
+    const clean = String(text).replace(/[★☆📌💡📸🪞📝✨⚡🎲🎡📊🧱🧊🍰⚖️📐🕒💶📏🧪🧩👀🔢]/g, "").trim();
+    if (!clean) return;
+
+    const utter = new SpeechSynthesisUtterance(clean);
+    utter.lang = "ca-ES";
+    utter.rate = 0.96;
+
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const caVoice = voices.find(v => /^ca/i.test(v.lang)) || voices.find(v => /catal/i.test(v.name));
+    if (caVoice) utter.voice = caVoice;
+
+    if (btn) {
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+      btn.textContent = btn.dataset.origLabel.length > 3 ? "⏹️ Atura" : "⏹️";
+      btn.classList.add("speaking");
+      activeSpeakBtn = btn;
+    }
+
+    utter.onend = resetSpeakBtn;
+    utter.onerror = resetSpeakBtn;
+    try { window.speechSynthesis.speak(utter); } catch (_) { resetSpeakBtn(); }
+  };
+
+  /* -------------------- Mode Pissarra Interactiva (PDI) -------------------- */
+  const state = {
+    active: false,
+    tool: "interact", // "interact" | "pen" | "highlighter"
+    color: "#2563eb",
+    strokes: [],
+    drawing: false,
+    currentStroke: null,
+    timerSec: 0,
+    timerRunning: false,
+    timerId: null
+  };
+
+  let canvas = null;
+  let ctx = null;
+
+  function resizeCanvas() {
+    if (!canvas) return;
+    const dpr = window.devicePixelRatio || 1;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
+    if (ctx) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawStrokes();
+    }
+  }
+
+  function drawSingleStroke(s) {
+    if (!ctx || !s || s.points.length === 0) return;
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    if (s.tool === "highlighter") {
+      ctx.globalAlpha = 0.34;
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = 22;
+    } else {
+      ctx.globalAlpha = 0.96;
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = 4;
+    }
+    ctx.beginPath();
+    ctx.moveTo(s.points[0].x, s.points[0].y);
+    if (s.points.length === 1) {
+      ctx.lineTo(s.points[0].x + 0.1, s.points[0].y + 0.1);
+    } else {
+      for (let i = 1; i < s.points.length; i++) {
+        ctx.lineTo(s.points[i].x, s.points[i].y);
+      }
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function redrawStrokes() {
+    if (!ctx || !canvas) return;
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    state.strokes.forEach(drawSingleStroke);
+    if (state.currentStroke) drawSingleStroke(state.currentStroke);
+  }
+
+  function setTool(tool) {
+    state.tool = tool;
+    document.querySelectorAll(".pdi-tool-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.pdiTool === tool);
+    });
+    if (canvas) {
+      const canDraw = state.active && tool !== "interact";
+      canvas.classList.toggle("drawing-enabled", canDraw);
+    }
+  }
+
+  function setColor(color) {
+    state.color = color;
+    document.querySelectorAll(".pdi-color-dot").forEach(b => {
+      b.classList.toggle("active", b.dataset.pdiColor === color);
+    });
+    if (state.tool === "interact") setTool("pen");
+  }
+
+  function undoStroke() {
+    if (state.strokes.length === 0) return;
+    state.strokes.pop();
+    redrawStrokes();
+  }
+
+  function clearStrokes() {
+    state.strokes = [];
+    state.currentStroke = null;
+    redrawStrokes();
+  }
+
+  /* -------------------- Temporitzador d'aula (Florence) -------------------- */
+  function playGentleChime() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ac = new AC();
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, ac.currentTime + i * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.14, ac.currentTime + i * 0.14 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + i * 0.14 + 0.45);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(ac.currentTime + i * 0.14);
+        osc.stop(ac.currentTime + i * 0.14 + 0.48);
+      });
+    } catch (_) {}
+  }
+
+  function formatSec(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function renderTimer() {
+    const el = document.getElementById("pdiTimerDisplay");
+    const toggleBtn = document.getElementById("pdiTimerToggleBtn");
+    if (el) el.textContent = formatSec(state.timerSec);
+    if (toggleBtn) toggleBtn.textContent = state.timerRunning ? "⏸️" : "▶️";
+  }
+
+  function stopTimer() {
+    if (state.timerId) {
+      clearInterval(state.timerId);
+      state.timerId = null;
+    }
+    state.timerRunning = false;
+    renderTimer();
+  }
+
+  function startTimer(seconds) {
+    if (typeof seconds === "number") state.timerSec = seconds;
+    if (state.timerSec <= 0) return;
+    stopTimer();
+    const box = document.getElementById("pdiTimerBox");
+    if (box) box.classList.remove("timer-done");
+    state.timerRunning = true;
+    renderTimer();
+    state.timerId = setInterval(() => {
+      state.timerSec = Math.max(0, state.timerSec - 1);
+      renderTimer();
+      if (state.timerSec === 0) {
+        stopTimer();
+        if (box) box.classList.add("timer-done");
+        playGentleChime();
+      }
+    }, 1000);
+  }
+
+  function toggleTimer() {
+    if (state.timerRunning) stopTimer();
+    else if (state.timerSec > 0) startTimer();
+    else startTimer(120);
+  }
+
+  /* -------------------- Enter / Exit PDI Mode -------------------- */
+  function enterPdi() {
+    if (ML.view !== "workspace") return;
+    state.active = true;
+    document.body.classList.add("pdi-mode");
+    document.getElementById("pdiDock").classList.remove("hidden");
+    document.getElementById("pdiCanvas").classList.remove("hidden");
+    setTool("interact");
+    resizeCanvas();
+
+    if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  }
+
+  function exitPdi() {
+    if (!state.active) return;
+    state.active = false;
+    document.body.classList.remove("pdi-mode");
+    document.getElementById("pdiDock").classList.add("hidden");
+    document.getElementById("pdiCanvas").classList.add("hidden");
+    setTool("interact");
+    stopTimer();
+
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  function init() {
+    canvas = document.getElementById("pdiCanvas");
+    if (canvas) {
+      ctx = canvas.getContext("2d");
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      canvas.addEventListener("pointerdown", e => {
+        if (!state.active || state.tool === "interact") return;
+        e.preventDefault();
+        canvas.setPointerCapture(e.pointerId);
+        state.drawing = true;
+        const strokeColor = state.tool === "highlighter"
+          ? "#facc15"
+          : (state.color === "ink"
+            ? (document.documentElement.getAttribute("data-theme") === "dark" ? "#f8fafc" : "#0f172a")
+            : state.color);
+        state.currentStroke = {
+          tool: state.tool,
+          color: strokeColor,
+          points: [{ x: e.clientX, y: e.clientY }]
+        };
+        redrawStrokes();
+      });
+
+      canvas.addEventListener("pointermove", e => {
+        if (!state.drawing || !state.currentStroke) return;
+        e.preventDefault();
+        state.currentStroke.points.push({ x: e.clientX, y: e.clientY });
+        redrawStrokes();
+      });
+
+      const endDraw = () => {
+        if (!state.drawing || !state.currentStroke) return;
+        state.strokes.push(state.currentStroke);
+        state.currentStroke = null;
+        state.drawing = false;
+        redrawStrokes();
+      };
+      canvas.addEventListener("pointerup", endDraw);
+      canvas.addEventListener("pointercancel", endDraw);
+    }
+
+    const openBtn = document.getElementById("openPdiBtn");
+    if (openBtn) openBtn.addEventListener("click", enterPdi);
+
+    const exitBtn = document.getElementById("pdiExitBtn");
+    if (exitBtn) exitBtn.addEventListener("click", exitPdi);
+
+    document.querySelectorAll(".pdi-tool-btn").forEach(btn => {
+      btn.addEventListener("click", () => setTool(btn.dataset.pdiTool));
+    });
+    document.querySelectorAll(".pdi-color-dot").forEach(btn => {
+      btn.addEventListener("click", () => setColor(btn.dataset.pdiColor));
+    });
+
+    const undoBtn = document.getElementById("pdiUndoBtn");
+    if (undoBtn) undoBtn.addEventListener("click", undoStroke);
+
+    const clearBtn = document.getElementById("pdiClearBtn");
+    if (clearBtn) clearBtn.addEventListener("click", clearStrokes);
+
+    const compareShortcut = document.getElementById("pdiCompareBtn");
+    if (compareShortcut) {
+      compareShortcut.addEventListener("click", () => {
+        setTool("interact");
+        const realBtn = document.getElementById("openCompareBtn");
+        if (realBtn) realBtn.click();
+      });
+    }
+
+    document.querySelectorAll(".pdi-timer-preset").forEach(btn => {
+      btn.addEventListener("click", () => startTimer(Number(btn.dataset.pdiSec)));
+    });
+    const tToggle = document.getElementById("pdiTimerToggleBtn");
+    if (tToggle) tToggle.addEventListener("click", toggleTimer);
+
+    const tReset = document.getElementById("pdiTimerResetBtn");
+    if (tReset) {
+      tReset.addEventListener("click", () => {
+        stopTimer();
+        state.timerSec = 0;
+        const box = document.getElementById("pdiTimerBox");
+        if (box) box.classList.remove("timer-done");
+        renderTimer();
+      });
+    }
+
+    // Hide TTS buttons gracefully if browser doesn't support SpeechSynthesis
+    if (!("speechSynthesis" in window)) {
+      document.querySelectorAll(".speak-btn").forEach(b => b.classList.add("hidden"));
+    }
+
+    renderTimer();
+  }
+
+  ML.pdi = {
+    init,
+    enter: enterPdi,
+    exit: exitPdi,
+    clearStrokes,
+    isActive: () => state.active
+  };
+})(window.MatesLab);
+
+
 /* === js/app.js === */
 /* ==========================================================================
    MatesLab — Controlador principal (Pantalla d'Inici Catàleg + 15 Materials)
@@ -10633,9 +11178,11 @@ window.MatesLab = window.MatesLab || {};
   ML.filterSense = "all";
   let currentGenerated = null;
 
+  ML.isLockedStudentLink = false;
   ML.activeCycle = {};
   ML.customCycleLoaded = {};
   ML.activeTierIdx = {};
+  ML.completedTiers = {};
   ML.hintLevel = {};
   ML.findings = {};
   ML.journal = {};
@@ -10646,6 +11193,7 @@ window.MatesLab = window.MatesLab || {};
     ML.activeCycle[t] = t === "reglets" ? "CI" : "CM";
     ML.customCycleLoaded[t] = false;
     ML.activeTierIdx[t] = 0;
+    ML.completedTiers[t] = [false, false, false];
     ML.hintLevel[t] = 0;
     ML.findings[t] = [];
     ML.journal[t] = { before: "", after: "" };
@@ -10760,13 +11308,21 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("backHomeBtn").classList.toggle("hidden", !isWorkspace);
     document.getElementById("homeBrandGroup").classList.toggle("hidden", isWorkspace);
     document.getElementById("activeMaterialBadge").classList.toggle("hidden", !isWorkspace);
+    document.getElementById("openPdiBtn").classList.toggle("hidden", !isWorkspace);
     document.getElementById("openGuideBtn").classList.toggle("hidden", !(isWorkspace && isDocent));
     document.getElementById("openGeneratorHomeBtn").classList.toggle("hidden", !isDocent);
     document.getElementById("openGeneratorWorkBtn").classList.toggle("hidden", !isDocent);
+
+    // Focused Student Mode: hide cycle switcher (show read-only badge) and lock role switch on student share links
+    document.getElementById("taskCycleGroup").classList.toggle("hidden", !isDocent);
+    document.getElementById("taskCycle").classList.toggle("hidden", isDocent);
+    document.getElementById("roleSwitchGroup").classList.toggle("hidden", ML.isLockedStudentLink);
   }
 
   ML.showHome = function () {
     ML.view = "home";
+    if (ML.stopSpeaking) ML.stopSpeaking();
+    if (ML.pdi) ML.pdi.exit();
     document.getElementById("guideDrawer").classList.add("hidden");
     document.getElementById("compareModal").classList.add("hidden");
     document.getElementById("generatorModal").classList.add("hidden");
@@ -10782,6 +11338,7 @@ window.MatesLab = window.MatesLab || {};
     ML.view = "workspace";
     ML.activeTab = tab;
     ML.activityDetailsOpen = false;
+    if (ML.stopSpeaking) ML.stopSpeaking();
 
     const targetCycle = forcedCycle || (ML.filterCycle !== "all" ? ML.filterCycle : null);
     if (targetCycle && (!ML.customCycleLoaded[tab] || targetCycle !== ML.activeCycle[tab])) {
@@ -11031,6 +11588,7 @@ window.MatesLab = window.MatesLab || {};
     ML.customCycleLoaded[act.materialId] = true;
     ML.activeQuestionCycle = act.cycle;
     ML.activeTierIdx[act.materialId] = 0;
+    ML.completedTiers[act.materialId] = [false, false, false];
     ML.hintLevel[act.materialId] = 0;
     ML.findings[act.materialId] = [];
   }
@@ -11257,20 +11815,86 @@ window.MatesLab = window.MatesLab || {};
     URL.revokeObjectURL(url);
   }
 
+  /* -------------------- Exportació del treball de l'alumnat -------------------- */
+  function exportStudentWork() {
+    const tab = ML.activeTab;
+    const g = ML.GUIDES[tab];
+    const task = ML.LTHC_TASKS[tab];
+    const cyc = ML.activeCycle[tab] || "CM";
+    const metaCyc = ML.CYCLE_META && ML.CYCLE_META[cyc];
+    const findings = ML.findings[tab] || [];
+    const j = ML.journal[tab] || { before: "", after: "" };
+    const done = ML.completedTiers[tab] || [false, false, false];
+    const currentSnap = (task && task.capture && task.capture()) || "";
+
+    const lines = [
+      `MATESLAB · EL MEU TREBALL MATEMÀTIC`,
+      `====================================`,
+      `Material: ${g.title}`,
+      `Cicle / Edat: ${metaCyc ? metaCyc.label : cyc}`,
+      `Activitat: ${task.title}`,
+      ``,
+      `PROGRÉS PER GRAONS:`,
+      ...task.tiers.map((t, i) => `  ${done[i] ? "✅" : "⬜"} ${t.stars} ${t.label}: ${t.prompt}`),
+      ``,
+      `ESTAT ACTUAL DEL TAULER:`,
+      `  ${currentSnap || "(Tauler sense anotar)"}`,
+      ``,
+      `LES MEVES TROBALLES GUARDADES (${findings.length}):`,
+      ...(findings.length ? findings.map((f, i) => `  ${i + 1}. ${f}`) : ["  (Encara no s'ha guardat cap troballa)"]),
+      ``,
+      `ABANS PENSAVA:`,
+      `  ${j.before || "(Sense anotacions)"}`,
+      ``,
+      `ARA PENSO:`,
+      `  ${j.after || "(Sense anotacions)"}`
+    ];
+
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `mateslab-treball-${tab}-${cyc.toLowerCase()}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
   /* -------------------- Collapsible LTHC Activity Ribbon -------------------- */
+  function updateTierProgressUI() {
+    const tab = ML.activeTab;
+    const done = ML.completedTiers[tab] || [false, false, false];
+    const count = done.filter(Boolean).length;
+    const prog = document.getElementById("tierProgressBadge");
+    if (prog) {
+      prog.textContent = `${count}/3 ★`;
+      prog.className = count === 3 ? "pill pill-success tabular" : "pill tabular";
+    }
+    const btns = document.querySelectorAll("#challengeSelector .tier-btn");
+    btns.forEach((b, i) => {
+      b.classList.toggle("tier-done", Boolean(done[i]));
+    });
+  }
+
   ML.evaluateChallenge = function () {
-    const task = ML.LTHC_TASKS[ML.activeTab];
+    const tab = ML.activeTab;
+    const task = ML.LTHC_TASKS[tab];
     if (!task) return;
-    const tier = task.tiers[ML.activeTierIdx[ML.activeTab] || 0];
+    const idx = ML.activeTierIdx[tab] || 0;
+    const tier = task.tiers[idx];
     const ok = tier.check();
     const badge = document.getElementById("challengeStatus");
     if (ok) {
+      if (!ML.completedTiers[tab]) ML.completedTiers[tab] = [false, false, false];
+      ML.completedTiers[tab][idx] = true;
       badge.textContent = "✅ Assolit!";
       badge.className = "pill pill-success";
     } else {
       badge.textContent = "⏳ Explorant…";
       badge.className = "pill";
     }
+    updateTierProgressUI();
   };
 
   function renderFindings() {
@@ -11302,14 +11926,17 @@ window.MatesLab = window.MatesLab || {};
     const lvl = ML.hintLevel[ML.activeTab] || 0;
     const box = document.getElementById("challengeHintBox");
     const btn = document.getElementById("challengeHintBtn");
+    const speakHint = document.getElementById("speakHintBtn");
 
     if (lvl === 0) {
       box.classList.add("hidden");
       btn.textContent = "💡 M'he encallat (Pista 1)";
       btn.disabled = false;
+      if (speakHint) speakHint.classList.add("hidden");
     } else {
       box.classList.remove("hidden");
       box.innerHTML = tier.hints.slice(0, lvl).map((h, i) => `<div><strong>Pista ${i + 1}:</strong> ${h}</div>`).join("");
+      if (speakHint && ("speechSynthesis" in window)) speakHint.classList.remove("hidden");
       if (lvl < tier.hints.length) {
         btn.textContent = `💡 Una altra pista (${lvl + 1}/${tier.hints.length})`;
         btn.disabled = false;
@@ -11321,11 +11948,13 @@ window.MatesLab = window.MatesLab || {};
   }
 
   ML.renderChallenges = function () {
-    const task = ML.LTHC_TASKS[ML.activeTab];
-    const idx = ML.activeTierIdx[ML.activeTab] || 0;
+    const tab = ML.activeTab;
+    const task = ML.LTHC_TASKS[tab];
+    const idx = ML.activeTierIdx[tab] || 0;
     const tier = task.tiers[idx];
-    const activeCyc = ML.activeCycle[ML.activeTab] || "CM";
+    const activeCyc = ML.activeCycle[tab] || "CM";
     const metaCyc = ML.CYCLE_META && ML.CYCLE_META[activeCyc];
+    const done = ML.completedTiers[tab] || [false, false, false];
 
     document.getElementById("taskStarBadge").textContent = tier.stars;
     document.getElementById("taskCycleBadge").textContent = metaCyc ? `${activeCyc} · ${metaCyc.age.replace(" anys", "")}` : activeCyc;
@@ -11348,11 +11977,12 @@ window.MatesLab = window.MatesLab || {};
     task.tiers.forEach((item, i) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = `tier-btn${i === idx ? " active" : ""}`;
-      b.textContent = `${item.stars} ${item.label}`;
+      b.className = `tier-btn${i === idx ? " active" : ""}${done[i] ? " tier-done" : ""}`;
+      b.textContent = `${done[i] ? "✓ " : ""}${item.stars} ${item.label}`;
       b.onclick = () => {
-        ML.activeTierIdx[ML.activeTab] = i;
-        ML.hintLevel[ML.activeTab] = 0;
+        if (ML.stopSpeaking) ML.stopSpeaking();
+        ML.activeTierIdx[tab] = i;
+        ML.hintLevel[tab] = 0;
         ML.renderChallenges();
       };
       sel.appendChild(b);
@@ -11363,8 +11993,8 @@ window.MatesLab = window.MatesLab || {};
     updateCompareButton();
 
     document.getElementById("journalBox").classList.toggle("hidden", !ML.journalOpen);
-    document.getElementById("journalBefore").value = ML.journal[ML.activeTab].before;
-    document.getElementById("journalAfter").value = ML.journal[ML.activeTab].after;
+    document.getElementById("journalBefore").value = ML.journal[tab].before;
+    document.getElementById("journalAfter").value = ML.journal[tab].after;
 
     ML.evaluateChallenge();
   };
@@ -11533,15 +12163,39 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("genApplyBtn").addEventListener("click", applyGeneratedActivity);
     document.getElementById("genExportBtn").addEventListener("click", exportGeneratedActivity);
 
+    // Student Mode helpers: Catalan TTS + Student Work export
+    document.getElementById("speakPromptBtn").addEventListener("click", e => {
+      const promptText = document.getElementById("challengePrompt").textContent;
+      if (ML.speakText) ML.speakText(promptText, e.currentTarget);
+    });
+    document.getElementById("speakHintBtn").addEventListener("click", e => {
+      const task = ML.LTHC_TASKS[ML.activeTab];
+      const tier = task && task.tiers[ML.activeTierIdx[ML.activeTab] || 0];
+      const lvl = ML.hintLevel[ML.activeTab] || 0;
+      if (tier && lvl > 0 && ML.speakText) {
+        ML.speakText(tier.hints.slice(0, lvl).join(". "), e.currentTarget);
+      }
+    });
+    document.getElementById("exportStudentWorkBtn").addEventListener("click", exportStudentWork);
+
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
-        document.getElementById("guideDrawer").classList.add("hidden");
-        document.getElementById("compareModal").classList.add("hidden");
-        document.getElementById("generatorModal").classList.add("hidden");
+        const guideEl = document.getElementById("guideDrawer");
+        const compEl = document.getElementById("compareModal");
+        const genEl = document.getElementById("generatorModal");
+        const anyModalOpen = !guideEl.classList.contains("hidden")
+          || !compEl.classList.contains("hidden")
+          || !genEl.classList.contains("hidden");
+        guideEl.classList.add("hidden");
+        compEl.classList.add("hidden");
+        genEl.classList.add("hidden");
+        if (!anyModalOpen && ML.pdi && ML.pdi.isActive()) {
+          ML.pdi.exit();
+        }
       }
     });
 
-    // Init all 15 manipulative modules
+    // Init all 15 manipulative modules + PDI Interactive Whiteboard
     ML.reglets.init();
     ML.base10.init();
     ML.fraccions.init();
@@ -11557,12 +12211,14 @@ window.MatesLab = window.MatesLab || {};
     ML.tangram.init();
     ML.copdull.init();
     ML.pitagorica.init();
+    if (ML.pdi) ML.pdi.init();
 
     renderTalkMoves();
     renderGoodQuestions("llancament", "CM");
 
     const params = new URLSearchParams(window.location.search);
-    ML.setRoleMode(params.get("mode") === "alumnat" ? "alumnat" : "docent");
+    ML.isLockedStudentLink = params.get("mode") === "alumnat";
+    ML.setRoleMode(ML.isLockedStudentLink ? "alumnat" : "docent");
     ML.setGuideSubTab("fonament");
 
     const urlCycle = (params.get("cicle") || "").toUpperCase();
