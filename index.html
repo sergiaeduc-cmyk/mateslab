@@ -2304,6 +2304,129 @@ body.pdi-mode .btn-sm {
   }
 }
 
+/* ==========================================================================
+   Tipografies per a l'alumnat (PAL · Escolar DUA · Lligada) i Validació
+   ========================================================================== */
+
+.font-select {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.font-select:hover {
+  border-color: var(--border-strong);
+}
+
+/* Mode 1: Lletra de PAL (MAJÚSCULES arrodonides · ideal 1r / CI 6–7 anys) */
+html[data-font="pal"] body {
+  font-family: "Century Gothic", "Arial Rounded MT Bold", "Trebuchet MS", "DejaVu Sans", sans-serif;
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
+}
+html[data-font="pal"] .activity-prompt-inline,
+html[data-font="pal"] .hint-box,
+html[data-font="pal"] .validation-feedback,
+html[data-font="pal"] .catalog-card-title,
+html[data-font="pal"] .catalog-card-desc,
+html[data-font="pal"] .home-hero h2,
+html[data-font="pal"] .home-hero p,
+html[data-font="pal"] #clkCatalan,
+html[data-font="pal"] #clkDigitalWords,
+html[data-font="pal"] #b10Words,
+html[data-font="pal"] #eurBreakdown,
+html[data-font="pal"] .btn,
+html[data-font="pal"] .tier-btn,
+html[data-font="pal"] .filter-chip,
+html[data-font="pal"] .journal-field label {
+  text-transform: uppercase;
+  line-height: 1.55;
+}
+
+/* Mode 2: Escolar · Lectura fàcil (DUA / Dislèxia — lletres simples a/g + espaiat ampli) */
+html[data-font="escolar"] body {
+  font-family: "Comic Sans MS", "Chalkboard SE", "Andika", "OpenDyslexic", "Trebuchet MS", sans-serif;
+  letter-spacing: 0.035em;
+  word-spacing: 0.14em;
+  line-height: 1.62;
+}
+html[data-font="escolar"] .activity-prompt-inline,
+html[data-font="escolar"] .hint-box,
+html[data-font="escolar"] .validation-feedback {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* Mode 3: Lletra lligada / manuscrita escolar */
+html[data-font="lligada"] body {
+  font-family: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Apple Chancery", "Comic Sans MS", cursive;
+  letter-spacing: 0.02em;
+  word-spacing: 0.12em;
+  line-height: 1.65;
+}
+html[data-font="lligada"] .activity-prompt-inline,
+html[data-font="lligada"] .hint-box,
+html[data-font="lligada"] .validation-feedback,
+html[data-font="lligada"] #clkCatalan,
+html[data-font="lligada"] #b10Words {
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+html[data-font="lligada"] .mono,
+html[data-font="pal"] .mono,
+html[data-font="escolar"] .mono {
+  text-transform: none;
+}
+
+/* Barra de resposta per a conjectures (Sempre / De vegades / Mai) */
+.conjecture-choice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.conj-choice-btn.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+}
+
+/* Banner de retroalimentació formativa (Validació de resposta) */
+.validation-feedback {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  border: 1px solid var(--border);
+}
+.validation-feedback.feedback-ok {
+  background: color-mix(in srgb, #16a34a 12%, var(--surface));
+  border-color: color-mix(in srgb, #16a34a 45%, var(--border));
+  color: #15803d;
+}
+[data-theme="dark"] .validation-feedback.feedback-ok {
+  color: #86efac;
+}
+.validation-feedback.feedback-try {
+  background: color-mix(in srgb, #d97706 11%, var(--surface));
+  border-color: color-mix(in srgb, #d97706 42%, var(--border));
+  color: #b45309;
+}
+[data-theme="dark"] .validation-feedback.feedback-try {
+  color: #fcd34d;
+}
+
+
 
   </style>
 </head>
@@ -2332,6 +2455,12 @@ body.pdi-mode .btn-sm {
           <button id="roleStudentBtn" type="button"><span aria-hidden="true">🧒</span> Alumnat</button>
           <button id="roleTeacherBtn" type="button" class="active"><span aria-hidden="true">👩‍🏫</span> Docent</button>
         </div>
+        <select id="fontModeSelect" class="font-select" aria-label="Tipografia per a l'alumnat" title="Tipografia de lectura per a l'alumnat (Pal, Escolar DUA, Lligada)">
+          <option value="standard">Aa Estàndard</option>
+          <option value="pal">AA Lletra de PAL</option>
+          <option value="escolar">Aa Escolar · DUA</option>
+          <option value="lligada">𝒜𝒶 Lletra lligada</option>
+        </select>
         <button id="openPdiBtn" type="button" class="btn btn-soft hidden" title="Mode Pissarra Interactiva (pantalla completa, llapis i temporitzador)">
           <span aria-hidden="true">🖥️</span><span>Pissarra</span>
         </button>
@@ -2396,12 +2525,24 @@ body.pdi-mode .btn-sm {
         </div>
         <div class="toolbar-group">
           <span id="tierProgressBadge" class="pill tabular" title="Graons assolits d'aquesta activitat">0/3 ★</span>
+          <button id="checkAnswerBtn" type="button" class="btn btn-sm btn-primary" title="Comprova si la teva resposta al tauler és correcta">✅ Comprova</button>
           <div id="challengeStatus" class="pill">⏳ Explorant…</div>
           <button id="toggleActivityDetailsBtn" type="button" class="btn btn-sm btn-soft" aria-expanded="false">
             Més opcions ▾
           </button>
         </div>
       </div>
+
+      <!-- Inline verdict bar for «Sempre, de vegades o mai?» conjectures -->
+      <div id="conjectureChoiceBar" class="conjecture-choice-bar hidden" role="group" aria-label="Resposta a la conjectura">
+        <span class="xs muted" style="font-weight:700;">La teva resposta:</span>
+        <button type="button" class="btn btn-sm conj-choice-btn" data-conj="sempre">👍 Sempre</button>
+        <button type="button" class="btn btn-sm conj-choice-btn" data-conj="devegades">🤔 De vegades</button>
+        <button type="button" class="btn btn-sm conj-choice-btn" data-conj="mai">👎 Mai</button>
+      </div>
+
+      <!-- Constructive Validation Feedback Banner -->
+      <div id="validationFeedback" class="validation-feedback hidden" role="status"></div>
 
       <!-- Expanded details (hidden by default for visual calm) -->
       <div id="activityDetails" class="activity-details hidden">
@@ -6029,6 +6170,774 @@ window.MatesLab = window.MatesLab || {};
 })(window.MatesLab);
 
 
+/* === js/validator.js === */
+/* ==========================================================================
+   MatesLab — Validació Matemàtica en Viu i Retroalimentació Formativa
+   (Comprova l'estat real de cada un dels 15 manipulatius + Conjectures)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  /* Veredictes matemàtics exactes per a les 45 conjectures «Sempre, de vegades o mai?» */
+  const ALWAYS_NEVER_ANSWERS = {
+    reglets: {
+      CI: { v: "sempre", why: "Sempre! Dos reglets iguals fan un doble (2 × n), que sempre es pot cobrir exactament amb n reglets vermells (de 2)." },
+      CM: { v: "sempre", why: "Sempre! Cada nombre senar té 1 unitat sobrant; en ajuntar dos senars, els dos sobrants fan una parella (+2) i la suma queda parella." },
+      CS: { v: "sempre", why: "Sempre! Com que 2 divideix 4 i 3 divideix 6, qualsevol múltiple comú de 4 i 6 (12, 24…) també és múltiple de 2 i de 3." }
+    },
+    base10: {
+      CI: { v: "sempre", why: "Sempre! 10 unitats valen exactament el mateix que 1 barra de 10 (1 desena), per això en reagrupar el valor total no canvia." },
+      CM: { v: "devegades", why: "De vegades! Contraexemple: el 100 (3 xifres) només necessita 1 peça, mentre que el 99 (2 xifres) en necessita 18 peces!" },
+      CS: { v: "sempre", why: "Sempre! En forma canònica, les xifres indiquen directament quantes plaques (C), barres (D) i cubs (U) hi ha; la suma és el nombre de peces." }
+    },
+    fraccions: {
+      CI: { v: "devegades", why: "De vegades! Contraexemple: dos trossos d'1/6 (2/6 = 1/3) són més petits que un sol tros d'1/2!" },
+      CM: { v: "devegades", why: "De vegades! Funciona si els numeradors són iguals (1/8 < 1/2), però falla quan canvien els numeradors (5/8 > 1/2)!" },
+      CS: { v: "mai", why: "Mai amb fraccions positives! 1/2 + 1/4 = 3/4 (0,75), mentre que 2/6 = 1/3 (0,33), que és fins i tot més petit que 1/2!" }
+    },
+    balanca: {
+      CI: { v: "devegades", why: "De vegades! Contraexemple: 1 pesa de 10 pesa més que quatre peses d'1 (10 > 4). Cal mirar el valor de cada pesa, no només quantes n'hi ha." },
+      CM: { v: "sempre", why: "Sempre! Com que 2 = 1 + 1, estem traient exactament el mateix pes dels dos plats i la igualtat es conserva." },
+      CS: { v: "sempre", why: "Sempre! Multiplicar o dividir tots dos membres d'una igualtat pel mateix nombre (≠ 0) conserva sempre l'equilibri i la solució." }
+    },
+    geopla: {
+      CI: { v: "mai", why: "Mai (només alguns)! Els triangles poden ser allargats, inclinats o cap per avall: només necessiten 3 costats rectes tancats i 3 vèrtexs." },
+      CM: { v: "devegades", why: "De vegades! Contraexemple: un rectangle de 4×1 té més perímetre (10 u) que un quadrat de 2×2 (8 u), però tenen exactament la mateixa àrea (4 u²)!" },
+      CS: { v: "sempre", why: "Sempre! Pel Teorema de Pick (A = I + V/2 − 1), com que I i V són enters, l'àrea sempre és entera o acaba en ,5." }
+    },
+    rellotge: {
+      CI: { v: "mai", why: "Mai! L'agulla petita de les hores es mou a poc a poc sense parar; a dos quarts (y:30) ja està exactament a mig camí entre dues hores." },
+      CM: { v: "sempre", why: "Sempre! Com que 1 hora són 60 minuts, 3 quarts són 3 × 15 = 45 minuts i sempre falten 60 − 45 = 15 minuts per a l'hora en punt següent." },
+      CS: { v: "mai", why: "Mai a dos quarts exactes! A les 12:30 l'agulla horària ha avançat 15° cap a l'1, així que l'angle és 165°, no 180° (180° exactes passa a les 06:00)." }
+    },
+    euros: {
+      CI: { v: "devegades", why: "De vegades! Contraexemple: 5 monedes de 10 cèntims (0,50 €) valen molt menys que 1 sola moneda de 2 €." },
+      CM: { v: "sempre", why: "Sempre! Qualsevol múltiple de 5 cèntims es pot formar amb monedes de 50c, 20c, 10c i 5c sense necessitar 1c ni 2c." },
+      CS: { v: "sempre", why: "Sempre! Per la invariància de la diferència: (20,45 − 13,45) = (20 − 13) = 7,00 € exactes sense cèntims." }
+    },
+    recta: {
+      CI: { v: "sempre", why: "Sempre! A la recta numèrica els nombres creixen cap a la dreta, de manera que qualsevol salt positiu (+) augmenta el valor." },
+      CM: { v: "sempre", why: "Sempre! Si desplacem tots dos punts +2 a la dreta (28→30 i 53→55), la distància entre ells continua sent exactament +25." },
+      CS: { v: "mai", why: "Mai! A la recta d'enters, −2 està més a la dreta que −7 (fa més calor a −2 °C que a −7 °C), per tant −2 > −7." }
+    },
+    ampolla: {
+      CI: { v: "devegades", why: "De vegades (no és segur)! L'atzar no té memòria: cada tirada torna a tenir exactament les mateixes possibilitats." },
+      CM: { v: "devegades", why: "De vegades (no es pot assegurar)! En 5 tirades pot ser simplement poc probable que surti una bola que sí que és dins l'ampolla." },
+      CS: { v: "devegades", why: "De vegades! La probabilitat teòrica (40%) indica el valor esperat a llarg termini, però en 100 tirades hi ha variabilitat (pot sortir 37, 42, 39…)." }
+    },
+    tangram: {
+      CI: { v: "mai", why: "Mai! Girar una figura és un moviment rígid: continua tenint 4 costats iguals i 4 angles rectes, així que continua sent un quadrat." },
+      CM: { v: "devegades", why: "De vegades (gairebé mai)! El quadrat i la casa tenen la mateixa àrea (16 Tp), però la casa té un perímetre molt més llarg." },
+      CS: { v: "mai", why: "Mai! Amb les 7 peces del Tangram es poden construir fins a 13 polígons convexos diferents (incloent trapezis, paral·lelograms i pentàgons)." }
+    },
+    copdull: {
+      CI: { v: "sempre", why: "Sempre (amb més de 4 punts)! En 2 segons no dona temps de comptar d'un en un; agrupar visualment (subitització) és molt més ràpid i segur." },
+      CM: { v: "sempre", why: "Sempre! Quan tots els grups tenen exactament la mateixa quantitat (g grups de k punts), el total sempre és la multiplicació g × k." },
+      CS: { v: "sempre", why: "Sempre! Dues escales triangulars de mida n s'encaixen formant un rectangle de n × (n + 1), d'aquí la fórmula de Gauss n(n + 1)/2!" }
+    },
+    pitagorica: {
+      CI: { v: "sempre", why: "Sempre! Tots els múltiples de 2 són nombres parells i sempre acaben en 0, 2, 4, 6 o 8." },
+      CM: { v: "sempre", why: "Sempre! Per la propietat commutativa (a × b = b × a), la taula pitagòrica és perfectament simètrica respecte a la diagonal." },
+      CS: { v: "sempre", why: "Sempre! En qualsevol rectangle de files (a, b) i columnes (c, d), les diagonals donen (a·c)·(b·d) i (a·d)·(b·c), que són idèntics!" }
+    },
+    daus: {
+      CI: { v: "mai", why: "Mai en un dau just! Totes 6 cares tenen exactament la mateixa probabilitat (1 de 6); el 6 no és més difícil que cap altra cara." },
+      CM: { v: "mai", why: "Mai! A la Taula 6×6 el 7 apareix 6 vegades (6/36), mentre que el 12 només apareix 1 vegada (6+6 = 1/36)." },
+      CS: { v: "sempre", why: "Sempre! Amb 2 daus, 18 de les 36 caselles donen suma parella (50%) i 18 donen suma senar (50%)." }
+    },
+    ruleta: {
+      CI: { v: "devegades", why: "De vegades! Que un color sigui més probable (3 de 4) no vol dir que sigui segur; el groc (1 de 4) també pot sortir!" },
+      CM: { v: "devegades", why: "De vegades! En només 4 girs l'atzar pot repetir colors fàcilment; calen molts girs perquè les freqüències s'apropin al 25%." },
+      CS: { v: "sempre", why: "Sempre (aquesta afirmació és certa)! Un 25% indica tendència a llarg termini (Llei dels Grans Nombres), no un resultat fix exacte de 25." }
+    },
+    estadistica: {
+      CI: { v: "sempre", why: "Sempre! Moure un bloc d'una torre a una altra no crea ni elimina cap bloc: la suma total es conserva intacta." },
+      CM: { v: "devegades", why: "De vegades! Contraexemple: (2, 2, 2, 6, 8) té mitjana 4, però cap torre mesura 4 (i fins i tot pot ser decimal com 3,8)!" },
+      CS: { v: "sempre", why: "Sempre! Desplaçar totes les dades +2 fa pujar mitjana, mediana i moda en +2, però (Màx + 2) − (Mín + 2) deixa el rang idèntic!" }
+    }
+  };
+
+  function fmtNum(v) {
+    return String(Math.round(v * 100) / 100).replace(".", ",");
+  }
+
+  function fmtCents(c) {
+    const euros = Math.floor(c / 100);
+    const cts = c % 100;
+    return `${euros},${String(cts).padStart(2, "0")} €`;
+  }
+
+  function fmtMins(m) {
+    const norm = ((m % 720) + 720) % 720;
+    const h = Math.floor(norm / 60) || 12;
+    const mm = norm % 60;
+    return `${String(h).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+  }
+
+  function verdictLabel(v) {
+    return v === "sempre" ? "Sempre" : v === "devegades" ? "De vegades" : "Mai";
+  }
+
+  /* ========================================================================
+     CONSTRUCTOR DE VALIDADORS EN VIU PER A LES 180 ACTIVITATS GENERADES
+     ======================================================================== */
+  function buildValidators(materialId, cycle, archetypeKey, p) {
+    const anSpec = (archetypeKey === "alwaysNever" && ALWAYS_NEVER_ANSWERS[materialId] && ALWAYS_NEVER_ANSWERS[materialId][cycle]) || null;
+
+    function checkAlwaysNever(choiceVal) {
+      if (!anSpec) return { ok: ML.getFindings(materialId).length >= 1, message: "Posa a prova la conjectura al tauler i guarda una troballa!" };
+      if (!choiceVal) {
+        return {
+          ok: false,
+          message: "Tria primer la teva resposta («Sempre», «De vegades» o «Mai») després de comprovar-ho al tauler i prem «✅ Comprova»!"
+        };
+      }
+      if (choiceVal === anSpec.v) {
+        return { ok: true, message: `🎉 Correcte (${verdictLabel(anSpec.v)})! ${anSpec.why}` };
+      }
+      return {
+        ok: false,
+        message: `Has triat «${verdictLabel(choiceVal)}», però prova-ho de nou al tauler buscant un exemple o un contraexemple abans de tornar a comprovar!`
+      };
+    }
+
+    function validateLive(tierIdx, choiceVal) {
+      const findings = ML.getFindings(materialId);
+      const j = (ML.journal && ML.journal[materialId]) || { before: "", after: "" };
+
+      // For Tier 0 of alwaysNever, check the student's explicit Sempre / De vegades / Mai verdict!
+      if (archetypeKey === "alwaysNever" && tierIdx === 0) {
+        return checkAlwaysNever(choiceVal);
+      }
+
+      switch (materialId) {
+        /* ---------- 1. REGLETS ---------- */
+        case "reglets": {
+          const target = cycle === "CI" ? p.nCI : cycle === "CM" ? p.nCM : p.nCS;
+          const rows = ML.reglets.getRows();
+          const matching = rows.filter(r => r.sum === target);
+          const multi = matching.filter(r => r.values.length >= 2);
+          const singleColor = matching.filter(r => r.values.length >= 2 && new Set(r.values).size === 1);
+          const sigs = new Set(matching.map(r => r.values.slice().sort((a, b) => a - b).join("+")));
+          if (tierIdx === 0) {
+            if (archetypeKey === "sameDiff") {
+              if (matching.length >= 2) return { ok: true, message: `🎉 Molt bé! Tens ${matching.length} files que sumen exactament ${target}. Ara compara què tenen igual i què tenen diferent!` };
+              return { ok: false, message: `Necessites 2 files que sumin exactament ${target}. Ara tens ${matching.length} fila(es) de valor ${target}${rows.length ? ` (les teves files sumen: ${rows.map(r => r.sum).join(", ")})` : ""}.` };
+            }
+            if (multi.length >= 1) return { ok: true, message: `🎉 Correcte! Has construït ${target} amb reglets (${multi[0].values.join(" + ")} = ${target}).` };
+            if (rows.length === 0) return { ok: false, message: `El tauler és buit! Afegeix reglets des de la paleta superior fins a sumar exactament ${target}.` };
+            return { ok: false, message: `Encara no! Les teves files actuals sumen ${rows.map(r => r.sum).join(", ")}, i l'objectiu és sumar exactament ${target} amb 2 o més reglets.` };
+          }
+          if (tierIdx === 1) {
+            if (archetypeKey === "lthc") {
+              const need = cycle === "CS" ? 2 : 3;
+              if (sigs.size >= need || findings.length >= need) {
+                return { ok: true, message: `🎉 Fantàstic! Has trobat ${Math.max(sigs.size, findings.length)} combinacions diferents per a ${target}${singleColor.length ? " (incloent trens d'un sol color!)" : ""}!` };
+              }
+              return { ok: false, message: `Portes ${Math.max(sigs.size, findings.length)} combinació(ns) diferent(s) que sumen ${target}; intenta arribar almenys a ${need} (pots guardar-les amb «📌 Guarda troballa»)!` };
+            }
+            if (rows.length >= 2 || findings.length >= 1) return { ok: true, message: `🎉 Bona exploració al tauler! Ja tens dades per justificar la resposta.` };
+            return { ok: false, message: `Construeix almenys 2 files al tauler (o guarda 1 troballa) per comprovar la teva comparació!` };
+          }
+          if (findings.length >= 2 || singleColor.length >= 1 || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Excel·lent raonament de sostre alt! Has consolidat la descoberta amb els reglets.` };
+          }
+          return { ok: false, message: `Per completar el sostre alt (★★★), construeix un tren d'un sol color o guarda 2 troballes / escriu la teva conclusió a «Ara penso».` };
+        }
+
+        /* ---------- 2. BLOCS BASE 10 ---------- */
+        case "base10": {
+          const target = cycle === "CI" ? p.b10CI : cycle === "CM" ? p.b10CM : p.b10CS;
+          const tot = ML.base10.getTotal();
+          const s = ML.base10.state;
+          const pieces = s.h + s.t + s.u;
+          const isNonCanon = s.t >= 10 || s.u >= 10;
+          if (tierIdx === 0) {
+            if (archetypeKey === "pairGame") {
+              const wantP = cycle === "CI" ? 5 : cycle === "CM" ? 6 : 12;
+              if (pieces === wantP && tot > 0) return { ok: true, message: `🎉 Correcte! Has construït el nombre ${tot} usant exactament ${wantP} peces (${s.h}C ${s.t}D ${s.u}U)!` };
+              return { ok: false, message: `Ara tens ${pieces} peça(es) al tauler (valor ${tot}), i el repte demana exactament ${wantP} peces!` };
+            }
+            if (archetypeKey === "sameDiff" && cycle === "CI") {
+              if (tot === 24 || tot === 42) return { ok: true, message: `🎉 Molt bé! Tens el ${tot} (${s.t}D ${s.u}U) al tauler. Compara'l ara amb ${tot === 24 ? 42 : 24}!` };
+              return { ok: false, message: `Ara tens ${tot}. Construeix primer el 24 (2 barres i 4 cubs) o el 42 (4 barres i 2 cubs)!` };
+            }
+            if (tot === target) return { ok: true, message: `🎉 Exacte! Has construït el nombre ${target} (${s.h}C ${s.t}D ${s.u}U · ${pieces} peces).` };
+            const diff = target - tot;
+            return { ok: false, message: `Ara tens ${tot} al tauler i el repte demana ${target} (${diff > 0 ? `et falten +${diff}` : `et passes de ${Math.abs(diff)}`}).` };
+          }
+          if (tierIdx === 1) {
+            if (archetypeKey === "lthc" || archetypeKey === "sameDiff") {
+              if ((tot === target && isNonCanon) || findings.length >= 2) {
+                return { ok: true, message: `🎉 Genial! Has demostrat una representació desagrupada equivalent del ${tot} (${s.h}C ${s.t}D ${s.u}U = ${pieces} peces)!` };
+              }
+              return { ok: false, message: `Per validar aquest graó, forma el ${target} i fes clic sobre una centena o desena per desagrupar-la (sense canviar el valor ${target}!) o guarda 2 troballes.` };
+            }
+            if (findings.length >= 2 || tot > 0) return { ok: true, message: `🎉 Bona comprovació amb Base 10! Guarda les teves troballes per comparar-les.` };
+            return { ok: false, message: `Construeix els exemples al tauler i guarda almenys 2 troballes!` };
+          }
+          if (findings.length >= 2 || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Sostre alt assolit! Has raonat sobre el valor posicional en base 10.` };
+          }
+          return { ok: false, message: `Guarda almenys 2 troballes o escriu la teva explicació a «📝 Abans pensava | Ara penso»!` };
+        }
+
+        /* ---------- 3. MUR DE FRACCIONS ---------- */
+        case "fraccions": {
+          const s = ML.fraccions.state;
+          const sumA = ML.fraccions.sum(s.a);
+          const sumB = ML.fraccions.sum(s.b);
+          const fracMap = { "1/2": 0.5, "3/4": 0.75, "2/3": 2 / 3, "5/6": 5 / 6, "7/8": 7 / 8 };
+          const targetVal = cycle === "CI" ? 1 : (cycle === "CM" ? fracMap[p.fracCM] : fracMap[p.fracCS]);
+          const targetTxt = cycle === "CI" ? "1 unitat sencera" : (cycle === "CM" ? p.fracCM : p.fracCS);
+          const eq = s.a.length > 0 && s.b.length > 0 && Math.abs(sumA - sumB) < 1e-6;
+
+          if (tierIdx === 0) {
+            if (archetypeKey === "sameDiff" && cycle === "CI") {
+              if (Math.abs(sumA - 0.5) < 1e-6 && Math.abs(sumB - 0.25) < 1e-6) {
+                return { ok: true, message: `🎉 Exacte! Fila A = 1/2 i Fila B = 1/4: es veu claríssim que 1/2 és el doble de gran que 1/4!` };
+              }
+              return { ok: false, message: `Posa 1/2 a la Fila A (ara suma ${fmtNum(sumA)}) i 1/4 a la Fila B (ara suma ${fmtNum(sumB)}) per comparar-los!` };
+            }
+            if (archetypeKey === "pairGame") {
+              if (Math.abs(sumA - 1) < 1e-6 || eq) {
+                return { ok: true, message: `🎉 Exacte! Heu completat exactament ${Math.abs(sumA - 1) < 1e-6 ? "1 unitat sencera (100%)" : "una equivalència exacta"}!` };
+              }
+              return { ok: false, message: `Ara la Fila A suma ${fmtNum(sumA)} i la Fila B suma ${fmtNum(sumB)}. Ajusta les peces fins a completar exactament la unitat (1) o empatar les dues files!` };
+            }
+            if (Math.abs(sumA - targetVal) < 1e-6 && Math.abs(sumB - targetVal) < 1e-6) {
+              return { ok: true, message: `🎉 Correcte! Tant la Fila A com la Fila B equivalen exactament a ${targetTxt}!` };
+            }
+            if (Math.abs(sumA - targetVal) < 1e-6) {
+              return { ok: false, message: `La Fila A ja fa ${targetTxt} ✅, però la Fila B suma ${fmtNum(sumB)}. Canvia a «Fila B» i busca peces equivalents fins a empatar!` };
+            }
+            return { ok: false, message: `Ara la Fila A suma ${fmtNum(sumA)} i la Fila B suma ${fmtNum(sumB)}. Construeix ${targetTxt} a la Fila A i una combinació equivalent a la Fila B!` };
+          }
+          if (tierIdx === 1) {
+            if (eq && new Set([...s.a, ...s.b]).size >= 2) {
+              return { ok: true, message: `🎉 Molt bé! Has trobat una equivalència real entre denominadors diferents (${fmtNum(sumA * 100)}%)!` };
+            }
+            if (findings.length >= 2) return { ok: true, message: `🎉 Fantàstic! Ja tens ${findings.length} combinacions equivalents guardades!` };
+            return { ok: false, message: `Construeix dues files equivalents amb peces diferents (insígnia verda) i guarda almenys 2 troballes!` };
+          }
+          if (findings.length >= 3 || (Math.abs(sumA - 1) < 1e-6 && new Set(s.a).size >= 3) || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Sostre alt assolit! Has connectat equivalències de fraccions amb rigor.` };
+          }
+          return { ok: false, message: `Guarda 3 equivalències (o completa 1 unitat amb 3 denominadors diferents) i anota la teva conclusió a «Ara penso»!` };
+        }
+
+        /* ---------- 4. BALANÇA ---------- */
+        case "balanca": {
+          const s = ML.balanca.state;
+          const lSum = ML.balanca.panSum("left");
+          const rSum = ML.balanca.panSum("right");
+          const balanced = lSum === rSum && lSum > 0;
+          const target = cycle === "CI" ? p.nCI : p.nCM;
+
+          if (tierIdx === 0) {
+            if (cycle === "CS" || archetypeKey === "pairGame") {
+              if (s.algebra && balanced) return { ok: true, message: `🎉 Equilibri algebraic aconseguit (${lSum} = ${rSum})! Ara dedueix quant pesa la caixa x abans de clicar «Descobreix x».` };
+              if (!s.algebra && cycle === "CS") return { ok: false, message: `Activa primer la casella «Mode àlgebra (caixa misteriosa x)» i equilibra els dos plats!` };
+              if (balanced) return { ok: true, message: `🎉 Exacte! Balança en equilibri (${lSum} = ${rSum})!` };
+              return { ok: false, message: `La balança està inclinada: Plat Esquerre = ${lSum}, Plat Dret = ${rSum}. Afegeix o treu peses fins a igualar els dos plats!` };
+            }
+            if (archetypeKey === "sameDiff" && cycle === "CI") {
+              if (balanced && lSum === 10) return { ok: true, message: `🎉 Perfecte! Tots dos plats pesen exactament 10!` };
+              return { ok: false, message: `Objectiu: 10 a cada plat! Ara tens Esquerre = ${lSum} i Dret = ${rSum}.` };
+            }
+            if (balanced && lSum === target) {
+              const lSig = s.left.slice().sort().join("+");
+              const rSig = s.right.slice().sort().join("+");
+              if (lSig !== rSig) return { ok: true, message: `🎉 Molt bé! Balança equilibrada a ${target} amb combinacions diferents a cada plat!` };
+              return { ok: false, message: `Està equilibrada a ${target}, però els dos plats tenen les mateixes peses! Prova una combinació diferent al plat dret.` };
+            }
+            return { ok: false, message: `Ara tens Plat Esquerre = ${lSum} i Plat Dret = ${rSum}. L'objectiu és equilibrar tots dos plats a ${target}!` };
+          }
+          if (tierIdx === 1) {
+            if ((cycle !== "CI" && s.algebra && balanced) || findings.length >= 2) {
+              return { ok: true, message: `🎉 Fantàstic! Has resolt i verificat l'equilibri a la balança!` };
+            }
+            if (cycle === "CI" && balanced && findings.length >= 1) {
+              return { ok: true, message: `🎉 Molt bé! Continua guardant equilibris diferents!` };
+            }
+            return { ok: false, message: cycle === "CI" ? `Troba equilibris diferents i guarda almenys 2 troballes amb «📌 Guarda troballa»!` : `Activa «Mode àlgebra», equilibra la balança o guarda 2 equilibris diferents!` };
+          }
+          if (findings.length >= 2 || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Sostre alt assolit! Domines la propietat de conservació de la igualtat.` };
+          }
+          return { ok: false, message: `Guarda 2 equacions/equilibris diferents o explica la regla a «Ara penso»!` };
+        }
+
+        /* ---------- 5. GEOPLÀ ---------- */
+        case "geopla": {
+          const polys = ML.geopla.state.polygons;
+          const areas = polys.map(poly => ML.geopla.area(poly.pts));
+          const targetArea = cycle === "CM" ? p.areaCM : p.areaCS;
+
+          if (tierIdx === 0) {
+            if (cycle === "CI") {
+              const hasTri = polys.some(poly => poly.pts.length === 3);
+              const hasQuad = polys.some(poly => poly.pts.length === 4);
+              if (archetypeKey === "sameDiff") {
+                if (polys.filter(poly => poly.pts.length === 4).length >= 2) {
+                  return { ok: true, message: `🎉 Perfecte! Tens 2 quadrilàters al geoplà per comparar costats i vèrtexs!` };
+                }
+                return { ok: false, message: `Construeix 2 figures de 4 costats (un quadrat i un rectangle) tancant cada polígon!` };
+              }
+              if (hasTri || hasQuad) return { ok: true, message: `🎉 Molt bé! Has tancat un polígon de ${polys[polys.length - 1].pts.length} costats al geoplà!` };
+              return { ok: false, message: `Encara no hi ha cap polígon tancat! Clica als claus i torna a clicar el primer clau (o prem «Tanca polígon»).` };
+            }
+            if (archetypeKey === "sameDiff" && cycle === "CM") {
+              if (areas.filter(a => Math.abs(a - 6) < 1e-6).length >= 2) {
+                return { ok: true, message: `🎉 Exacte! Dues figures d'àrea 6 u² al geoplà: compara'n ara els perímetres!` };
+              }
+              return { ok: false, message: `Construeix dos rectangles d'àrea 6 u² (3×2 i 6×1). Ara tens àrees: ${areas.length ? areas.map(a => `${a} u²`).join(", ") : "cap figura tancada"}.` };
+            }
+            if (archetypeKey === "sameDiff" && cycle === "CS") {
+              if (areas.some(a => Math.abs(a - 2) < 1e-6) && areas.some(a => Math.abs(a - 4) < 1e-6)) {
+                return { ok: true, message: `🎉 Brillant! Tens el quadrat recte (4 u²) i el quadrat girat 45° (2 u² exactes)!` };
+              }
+              return { ok: false, message: `Dibuixa un quadrat de 2×2 (àrea 4 u²) i un quadrat inclinat de 45° (àrea 2 u²). Ara tens: ${areas.length ? areas.map(a => `${a} u²`).join(", ") : "cap figura"}.` };
+            }
+            if (areas.some(a => Math.abs(a - targetArea) < 1e-6)) {
+              return { ok: true, message: `🎉 Exacte! Has construït una figura d'àrea ${targetArea} u²!` };
+            }
+            return { ok: false, message: `Busquem un polígon tancat d'àrea ${targetArea} u². Ara tens: ${areas.length ? areas.map(a => `${a} u²`).join(", ") : "cap figura tancada"}.` };
+          }
+          if (tierIdx === 1) {
+            if (cycle === "CI") {
+              if (polys.length >= 2 || findings.length >= 2) return { ok: true, message: `🎉 Fantàstic! Tens ${Math.max(polys.length, findings.length)} figures construïdes al geoplà!` };
+              return { ok: false, message: `Canvia de color de goma i construeix almenys una segona figura al geoplà!` };
+            }
+            const matching = polys.filter(poly => Math.abs(ML.geopla.area(poly.pts) - targetArea) < 1e-6);
+            if (matching.length >= 2 || findings.length >= 2) {
+              return { ok: true, message: `🎉 Molt bé! Tens diverses figures per comparar àrea i perímetre!` };
+            }
+            return { ok: false, message: `Construeix almenys 2 figures diferents d'àrea ${targetArea} u² (o guarda 2 troballes) per comparar-ne els perímetres!` };
+          }
+          if (polys.length >= 3 || findings.length >= 2 || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Sostre alt assolit! Bona anàlisi geomètrica al geoplà.` };
+          }
+          return { ok: false, message: `Construeix una tercera figura, guarda 2 troballes o explica la teva regla a «Ara penso»!` };
+        }
+
+        /* ---------- 6. RELLOTGE ---------- */
+        case "rellotge": {
+          const curM = ((ML.rellotge.state.minutes % 720) + 720) % 720;
+          const targetM = cycle === "CI" ? p.clkCIMins : cycle === "CM" ? p.clkCMMins : p.clkCSMins;
+          const targetTxt = cycle === "CI" ? p.clkCI : cycle === "CM" ? p.clkCM : p.clkCS;
+
+          if (tierIdx === 0) {
+            if (archetypeKey === "pairGame") {
+              if (findings.length >= 1 || curM !== 195) return { ok: true, message: `🎉 Molt bé! El rellotge marca ${fmtMins(curM)} (${document.getElementById("clkCatalan").textContent}).` };
+              return { ok: false, message: `Mou les agulles o prem «🎲 Hora aleatòria» per començar el joc en parelles!` };
+            }
+            if (curM === targetM) {
+              return { ok: true, message: `🎉 Exacte! El rellotge marca ${fmtMins(curM)} (${document.getElementById("clkCatalan").textContent})!` };
+            }
+            return { ok: false, message: `Ara el rellotge marca ${fmtMins(curM)} (${document.getElementById("clkCatalan").textContent}), i el repte demana ${targetTxt}. Ajusta el minutero!` };
+          }
+          if (tierIdx === 1) {
+            if (findings.length >= 2 || (archetypeKey === "lthc" && cycle === "CM" && curM === (targetM + 45) % 720)) {
+              return { ok: true, message: `🎉 Fantàstic! Has calculat i verificat correctament el salt horari (${fmtMins(curM)})!` };
+            }
+            return { ok: false, message: `Fes els salts de temps indicats i guarda almenys 2 parades amb «📌 Guarda troballa»!` };
+          }
+          if (findings.length >= 3 || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Sostre alt assolit! Domines el rellotge analògic i el sistema català de quarts.` };
+          }
+          return { ok: false, message: `Guarda 3 lectures o escriu la teva explicació a «Ara penso»!` };
+        }
+
+        /* ---------- 7. CAIXA D'EUROS ---------- */
+        case "euros": {
+          const curC = ML.euros.totalCents();
+          const nItems = ML.euros.state.items.length;
+          const targetC = cycle === "CI" ? p.euroCICents : cycle === "CM" ? p.euroCMCents : p.euroCSCents;
+
+          if (tierIdx === 0) {
+            if (archetypeKey === "sameDiff" && cycle === "CI") {
+              if (curC === 200) return { ok: true, message: `🎉 Exacte! Tens 2,00 € al taulell amb ${nItems} moneda(es)!` };
+              return { ok: false, message: `Ara tens ${fmtCents(curC)} al taulell; posa exactament 2,00 €!` };
+            }
+            if (archetypeKey === "sameDiff" && cycle === "CS") {
+              if (curC === 205 || curC === 250) return { ok: true, message: `🎉 Molt bé! Tens ${fmtCents(curC)} (${nItems} peces). Compara'l ara amb ${curC === 205 ? "2,50 €" : "2,05 €"}!` };
+              return { ok: false, message: `Construeix 2,05 € o 2,50 € al taulell (ara tens ${fmtCents(curC)})!` };
+            }
+            if (archetypeKey === "pairGame" && cycle !== "CI") {
+              if (ML.euros.state.shopMode && curC >= ML.euros.state.shopPrice) {
+                return { ok: true, message: `🎉 Compra completada en Mode Botiga! Has pagat ${fmtCents(curC)} per un preu de ${fmtCents(ML.euros.state.shopPrice)}.` };
+              }
+              return { ok: false, message: `Activa el «Mode Botiga» i col·loca prou diners al taulell per pagar el producte actual!` };
+            }
+            if (curC === targetC) {
+              return { ok: true, message: `🎉 Exacte! Has col·locat ${fmtCents(targetC)} al taulell (${nItems} peces)!` };
+            }
+            const diff = targetC - curC;
+            return { ok: false, message: `Ara tens ${fmtCents(curC)} al taulell i necessites ${fmtCents(targetC)} (${diff > 0 ? `et falten ${fmtCents(diff)}` : `et passes de ${fmtCents(Math.abs(diff))}`}).` };
+          }
+          if (tierIdx === 1) {
+            if (findings.length >= 2) return { ok: true, message: `🎉 Excel·lent! Has trobat i guardat ${findings.length} maneres diferents de pagar!` };
+            if (curC === targetC) return { ok: false, message: `Ja tens ${fmtCents(targetC)}! Prem «📌 Guarda troballa» i cerca una segona combinació diferent de monedes.` };
+            return { ok: false, message: `Construeix ${fmtCents(targetC)} (ara tens ${fmtCents(curC)}) i guarda 2 combinacions diferents!` };
+          }
+          if (findings.length >= 2 || (ML.euros.state.shopMode && curC >= ML.euros.state.shopPrice) || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Sostre alt assolit! Molt bona estratègia de càlcul del canvi.` };
+          }
+          return { ok: false, message: `Prova el càlcul del canvi en «Mode Botiga» o escriu la teva estratègia a «Ara penso»!` };
+        }
+
+        /* ---------- 8. RECTA NUMÈRICA ---------- */
+        case "recta": {
+          const s = ML.recta.state;
+          const cur = ML.recta.current();
+          const delta = Math.round((cur - s.start) * 100) / 100;
+          const hasJumps = s.jumps.length >= 1;
+
+          if (tierIdx === 0) {
+            if (cycle === "CI") {
+              const target = p.nCI + 4;
+              if (archetypeKey === "lthc") {
+                if (s.rangeKey === "0-20" && Math.abs(cur - target) < 1e-6 && hasJumps) {
+                  return { ok: true, message: `🎉 Exacte! Has arribat al ${target} fent ${s.jumps.length} salt(s)!` };
+                }
+                return { ok: false, message: `En el rang «0 a 20», surt del 4 i arriba exactament al ${target} (ara ets al ${fmtNum(cur)}).` };
+              }
+              if (hasJumps) return { ok: true, message: `🎉 Molt bé! Has fet el recorregut de ${s.start} fins a ${fmtNum(cur)} (${delta >= 0 ? "+" : ""}${fmtNum(delta)})!` };
+              return { ok: false, message: `Fes clic als botons de salt per fer el recorregut a la recta!` };
+            }
+            if (cycle === "CM") {
+              if (archetypeKey === "lthc") {
+                if (Math.abs(delta - p.nCM) < 1e-6 && hasJumps) {
+                  return { ok: true, message: `🎉 Exacte! Has fet un desplaçament total de +${p.nCM} (del ${s.start} al ${fmtNum(cur)})!` };
+                }
+                return { ok: false, message: `Ara portes un desplaçament de ${delta >= 0 ? "+" : ""}${fmtNum(delta)} (del ${s.start} al ${fmtNum(cur)}), i busquem +${p.nCM}!` };
+              }
+              if (hasJumps) return { ok: true, message: `🎉 Bona estratègia de salts: ${s.start} → ${fmtNum(cur)} (${delta >= 0 ? "+" : ""}${fmtNum(delta)})!` };
+              return { ok: false, message: `Fes els salts a la recta «0 a 100» per construir la teva estratègia!` };
+            }
+            // CS
+            if ((s.rangeKey === "-10-10" || s.rangeKey === "0-2") && hasJumps) {
+              return { ok: true, message: `🎉 Molt bé! Has treballat al rang [${s.rangeKey}] arribant a ${fmtNum(cur)} (salt total ${delta >= 0 ? "+" : ""}${fmtNum(delta)})!` };
+            }
+            return { ok: false, message: `Canvia al rang «−10 a 10 (enters)» o «0 a 2 (decimals)» i fes els salts del repte!` };
+          }
+          if (tierIdx === 1) {
+            if (findings.length >= 2) return { ok: true, message: `🎉 Fantàstic! Has trobat ${findings.length} camins de càlcul mental diferents!` };
+            return { ok: false, message: `Guarda almenys 2 camins de salts diferents amb «📌 Guarda troballa»!` };
+          }
+          if (findings.length >= 2 || s.jumps.some(jVal => jVal < 0) || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Sostre alt assolit! Excel·lent domini de la recta numèrica.` };
+          }
+          return { ok: false, message: `Prova una estratègia amb compensació (salt positiu i negatiu) o anota la regla a «Ara penso»!` };
+        }
+
+        /* ---------- 9. AMPOLLA (ATZAR) ---------- */
+        case "ampolla": {
+          const s = ML.ampolla.state;
+          const cfg = ML.ampolla.PHASES[s.phase];
+          const hypOk = ML.ampolla.hypothesisSum() === cfg.totalBalls;
+          const minDraws = cycle === "CI" ? 10 : cycle === "CM" ? 20 : 50;
+
+          if (tierIdx === 0) {
+            if (cycle === "CS" && s.phase !== "fase2") {
+              return { ok: false, message: `Passa primer a la «Fase 2 (10 boles · 4 colors)» i fes almenys ${minDraws} tirades!` };
+            }
+            if (s.totalDraws >= minDraws && (cycle === "CI" || hypOk)) {
+              return { ok: true, message: `🎉 Molt bé! Ja portes ${s.totalDraws} tirades${hypOk ? " i una hipòtesi coherent" : ""}!` };
+            }
+            return { ok: false, message: `Portes ${s.totalDraws} de ${minDraws} tirades mínimes${!hypOk && cycle !== "CI" ? ` (i la hipòtesi ha de sumar exactament ${cfg.totalBalls} boles)` : ""}.` };
+          }
+          if (tierIdx === 1) {
+            const needDraws = cycle === "CI" ? 20 : cycle === "CM" ? 60 : 150;
+            if (s.totalDraws >= needDraws && (findings.length >= 1 || hypOk)) {
+              return { ok: true, message: `🎉 Gran mostra estadística (${s.totalDraws} tirades)! Ara les freqüències són molt més fiables.` };
+            }
+            return { ok: false, message: `Amplia fins a ${needDraws} tirades (ara en portes ${s.totalDraws}) i guarda la teva hipòtesi!` };
+          }
+          if (s.revealed || findings.length >= 2 || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Investigació completada! Has contrastat dades experimentals i hipòtesis.` };
+          }
+          return { ok: false, message: `Obre l'ampolla al final per contrastar la hipòtesi o escriu la teva justificació a «Ara penso»!` };
+        }
+
+        /* ---------- 10. TANGRAM ---------- */
+        case "tangram": {
+          const s = ML.tangram.state;
+          if (tierIdx === 0) {
+            if (s.movesCount >= 2 || s.rotationsCount >= 1) {
+              return { ok: true, message: `🎉 Molt bé! Has manipulat les peces (${s.movesCount} moviments, ${s.rotationsCount} girs).` };
+            }
+            return { ok: false, message: `Arrossega i gira almenys 2 peces del Tangram al tauler per començar l'exploració!` };
+          }
+          if (tierIdx === 1) {
+            if (findings.length >= 2 || s.movesCount >= 5) {
+              return { ok: true, message: `🎉 Fantàstic! Has explorat equivalències d'àrea i formes amb el Tangram.` };
+            }
+            return { ok: false, message: `Construeix la figura o comprova les equivalències i guarda 2 troballes amb «📌 Guarda troballa»!` };
+          }
+          if (findings.length >= 2 || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Sostre alt assolit! Domines la conservació de l'àrea al Tangram.` };
+          }
+          return { ok: false, message: `Guarda 2 troballes o escriu la teva explicació a «Ara penso»!` };
+        }
+
+        /* ---------- 11. A COP D'ULL ---------- */
+        case "copdull": {
+          const painted = ML.copdull.colorCounts().slice(1).reduce((a, b) => a + b, 0);
+          const expr = ML.copdull.state.expr.trim();
+          const pat = ML.copdull.PATTERNS[ML.copdull.state.patternIdx];
+          if (tierIdx === 0) {
+            if (painted >= 3) {
+              return { ok: true, message: `🎉 Molt bé! Has pintat ${painted} punts en grups a «${pat.title}» (${pat.total} punts en total)!` };
+            }
+            return { ok: false, message: `Prem «⚡ Mostra a cop d'ull!», obre la imatge i pinta amb colors els grups que has vist (ara has pintat ${painted} punts).` };
+          }
+          if (tierIdx === 1) {
+            if (findings.length >= 2 || (painted >= 4 && expr.length >= 3)) {
+              return { ok: true, message: `🎉 Excel·lent! Has traduït la teva mirada visual a l'expressió «${expr || findings[0]}»!` };
+            }
+            return { ok: false, message: `Escriu l'expressió numèrica de com has vist els grups (ex. 4×3 o 5+3) i guarda almenys 2 mirades diferents!` };
+          }
+          if (findings.length >= 2 || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Sostre alt assolit! Has connectat estructures visuals amb expressions equivalents.` };
+          }
+          return { ok: false, message: `Guarda almenys 2 expressions diferents o escriu la regla general a «Ara penso»!` };
+        }
+
+        /* ---------- 12. TAULA PITAGÒRICA ---------- */
+        case "pitagorica": {
+          const s = ML.pitagorica.state;
+          const cnt = ML.pitagorica.paintedCount();
+          const rev = Object.values(s.revealed || {}).filter(Boolean).length;
+          if (tierIdx === 0) {
+            if (archetypeKey === "pairGame") {
+              if (s.hideProducts && rev >= 2) return { ok: true, message: `🎉 Molt bé! Heu deduït ${rev} caselles ocultes de la taula!` };
+              return { ok: false, message: `Activa «Amaga productes» i destapa almenys 2 caselles després de deduir-les!` };
+            }
+            if (cnt >= 5) return { ok: true, message: `🎉 Correcte! Has pintat ${cnt} caselles de patrons a la taula pitagòrica.` };
+            return { ok: false, message: `Pinta almenys 5 caselles (o fes clic a una capçalera de fila/columna) per visualitzar el patró (ara en portes ${cnt}).` };
+          }
+          if (tierIdx === 1) {
+            if (cnt >= 10 || rev >= 5 || findings.length >= 2) {
+              return { ok: true, message: `🎉 Fantàstic! Has explorat regularitats estructurals de la taula pitagòrica.` };
+            }
+            return { ok: false, message: `Pinta més caselles del patró (mínim 10), dedueix 5 caselles ocultes o guarda 2 troballes!` };
+          }
+          if (findings.length >= 2 || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Sostre alt assolit! Excel·lent anàlisi de patrons multiplicatius.` };
+          }
+          return { ok: false, message: `Guarda 2 regularitats o escriu la justificació a «Ara penso»!` };
+        }
+
+        /* ---------- 13. DAUS ---------- */
+        case "daus": {
+          const s = ML.daus.state;
+          if (tierIdx === 0) {
+            const wantDice = cycle === "CI" ? 1 : 2;
+            const wantRolls = cycle === "CI" ? 10 : 50;
+            if (s.numDice !== wantDice && archetypeKey === "lthc") {
+              return { ok: false, message: `Canvia al mode «${wantDice} ${wantDice === 1 ? "dau" : "daus"}» i fes almenys ${wantRolls} tirades!` };
+            }
+            if (s.totalRolls >= wantRolls) {
+              return { ok: true, message: `🎉 Molt bé! Ja portes ${s.totalRolls} tirades amb ${s.numDice} ${s.numDice === 1 ? "dau" : "daus"}. Observa la forma de l'histograma!` };
+            }
+            return { ok: false, message: `Portes ${s.totalRolls} tirades; arriba almenys a ${wantRolls} tirades per veure el comportament de l'atzar!` };
+          }
+          if (tierIdx === 1) {
+            const need = cycle === "CI" ? 50 : 200;
+            if (s.totalRolls >= need && (cycle === "CI" || s.showMatrix || findings.length >= 1)) {
+              return { ok: true, message: `🎉 Excel·lent! Amb ${s.totalRolls} tirades es veu claríssimament el patró probabilístic!` };
+            }
+            return { ok: false, message: `Arriba a ${need} tirades (ara en portes ${s.totalRolls})${cycle !== "CI" ? " i activa la «Taula 6×6» per analitzar els casos" : ""}!` };
+          }
+          if ((cycle === "CS" && s.showTheory && s.totalRolls >= 200) || findings.length >= 2 || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Sostre alt assolit! Has contrastat freqüència experimental i model teòric.` };
+          }
+          return { ok: false, message: `Guarda 2 comparacions (o activa «% teòric» amb 200+ tirades) i escriu la justificació a «Ara penso»!` };
+        }
+
+        /* ---------- 14. RULETA ---------- */
+        case "ruleta": {
+          const s = ML.ruleta.state;
+          const sc = ML.ruleta.colorSectorCounts();
+          const nonZero = sc.filter(c => c > 0);
+          const isFair = nonZero.length >= 2 && nonZero.every(c => c === nonZero[0]);
+          const hasDominant = nonZero.length >= 2 && Math.max(...nonZero) > Math.min(...nonZero);
+
+          if (tierIdx === 0) {
+            if (cycle === "CI" && archetypeKey === "lthc") {
+              if (hasDominant && s.totalSpins >= 10) return { ok: true, message: `🎉 Molt bé! Has creat una ruleta amb un color dominant i l'has provat amb ${s.totalSpins} girs!` };
+              return { ok: false, message: `Pinta un color amb més sectors que els altres i gira la ruleta almenys 10 vegades (ara portes ${s.totalSpins} girs).` };
+            }
+            if (cycle === "CS" && archetypeKey === "lthc") {
+              const sorted = sc.slice().sort((a, b) => b - a);
+              if (s.sectors.length === 10 && sorted[0] === 5 && sorted[1] === 3 && sorted[2] === 2) {
+                return { ok: true, message: `🎉 Exacte! Ruleta de 10 sectors amb 50% (5/10), 30% (3/10) i 20% (2/10)!` };
+              }
+              return { ok: false, message: `Tria 10 sectors i pinta 5 d'un color (50%), 3 d'un segon (30%) i 2 d'un tercer (20%). Ara tens ${s.sectors.length} sectors (${nonZero.join(", ")}).` };
+            }
+            if (s.totalSpins >= 10 || isFair || hasDominant) {
+              return { ok: true, message: `🎉 Bona configuració de ruleta (${s.sectors.length} sectors · ${s.totalSpins} girs)!` };
+            }
+            return { ok: false, message: `Edita els sectors de la ruleta clicant-hi a sobre i fes almenys 10 girs!` };
+          }
+          if (tierIdx === 1) {
+            const needSpins = cycle === "CI" ? 10 : 50;
+            if (s.totalSpins >= needSpins || findings.length >= 2) {
+              return { ok: true, message: `🎉 Fantàstic! Has posat a prova la ruleta amb ${s.totalSpins} girs.` };
+            }
+            return { ok: false, message: `Fes almenys ${needSpins} girs (ara en portes ${s.totalSpins}) i guarda la teva ruleta!` };
+          }
+          if (findings.length >= 2 || (isFair && s.totalSpins >= 50) || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Sostre alt assolit! Domines la connexió entre sectors, fraccions i probabilitat.` };
+          }
+          return { ok: false, message: `Guarda 2 dissenys de ruleta o redacta la justificació a «Ara penso»!` };
+        }
+
+        /* ---------- 15. ESTADÍSTICA ---------- */
+        case "estadistica": {
+          const st = ML.estadistica.stats();
+          const vals = ML.estadistica.state.items.map(x => x.val);
+          const unique = new Set(vals);
+
+          if (tierIdx === 0) {
+            if (cycle === "CS" && archetypeKey === "lthc") {
+              if (Math.max(...vals) >= 10 && Math.min(...vals) <= 3) {
+                return { ok: true, message: `🎉 Exacte! Has creat un valor extrem (Màx=${Math.max(...vals)}): mira com puja la Mitjana (${fmtNum(st.mean)}) mentre la Mediana es queda a ${fmtNum(st.median)}!` };
+              }
+              return { ok: false, message: `Construeix 4 torres baixes (2–3) i 1 torre molt alta (≥ 10) per veure l'efecte d'un valor extrem! Ara tens [${vals.join(", ")}].` };
+            }
+            if (cycle === "CS" && archetypeKey === "pairGame") {
+              if (Math.abs(st.mean - 5) < 1e-6 && st.median === 4 && st.modes.includes(4)) {
+                return { ok: true, message: `🎉 Enginyeria estadística perfecta! [${vals.join(", ")}] té Mitjana = 5, Mediana = 4 i Moda = 4!` };
+              }
+              return { ok: false, message: `Ara tens Mitjana = ${fmtNum(st.mean)}, Mediana = ${fmtNum(st.median)}, Moda = ${st.modes.join("/")}. Objectiu: Mitjana = 5, Mediana = 4 i Moda = 4!` };
+            }
+            if (cycle === "CM" && archetypeKey === "pairGame") {
+              if (Math.abs(st.mean - 5) < 1e-6) {
+                return { ok: true, message: `🎉 Exacte! Les 5 torres tenen Mitjana = 5 (total 25) i Rang = ${st.range}!` };
+              }
+              return { ok: false, message: `Ara la Mitjana és ${fmtNum(st.mean)} (total ${st.sum}). Ajusta les torres perquè sumin exactament 25 (Mitjana = 5)!` };
+            }
+            if (ML.estadistica.state.levelPreview || unique.size === 1 || Math.abs(st.mean - 4) < 1e-6) {
+              return { ok: true, message: `🎉 Molt bé! Mitjana = ${fmtNum(st.mean)} · Mediana = ${fmtNum(st.median)} · Total = ${st.sum} blocs.` };
+            }
+            return { ok: false, message: `Modifica les torres amb «+» / «−» o prem «⚖️ Anivella les torres» per observar la mitjana (ara Mitjana = ${fmtNum(st.mean)}).` };
+          }
+          if (tierIdx === 1) {
+            if (cycle === "CM" && archetypeKey === "lthc") {
+              if (Math.abs(st.mean - 4) < 1e-6 && unique.size >= 2) {
+                return { ok: true, message: `🎉 Perfecte! [${vals.join(", ")}] té Mitjana = 4 amb torres diferents! Guarda-ho amb «📌 Guarda troballa»!` };
+              }
+              return { ok: false, message: `Construeix 5 torres que NO siguin totes iguals però que sumin 20 (Mitjana = 4). Ara tens Mitjana = ${fmtNum(st.mean)} (total ${st.sum}).` };
+            }
+            if (cycle === "CI" && unique.size === 1) {
+              return { ok: true, message: `🎉 Perfecte! Totes 5 torres tenen exactament la mateixa alçada (${vals[0]} blocs cadascuna)!` };
+            }
+            if (findings.length >= 2) return { ok: true, message: `🎉 Fantàstic! Ja tens ${findings.length} conjunts de dades guardats per comparar!` };
+            return { ok: false, message: `Ajusta les torres segons la consigna i guarda 2 conjunts diferents amb «📌 Guarda troballa»!` };
+          }
+          if (findings.length >= 2 || j.after.trim().length >= 8) {
+            return { ok: true, message: `🎉 Sostre alt assolit! Excel·lent raonament estadístic.` };
+          }
+          return { ok: false, message: `Guarda 2 conjunts de dades o redacta la teva explicació a «Ara penso»!` };
+        }
+
+        default:
+          return { ok: findings.length >= tierIdx + 1, message: findings.length >= tierIdx + 1 ? "🎉 Molt bé! Graó completat." : "Explora al tauler i guarda una troballa per validar." };
+      }
+    }
+
+    return {
+      verdict: anSpec ? anSpec.v : null,
+      verdictExplain: anSpec ? anSpec.why : null,
+      validate: validateLive,
+      checks: [
+        () => validateLive(0, ML.activeConjectureChoice[materialId]).ok,
+        () => validateLive(1, ML.activeConjectureChoice[materialId]).ok,
+        () => validateLive(2, ML.activeConjectureChoice[materialId]).ok
+      ]
+    };
+  }
+
+  /* Retroalimentació específica també per a les 15 tasques integrades per defecte (data.js) */
+  function validateDefaultTask(tab, tierIdx) {
+    const task = ML.LTHC_TASKS[tab];
+    if (!task) return { ok: false, message: "" };
+    const tier = task.tiers[tierIdx] || task.tiers[0];
+    const ok = Boolean(tier.check());
+    if (ok) {
+      return {
+        ok: true,
+        message: `🎉 Correcte! Has assolit el graó ${tier.stars} (${tier.label}). ${tierIdx < 2 ? "Pots passar al graó següent o buscar una altra estratègia!" : "Excel·lent feina, ja pots guardar o explicar el teu descobriment!"}`
+      };
+    }
+
+    // Specific live diagnostics for built-in default tasks
+    switch (tab) {
+      case "reglets": {
+        const rows = ML.reglets.getRows();
+        return { ok: false, message: rows.length ? `Ara les teves files sumen ${rows.map(r => r.sum).join(", ")}. Revisa la consigna per sumar exactament 10!` : `El tauler és buit! Afegeix reglets des de la paleta superior per començar.` };
+      }
+      case "base10": {
+        const s = ML.base10.state;
+        const tot = ML.base10.getTotal();
+        return { ok: false, message: `Ara tens ${tot} al tauler (${s.h}C ${s.t}D ${s.u}U = ${s.h + s.t + s.u} peces). Ajusta els blocs o desagrupa fent clic sobre una peça!` };
+      }
+      case "fraccions": {
+        const s = ML.fraccions.state;
+        return { ok: false, message: `Ara la Fila A suma ${fmtNum(ML.fraccions.sum(s.a))} i la Fila B suma ${fmtNum(ML.fraccions.sum(s.b))}. Revisa que compleixin la consigna exacta!` };
+      }
+      case "balanca": {
+        return { ok: false, message: `Ara tens Plat Esquerre = ${ML.balanca.panSum("left")} i Plat Dret = ${ML.balanca.panSum("right")}. Equilibra la balança segons el graó actiu!` };
+      }
+      case "geopla": {
+        const areas = ML.geopla.state.polygons.map(p => `${ML.geopla.area(p.pts)} u²`);
+        return { ok: false, message: areas.length ? `Figures actuals al geoplà: ${areas.join(", ")}. Comprova l'àrea (6 u²) i si cal construir una segona figura!` : `Encara no has tancat cap polígon! Clica els claus i torna al primer clau per tancar-lo.` };
+      }
+      case "rellotge": {
+        const curM = ML.rellotge.state.minutes;
+        return { ok: false, message: `Ara el rellotge marca ${fmtMins(curM)} (${document.getElementById("clkCatalan").textContent}). Mou el minutero fins a l'hora exacta del repte!` };
+      }
+      case "euros": {
+        return { ok: false, message: `Ara tens ${fmtCents(ML.euros.totalCents())} al taulell (${ML.euros.state.items.length} peces). Ajusta l'import i el nombre de peces!` };
+      }
+      case "recta": {
+        const s = ML.recta.state;
+        return { ok: false, message: `Estàs al rang [${s.rangeKey}], sortida ${s.start}, posició actual ${fmtNum(ML.recta.current())}. Revisa el punt d'arribada del repte!` };
+      }
+      case "ampolla": {
+        const s = ML.ampolla.state;
+        return { ok: false, message: `Portes ${s.totalDraws} tirades i una hipòtesi de ${ML.ampolla.hypothesisSum()} boles. Completa les tirades i ajusta la hipòtesi!` };
+      }
+      case "daus": {
+        const s = ML.daus.state;
+        return { ok: false, message: `Portes ${s.totalRolls} tirades (${s.numDice} ${s.numDice === 1 ? "dau" : "daus"}). Continua tirant o activa la Taula 6×6!` };
+      }
+      case "ruleta": {
+        return { ok: false, message: `Portes ${ML.ruleta.state.totalSpins} girs (${ML.ruleta.state.sectors.length} sectors). Comprova la proporció de colors i el nombre de girs!` };
+      }
+      case "estadistica": {
+        const st = ML.estadistica.stats();
+        return { ok: false, message: `Ara la Mitjana és ${fmtNum(st.mean)} (total ${st.sum} blocs). Ajusta les torres o prem «⚖️ Anivella les torres»!` };
+      }
+      default:
+        return { ok: false, message: `Encara falta completar aquest graó! Si t'encalles, prem «💡 M'he encallat» a «Més opcions ▾».` };
+    }
+  }
+
+  ML.validator = {
+    ALWAYS_NEVER_ANSWERS,
+    buildValidators,
+    validateDefaultTask
+  };
+})(window.MatesLab);
+
+
 /* === js/generator.js === */
 /* ==========================================================================
    MatesLab — Generador d'Activitats Riques per Edat i Guia de Conversa
@@ -6247,31 +7156,70 @@ window.MatesLab = window.MatesLab || {};
     }
   };
 
+  function buildParams() {
+    const euroPickCI = pick([
+      { txt: "3,00 €", cents: 300 },
+      { txt: "4,50 €", cents: 450 },
+      { txt: "5,00 €", cents: 500 }
+    ]);
+    const euroPickCM = pick([
+      { txt: "6,75 €", cents: 675 },
+      { txt: "7,40 €", cents: 740 },
+      { txt: "8,65 €", cents: 865 }
+    ]);
+    const euroPickCS = pick([
+      { txt: "14,85 €", cents: 1485 },
+      { txt: "18,35 €", cents: 1835 },
+      { txt: "23,60 €", cents: 2360 }
+    ]);
+    const clkPickCI = pick([
+      { txt: "les tres en punt (03:00)", mins: 3 * 60 },
+      { txt: "dos quarts de cinc (04:30)", mins: 4 * 60 + 30 },
+      { txt: "un quart de set (06:15)", mins: 6 * 60 + 15 }
+    ]);
+    const clkPickCM = pick([
+      { txt: "un quart de quatre (03:15)", mins: 3 * 60 + 15 },
+      { txt: "tres quarts de nou (08:45)", mins: 8 * 60 + 45 },
+      { txt: "dos quarts i cinc de sis (05:35)", mins: 5 * 60 + 35 }
+    ]);
+    const clkPickCS = pick([
+      { txt: "tres quarts menys cinc d'onze (10:40)", mins: 10 * 60 + 40 },
+      { txt: "un quart i set de dues (01:22)", mins: 1 * 60 + 22 },
+      { txt: "dos quarts menys quatre de vuit (07:26)", mins: 7 * 60 + 26 }
+    ]);
+
+    return {
+      nCI: pick([6, 7, 8, 10]),
+      nCM: pick([12, 14, 15, 16]),
+      nCS: pick([18, 20, 24]),
+      b10CI: pick([24, 36, 45, 52]),
+      b10CM: pick([125, 140, 215, 234]),
+      b10CS: pick([306, 420, 512, 608]),
+      euroCI: euroPickCI.txt, euroCICents: euroPickCI.cents,
+      euroCM: euroPickCM.txt, euroCMCents: euroPickCM.cents,
+      euroCS: euroPickCS.txt, euroCSCents: euroPickCS.cents,
+      clkCI: clkPickCI.txt, clkCIMins: clkPickCI.mins,
+      clkCM: clkPickCM.txt, clkCMMins: clkPickCM.mins,
+      clkCS: clkPickCS.txt, clkCSMins: clkPickCS.mins,
+      areaCM: pick([6, 8, 9]),
+      areaCS: pick([8, 10, 12]),
+      fracCM: pick(["1/2", "3/4", "2/3"]),
+      fracCS: pick(["3/4", "5/6", "7/8"])
+    };
+  }
+
   /* ========================================================================
      15 MATERIALS × 3 CICLES (CI 6–8, CM 8–10, CS 10–12) × 4 ARQUETIPS
      ======================================================================== */
-  function buildMaterialTemplates(cycle) {
-    const nCI = pick([6, 7, 8, 10]);
-    const nCM = pick([12, 14, 15, 16]);
-    const nCS = pick([18, 20, 24]);
-
-    const b10CI = pick([24, 36, 45, 52]);
-    const b10CM = pick([125, 140, 215, 234]);
-    const b10CS = pick([306, 420, 512, 608]);
-
-    const euroCI = pick(["3,00 €", "4,50 €", "5,00 €"]);
-    const euroCM = pick(["6,75 €", "7,40 €", "8,65 €"]);
-    const euroCS = pick(["14,85 €", "18,35 €", "23,60 €"]);
-
-    const clkCI = pick(["les tres en punt (03:00)", "dos quarts de cinc (04:30)", "un quart de set (06:15)"]);
-    const clkCM = pick(["un quart de quatre (03:15)", "tres quarts de nou (08:45)", "dos quarts i cinc de sis (05:35)"]);
-    const clkCS = pick(["tres quarts menys cinc d'onze (10:40)", "un quart i set de dues (01:22)", "dos quarts menys quatre de vuit (07:26)"]);
-
-    const areaCM = pick([6, 8, 9]);
-    const areaCS = pick([8, 10, 12]);
-
-    const fracCM = pick(["1/2", "3/4", "2/3"]);
-    const fracCS = pick(["3/4", "5/6", "7/8"]);
+  function buildMaterialTemplates(cycle, p) {
+    const {
+      nCI, nCM, nCS,
+      b10CI, b10CM, b10CS,
+      euroCI, euroCM, euroCS,
+      clkCI, clkCM, clkCS,
+      areaCM, areaCS,
+      fracCM, fracCS
+    } = p;
 
     return {
       /* ---------------- 1. REGLETS DE CUISENAIRE ---------------- */
@@ -7511,7 +8459,8 @@ window.MatesLab = window.MatesLab || {};
     const safeArch = ARCHETYPES[archetypeKey] ? archetypeKey : "lthc";
     const g = ML.GUIDES[materialId] || ML.GUIDES.reglets;
     const arch = ARCHETYPES[safeArch];
-    const allTemplates = buildMaterialTemplates(safeCycle);
+    const params = buildParams();
+    const allTemplates = buildMaterialTemplates(safeCycle, params);
 
     const matBlock = allTemplates[materialId] || allTemplates.reglets;
     const cycBlock = matBlock[safeCycle] || matBlock.CM;
@@ -7568,6 +8517,10 @@ window.MatesLab = window.MatesLab || {};
       extension: did ? did.extension : g.extension
     };
 
+    const validation = ML.validator
+      ? ML.validator.buildValidators(materialId, safeCycle, safeArch, params)
+      : null;
+
     return {
       materialId,
       materialName: g.title,
@@ -7582,6 +8535,7 @@ window.MatesLab = window.MatesLab || {};
       extend: spec.extend,
       hints,
       guide,
+      validation,
       conversation: {
         launch: guide.sessionFlow.q0,
         explore: convByCycle.explore,
@@ -11179,10 +12133,13 @@ window.MatesLab = window.MatesLab || {};
   let currentGenerated = null;
 
   ML.isLockedStudentLink = false;
+  ML.fontMode = "standard";
   ML.activeCycle = {};
   ML.customCycleLoaded = {};
   ML.activeTierIdx = {};
   ML.completedTiers = {};
+  ML.activeValidation = {};
+  ML.activeConjectureChoice = {};
   ML.hintLevel = {};
   ML.findings = {};
   ML.journal = {};
@@ -11194,6 +12151,8 @@ window.MatesLab = window.MatesLab || {};
     ML.customCycleLoaded[t] = false;
     ML.activeTierIdx[t] = 0;
     ML.completedTiers[t] = [false, false, false];
+    ML.activeValidation[t] = null;
+    ML.activeConjectureChoice[t] = null;
     ML.hintLevel[t] = 0;
     ML.findings[t] = [];
     ML.journal[t] = { before: "", after: "" };
@@ -11229,7 +12188,7 @@ window.MatesLab = window.MatesLab || {};
     } catch (_) {}
   }
 
-  /* -------------------- Theme -------------------- */
+  /* -------------------- Theme & Student Typography -------------------- */
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     try { localStorage.setItem("mateslab-theme", theme); } catch (_) {}
@@ -11246,6 +12205,27 @@ window.MatesLab = window.MatesLab || {};
     if (saved === "light" || saved === "dark") applyTheme(saved);
     else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) applyTheme("dark");
     else applyTheme("light");
+  }
+
+  const VALID_FONTS = ["standard", "pal", "escolar", "lligada"];
+
+  function applyFontMode(mode) {
+    const safe = VALID_FONTS.includes(mode) ? mode : "standard";
+    ML.fontMode = safe;
+    document.documentElement.setAttribute("data-font", safe);
+    try { localStorage.setItem("mateslab-font", safe); } catch (_) {}
+    const sel = document.getElementById("fontModeSelect");
+    if (sel) sel.value = safe;
+  }
+
+  function initFontMode(urlFont) {
+    if (urlFont && VALID_FONTS.includes(urlFont)) {
+      applyFontMode(urlFont);
+      return;
+    }
+    let saved = null;
+    try { saved = localStorage.getItem("mateslab-font"); } catch (_) {}
+    applyFontMode(saved || "standard");
   }
 
   /* -------------------- Home Catalog View -------------------- */
@@ -11545,6 +12525,10 @@ window.MatesLab = window.MatesLab || {};
   function applyActivityObject(act) {
     if (!act) return;
     const task = ML.LTHC_TASKS[act.materialId];
+    const v = act.validation || null;
+    ML.activeValidation[act.materialId] = v;
+    ML.activeConjectureChoice[act.materialId] = null;
+
     if (task && task.tiers && task.tiers.length >= 3) {
       task.title = act.title;
       task.cycle = `${act.cycle} · ${act.ageLabel}`;
@@ -11553,19 +12537,19 @@ window.MatesLab = window.MatesLab || {};
       task.tiers[0].hints = (act.hints && act.hints.entry)
         ? act.hints.entry.slice()
         : ["Comença provant un cas senzill al tauler i guarda la primera solució."];
-      task.tiers[0].check = () => ML.getFindings(act.materialId).length >= 1;
+      task.tiers[0].check = (v && v.checks && v.checks[0]) || (() => ML.getFindings(act.materialId).length >= 1);
 
       task.tiers[1].prompt = act.investigate;
       task.tiers[1].hints = (act.hints && act.hints.investigate)
         ? act.hints.investigate.slice()
         : ["Prova una segona estratègia diferent i guarda almenys 2 troballes."];
-      task.tiers[1].check = () => ML.getFindings(act.materialId).length >= 2;
+      task.tiers[1].check = (v && v.checks && v.checks[1]) || (() => ML.getFindings(act.materialId).length >= 2);
 
       task.tiers[2].prompt = act.extend;
       task.tiers[2].hints = (act.hints && act.hints.extend)
         ? act.hints.extend.slice()
         : ["Anota la teva conclusió a «📝 Abans pensava | Ara penso» i comprova-la al tauler."];
-      task.tiers[2].check = () => ML.getFindings(act.materialId).length >= 3;
+      task.tiers[2].check = (v && v.checks && v.checks[2]) || (() => ML.getFindings(act.materialId).length >= 3);
     }
 
     // Synchronize ALL sections of the Teacher Guide with the active exercise and age
@@ -11947,6 +12931,38 @@ window.MatesLab = window.MatesLab || {};
     }
   }
 
+  function clearValidationFeedback() {
+    const fb = document.getElementById("validationFeedback");
+    if (fb) {
+      fb.classList.add("hidden");
+      fb.classList.remove("feedback-ok", "feedback-try");
+      fb.textContent = "";
+    }
+  }
+
+  function runAnswerCheck() {
+    const tab = ML.activeTab;
+    const idx = ML.activeTierIdx[tab] || 0;
+    const v = ML.activeValidation[tab];
+    let result = null;
+    if (v && typeof v.validate === "function") {
+      result = v.validate(idx, ML.activeConjectureChoice[tab]);
+    } else if (ML.validator && typeof ML.validator.validateDefaultTask === "function") {
+      result = ML.validator.validateDefaultTask(tab, idx);
+    } else {
+      const task = ML.LTHC_TASKS[tab];
+      const ok = Boolean(task && task.tiers[idx] && task.tiers[idx].check());
+      result = { ok, message: ok ? "🎉 Correcte! Graó assolit." : "Encara falta ajustar la resposta al tauler!" };
+    }
+
+    const fb = document.getElementById("validationFeedback");
+    if (fb && result) {
+      fb.textContent = result.message;
+      fb.className = `validation-feedback pop-in ${result.ok ? "feedback-ok" : "feedback-try"}`;
+    }
+    ML.evaluateChallenge();
+  }
+
   ML.renderChallenges = function () {
     const tab = ML.activeTab;
     const task = ML.LTHC_TASKS[tab];
@@ -11961,6 +12977,19 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("taskTitle").textContent = task.title;
     document.getElementById("taskCycle").textContent = task.cycle;
     document.getElementById("challengePrompt").textContent = tier.prompt;
+
+    // Show Sempre/De vegades/Mai bar only when active activity is a conjecture on Tier 0
+    const v = ML.activeValidation[tab];
+    const isConj = Boolean(v && v.verdict && idx === 0);
+    const conjBar = document.getElementById("conjectureChoiceBar");
+    if (conjBar) {
+      conjBar.classList.toggle("hidden", !isConj);
+      const chosen = ML.activeConjectureChoice[tab];
+      conjBar.querySelectorAll(".conj-choice-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.conj === chosen);
+      });
+    }
+    clearValidationFeedback();
 
     document.querySelectorAll(".task-cycle-btn").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.taskCycle === activeCyc);
@@ -12009,6 +13038,10 @@ window.MatesLab = window.MatesLab || {};
       applyTheme(current === "dark" ? "light" : "dark");
     });
 
+    document.getElementById("fontModeSelect").addEventListener("change", e => {
+      applyFontMode(e.target.value);
+    });
+
     document.getElementById("roleStudentBtn").addEventListener("click", () => ML.setRoleMode("alumnat"));
     document.getElementById("roleTeacherBtn").addEventListener("click", () => ML.setRoleMode("docent"));
     document.getElementById("backHomeBtn").addEventListener("click", ML.showHome);
@@ -12050,7 +13083,8 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("copyStudentLinkBtn").addEventListener("click", () => {
       const base = window.location.href.split("?")[0].split("#")[0];
       const cyc = ML.activeCycle[ML.activeTab] || "CM";
-      const url = `${base}?mode=alumnat&cicle=${cyc}#${ML.activeTab}`;
+      const fontPart = ML.fontMode && ML.fontMode !== "standard" ? `&font=${ML.fontMode}` : "";
+      const url = `${base}?mode=alumnat&cicle=${cyc}${fontPart}#${ML.activeTab}`;
       const btn = document.getElementById("copyStudentLinkBtn");
       const showCopied = () => {
         btn.textContent = "✅ Copiat!";
@@ -12163,7 +13197,19 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("genApplyBtn").addEventListener("click", applyGeneratedActivity);
     document.getElementById("genExportBtn").addEventListener("click", exportGeneratedActivity);
 
-    // Student Mode helpers: Catalan TTS + Student Work export
+    // Student Mode helpers: Answer Validation, Conjecture verdict, Catalan TTS & Export
+    document.getElementById("checkAnswerBtn").addEventListener("click", runAnswerCheck);
+    document.querySelectorAll(".conj-choice-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = ML.activeTab;
+        ML.activeConjectureChoice[tab] = btn.dataset.conj;
+        document.querySelectorAll(".conj-choice-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.conj === btn.dataset.conj);
+        });
+        runAnswerCheck();
+      });
+    });
+
     document.getElementById("speakPromptBtn").addEventListener("click", e => {
       const promptText = document.getElementById("challengePrompt").textContent;
       if (ML.speakText) ML.speakText(promptText, e.currentTarget);
@@ -12217,6 +13263,7 @@ window.MatesLab = window.MatesLab || {};
     renderGoodQuestions("llancament", "CM");
 
     const params = new URLSearchParams(window.location.search);
+    initFontMode((params.get("font") || "").toLowerCase());
     ML.isLockedStudentLink = params.get("mode") === "alumnat";
     ML.setRoleMode(ML.isLockedStudentLink ? "alumnat" : "docent");
     ML.setGuideSubTab("fonament");
