@@ -2400,8 +2400,13 @@ html[data-font="escolar"] .mono {
   border-color: var(--primary);
 }
 
-/* Banner de retroalimentació formativa (Validació de resposta) */
+/* Banner de retroalimentació formativa (Validació de resposta + Avanç automàtic) */
 .validation-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   padding: 9px 12px;
   border-radius: var(--radius-sm);
   font-size: 13px;
@@ -2425,6 +2430,36 @@ html[data-font="escolar"] .mono {
 [data-theme="dark"] .validation-feedback.feedback-try {
   color: #fcd34d;
 }
+
+.level-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.level-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.level-dot.filled {
+  background: #16a34a;
+  transform: scale(1.12);
+}
+
+.hint-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
 
 
 
@@ -2518,14 +2553,15 @@ html[data-font="escolar"] .mono {
     <section id="challengePanel" class="card challenge-bar activity-ribbon" aria-live="polite">
       <div class="activity-summary-row">
         <div class="toolbar-group" style="flex:1;min-width:220px;">
-          <span id="taskStarBadge" class="pill" style="background:var(--primary);color:var(--primary-fg);border-color:var(--primary);">★</span>
+          <span id="taskStarBadge" class="pill" style="background:var(--primary);color:var(--primary-fg);border-color:var(--primary);">★ N1</span>
+          <span id="levelDots" class="level-dots" title="Reptes resolts per passar al nivell següent" aria-label="Progrés del nivell actual"></span>
           <span id="taskCycleBadge" class="pill" title="Cicle i franja d'edat activa">CM · 8–10</span>
           <p id="challengePrompt" class="activity-prompt-inline"></p>
           <button id="speakPromptBtn" type="button" class="btn btn-sm btn-soft speak-btn" title="Escolta la consigna en veu alta (català)" aria-label="Escolta la consigna">🔊</button>
         </div>
         <div class="toolbar-group">
-          <span id="tierProgressBadge" class="pill tabular" title="Graons assolits d'aquesta activitat">0/3 ★</span>
           <button id="checkAnswerBtn" type="button" class="btn btn-sm btn-primary" title="Comprova si la teva resposta al tauler és correcta">✅ Comprova</button>
+          <button id="quickHintBtn" type="button" class="btn btn-sm btn-soft" title="Necessites ajuda? Mostra una pista">💡 Pista</button>
           <div id="challengeStatus" class="pill">⏳ Explorant…</div>
           <button id="toggleActivityDetailsBtn" type="button" class="btn btn-sm btn-soft" aria-expanded="false">
             Més opcions ▾
@@ -2541,14 +2577,27 @@ html[data-font="escolar"] .mono {
         <button type="button" class="btn btn-sm conj-choice-btn" data-conj="mai">👎 Mai</button>
       </div>
 
-      <!-- Constructive Validation Feedback Banner -->
-      <div id="validationFeedback" class="validation-feedback hidden" role="status"></div>
+      <!-- Constructive Validation Feedback Banner + Automatic Progression Button -->
+      <div id="validationFeedback" class="validation-feedback hidden" role="status">
+        <span id="validationFeedbackText" style="flex:1;min-width:200px;"></span>
+        <div class="toolbar-group" style="gap:6px;">
+          <button id="celebrateExportBtn" type="button" class="btn btn-sm btn-soft hidden">📥 Desa el meu treball</button>
+          <button id="nextStepBtn" type="button" class="btn btn-sm btn-primary hidden">➡ Següent repte</button>
+        </div>
+      </div>
 
-      <!-- Expanded details (hidden by default for visual calm) -->
+      <!-- Direct Student Hints Display (visible without opening Més opcions!) -->
+      <div id="challengeHintWrap" class="hint-wrap hidden">
+        <div id="challengeHintBox" class="hint-box" style="flex:1;"></div>
+        <button id="speakHintBtn" type="button" class="btn btn-sm btn-soft speak-btn" title="Escolta les pistes en veu alta" aria-label="Escolta les pistes">🔊</button>
+      </div>
+
+      <!-- Expanded details (optional extra tools & teacher controls) -->
       <div id="activityDetails" class="activity-details hidden">
         <div class="challenge-top">
           <div class="toolbar-group">
             <strong id="taskTitle" class="small">Els murs del 10</strong>
+            <span id="tierProgressBadge" class="pill tabular" title="Nivells assolits d'aquest material">0/3 ★</span>
             <span id="taskCycle" class="pill hidden">CI · CM</span>
             <div id="taskCycleGroup" class="segmented" role="group" aria-label="Adapta l'activitat a l'edat">
               <button type="button" class="task-cycle-btn" data-task-cycle="CI">CI (6–8)</button>
@@ -2561,7 +2610,6 @@ html[data-font="escolar"] .mono {
 
         <div class="toolbar-group">
           <button id="challengeHintBtn" type="button" class="btn btn-sm">💡 M'he encallat (Pista 1)</button>
-          <button id="speakHintBtn" type="button" class="btn btn-sm btn-soft speak-btn hidden" title="Escolta les pistes en veu alta">🔊 Escolta pistes</button>
           <button id="saveFindingBtn" type="button" class="btn btn-sm btn-primary">📌 Guarda troballa (<span id="findingsCount" class="tabular">0</span>)</button>
           <button id="captureStrategyBtn" type="button" class="btn btn-sm">📸 Captura estratègia</button>
           <button id="openCompareBtn" type="button" class="btn btn-sm btn-soft">🪞 Posa en comú (0)</button>
@@ -2570,7 +2618,6 @@ html[data-font="escolar"] .mono {
           <button id="openGeneratorWorkBtn" type="button" class="btn btn-sm btn-soft">✨ Genera altra activitat</button>
         </div>
 
-        <div id="challengeHintBox" class="hint-box hidden"></div>
         <div id="findingsTray" class="chips-wrap"></div>
 
         <!-- Florence Conjecture Journal -->
@@ -12138,6 +12185,7 @@ window.MatesLab = window.MatesLab || {};
   ML.customCycleLoaded = {};
   ML.activeTierIdx = {};
   ML.completedTiers = {};
+  ML.levelProgress = {};
   ML.activeValidation = {};
   ML.activeConjectureChoice = {};
   ML.hintLevel = {};
@@ -12151,6 +12199,7 @@ window.MatesLab = window.MatesLab || {};
     ML.customCycleLoaded[t] = false;
     ML.activeTierIdx[t] = 0;
     ML.completedTiers[t] = [false, false, false];
+    ML.levelProgress[t] = { solvedInTier: 0, targetPerTier: 2, currentSolved: false, totalSolved: 0, archStep: 0 };
     ML.activeValidation[t] = null;
     ML.activeConjectureChoice[t] = null;
     ML.hintLevel[t] = 0;
@@ -12522,8 +12571,9 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("generatorModal").classList.remove("hidden");
   }
 
-  function applyActivityObject(act) {
+  function applyActivityObject(act, opts) {
     if (!act) return;
+    const options = opts || {};
     const task = ML.LTHC_TASKS[act.materialId];
     const v = act.validation || null;
     ML.activeValidation[act.materialId] = v;
@@ -12571,10 +12621,17 @@ window.MatesLab = window.MatesLab || {};
     ML.activeCycle[act.materialId] = act.cycle;
     ML.customCycleLoaded[act.materialId] = true;
     ML.activeQuestionCycle = act.cycle;
-    ML.activeTierIdx[act.materialId] = 0;
-    ML.completedTiers[act.materialId] = [false, false, false];
     ML.hintLevel[act.materialId] = 0;
-    ML.findings[act.materialId] = [];
+
+    if (options.keepProgress) {
+      ML.activeTierIdx[act.materialId] = typeof options.tierIdx === "number" ? options.tierIdx : (ML.activeTierIdx[act.materialId] || 0);
+      ML.levelProgress[act.materialId].currentSolved = false;
+    } else {
+      ML.activeTierIdx[act.materialId] = 0;
+      ML.completedTiers[act.materialId] = [false, false, false];
+      ML.levelProgress[act.materialId] = { solvedInTier: 0, targetPerTier: 2, currentSolved: false, totalSolved: 0, archStep: 0 };
+      ML.findings[act.materialId] = [];
+    }
   }
 
   function applyCycleActivity(tab, cycle, shouldRender) {
@@ -12908,59 +12965,231 @@ window.MatesLab = window.MatesLab || {};
 
   function renderHints(tier) {
     const lvl = ML.hintLevel[ML.activeTab] || 0;
+    const wrap = document.getElementById("challengeHintWrap");
     const box = document.getElementById("challengeHintBox");
     const btn = document.getElementById("challengeHintBtn");
+    const quickBtn = document.getElementById("quickHintBtn");
     const speakHint = document.getElementById("speakHintBtn");
 
     if (lvl === 0) {
-      box.classList.add("hidden");
+      if (wrap) wrap.classList.add("hidden");
       btn.textContent = "💡 M'he encallat (Pista 1)";
       btn.disabled = false;
+      if (quickBtn) {
+        quickBtn.textContent = "💡 Pista";
+        quickBtn.disabled = false;
+      }
       if (speakHint) speakHint.classList.add("hidden");
     } else {
-      box.classList.remove("hidden");
+      if (wrap) wrap.classList.remove("hidden");
       box.innerHTML = tier.hints.slice(0, lvl).map((h, i) => `<div><strong>Pista ${i + 1}:</strong> ${h}</div>`).join("");
       if (speakHint && ("speechSynthesis" in window)) speakHint.classList.remove("hidden");
       if (lvl < tier.hints.length) {
         btn.textContent = `💡 Una altra pista (${lvl + 1}/${tier.hints.length})`;
         btn.disabled = false;
+        if (quickBtn) {
+          quickBtn.textContent = `💡 Pista ${lvl + 1}`;
+          quickBtn.disabled = false;
+        }
       } else {
         btn.textContent = "💡 Totes les pistes obertes";
         btn.disabled = true;
+        if (quickBtn) {
+          quickBtn.textContent = "💡 Pistes obertes";
+          quickBtn.disabled = true;
+        }
       }
     }
   }
 
+  function revealNextHint() {
+    const task = ML.LTHC_TASKS[ML.activeTab];
+    const tier = task && task.tiers[ML.activeTierIdx[ML.activeTab] || 0];
+    if (!tier) return;
+    const cur = ML.hintLevel[ML.activeTab] || 0;
+    if (cur < tier.hints.length) {
+      ML.hintLevel[ML.activeTab] = cur + 1;
+      renderHints(tier);
+    }
+  }
+
+  function renderLevelDots() {
+    const tab = ML.activeTab;
+    const prog = ML.levelProgress[tab] || { solvedInTier: 0, targetPerTier: 2 };
+    const idx = ML.activeTierIdx[tab] || 0;
+    const container = document.getElementById("levelDots");
+    if (!container) return;
+    const dots = [];
+    for (let i = 0; i < prog.targetPerTier; i++) {
+      dots.push(`<span class="level-dot${i < prog.solvedInTier ? " filled" : ""}"></span>`);
+    }
+    container.innerHTML = dots.join("");
+    container.title = `Nivell ${idx + 1}: ${Math.min(prog.solvedInTier, prog.targetPerTier)} de ${prog.targetPerTier} reptes resolts per pujar de nivell`;
+  }
+
   function clearValidationFeedback() {
     const fb = document.getElementById("validationFeedback");
+    const txt = document.getElementById("validationFeedbackText");
+    const nextBtn = document.getElementById("nextStepBtn");
+    const expBtn = document.getElementById("celebrateExportBtn");
     if (fb) {
       fb.classList.add("hidden");
       fb.classList.remove("feedback-ok", "feedback-try");
-      fb.textContent = "";
     }
+    if (txt) txt.textContent = "";
+    if (nextBtn) nextBtn.classList.add("hidden");
+    if (expBtn) expBtn.classList.add("hidden");
+  }
+
+  function autoCaptureSnapshot(tab) {
+    const task = ML.LTHC_TASKS[tab];
+    if (!task || typeof task.capture !== "function") return false;
+    const snap = task.capture();
+    if (!snap) return false;
+    const arr = ML.findings[tab];
+    if (!arr.includes(snap)) {
+      arr.push(snap);
+      renderFindings();
+      return true;
+    }
+    return false;
+  }
+
+  function evaluateCurrentValidator(tab, idx) {
+    const v = ML.activeValidation[tab];
+    if (v && typeof v.validate === "function") {
+      return v.validate(idx, ML.activeConjectureChoice[tab]);
+    }
+    if (ML.validator && typeof ML.validator.validateDefaultTask === "function") {
+      return ML.validator.validateDefaultTask(tab, idx);
+    }
+    const task = ML.LTHC_TASKS[tab];
+    const ok = Boolean(task && task.tiers[idx] && task.tiers[idx].check());
+    return { ok, message: ok ? "🎉 Correcte! Repte assolit." : "Encara falta ajustar la resposta al tauler!" };
   }
 
   function runAnswerCheck() {
     const tab = ML.activeTab;
     const idx = ML.activeTierIdx[tab] || 0;
-    const v = ML.activeValidation[tab];
-    let result = null;
-    if (v && typeof v.validate === "function") {
-      result = v.validate(idx, ML.activeConjectureChoice[tab]);
-    } else if (ML.validator && typeof ML.validator.validateDefaultTask === "function") {
-      result = ML.validator.validateDefaultTask(tab, idx);
-    } else {
-      const task = ML.LTHC_TASKS[tab];
-      const ok = Boolean(task && task.tiers[idx] && task.tiers[idx].check());
-      result = { ok, message: ok ? "🎉 Correcte! Graó assolit." : "Encara falta ajustar la resposta al tauler!" };
+    const prog = ML.levelProgress[tab];
+    let result = evaluateCurrentValidator(tab, idx);
+
+    // Frictionless auto-save for multi-solution Tier 2/3 tasks so students never need Més opcions ▾
+    if (result && !result.ok && idx >= 1 && /guarda|troball/i.test(result.message) && !/Ara tens|demana|falten|passes|inclinada|buit|Busquem|Portes \d+ de/i.test(result.message)) {
+      const added = autoCaptureSnapshot(tab);
+      if (added) {
+        const recheck = evaluateCurrentValidator(tab, idx);
+        if (recheck.ok) {
+          result = recheck;
+        } else {
+          result = {
+            ok: false,
+            message: `✅ Solució guardada (${ML.findings[tab].length})! Construeix ara una altra manera diferent i torna a prémer «✅ Comprova»!`
+          };
+        }
+      }
     }
 
     const fb = document.getElementById("validationFeedback");
-    if (fb && result) {
-      fb.textContent = result.message;
-      fb.className = `validation-feedback pop-in ${result.ok ? "feedback-ok" : "feedback-try"}`;
+    const txt = document.getElementById("validationFeedbackText");
+    const nextBtn = document.getElementById("nextStepBtn");
+    const expBtn = document.getElementById("celebrateExportBtn");
+
+    if (result && result.ok) {
+      autoCaptureSnapshot(tab);
+      if (!prog.currentSolved) {
+        prog.currentSolved = true;
+        prog.solvedInTier += 1;
+        prog.totalSolved += 1;
+      }
+
+      let extraMsg = "";
+      if (prog.solvedInTier < prog.targetPerTier) {
+        extraMsg = ` (${prog.solvedInTier}/${prog.targetPerTier} del Nivell ${idx + 1})`;
+        if (nextBtn) {
+          nextBtn.textContent = "➡ Següent repte";
+          nextBtn.classList.remove("hidden");
+        }
+        if (expBtn) expBtn.classList.add("hidden");
+      } else if (idx < 2) {
+        ML.completedTiers[tab][idx] = true;
+        extraMsg = ` 🌟 Has completat el Nivell ${idx + 1}! Ja pots pujar al Nivell ${idx + 2}!`;
+        if (nextBtn) {
+          nextBtn.textContent = `🚀 Puja al Nivell ${idx + 2} (${"★".repeat(idx + 2)})`;
+          nextBtn.classList.remove("hidden");
+        }
+        if (expBtn) expBtn.classList.add("hidden");
+      } else {
+        ML.completedTiers[tab][2] = true;
+        extraMsg = ` 🏆 Enhorabona! Has completat els 3 nivells d'aquest material!`;
+        if (nextBtn) {
+          nextBtn.textContent = "🎲 Nou repte extra";
+          nextBtn.classList.remove("hidden");
+        }
+        if (expBtn) expBtn.classList.remove("hidden");
+      }
+
+      if (txt) txt.textContent = `${result.message}${extraMsg}`;
+      if (fb) fb.className = "validation-feedback pop-in feedback-ok";
+    } else if (result) {
+      if (txt) txt.textContent = result.message;
+      if (fb) fb.className = "validation-feedback pop-in feedback-try";
+      if (nextBtn) nextBtn.classList.add("hidden");
+      if (expBtn) expBtn.classList.add("hidden");
     }
+
+    renderLevelDots();
     ML.evaluateChallenge();
+  }
+
+  function advanceStudentStep() {
+    const tab = ML.activeTab;
+    const idx = ML.activeTierIdx[tab] || 0;
+    const prog = ML.levelProgress[tab];
+    const activeCyc = ML.activeCycle[tab] || "CM";
+    const oldTitle = (ML.LTHC_TASKS[tab] && ML.LTHC_TASKS[tab].title) || "";
+
+    if (ML.stopSpeaking) ML.stopSpeaking();
+
+    // Case 1: Level Up! (2 solved in current level -> promote to next level)
+    if (prog.solvedInTier >= prog.targetPerTier && idx < 2) {
+      const nextIdx = idx + 1;
+      ML.activeTierIdx[tab] = nextIdx;
+      prog.solvedInTier = 0;
+      prog.currentSolved = false;
+      ML.hintLevel[tab] = 0;
+      ML.renderChallenges();
+      return;
+    }
+
+    // Case 2: Next fresh challenge in the same level (or extra challenge after Level 3)
+    const archOrder = ["lthc", "alwaysNever", "sameDiff", "pairGame"];
+    let freshAct = null;
+
+    if (ML.generator) {
+      // First try a fresh parametric lthc with a different number/title
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const cand = ML.generator.generateActivity(tab, activeCyc, "lthc");
+        if (cand.title !== oldTitle) {
+          freshAct = cand;
+          break;
+        }
+      }
+      // If material doesn't have random numeric variation, rotate archetype for genuine variety
+      if (!freshAct) {
+        prog.archStep = (prog.archStep + 1) % archOrder.length;
+        freshAct = ML.generator.generateActivity(tab, activeCyc, archOrder[prog.archStep]);
+      }
+    }
+
+    if (freshAct) {
+      if (idx === 2 && prog.solvedInTier >= prog.targetPerTier) {
+        prog.solvedInTier = 0;
+      }
+      applyActivityObject(freshAct, { keepProgress: true, tierIdx: idx });
+      ML.renderGuide();
+      ML.renderChallenges();
+    }
   }
 
   ML.renderChallenges = function () {
@@ -12972,7 +13201,7 @@ window.MatesLab = window.MatesLab || {};
     const metaCyc = ML.CYCLE_META && ML.CYCLE_META[activeCyc];
     const done = ML.completedTiers[tab] || [false, false, false];
 
-    document.getElementById("taskStarBadge").textContent = tier.stars;
+    document.getElementById("taskStarBadge").textContent = `${tier.stars} N${idx + 1}`;
     document.getElementById("taskCycleBadge").textContent = metaCyc ? `${activeCyc} · ${metaCyc.age.replace(" anys", "")}` : activeCyc;
     document.getElementById("taskTitle").textContent = task.title;
     document.getElementById("taskCycle").textContent = task.cycle;
@@ -12990,6 +13219,7 @@ window.MatesLab = window.MatesLab || {};
       });
     }
     clearValidationFeedback();
+    renderLevelDots();
 
     document.querySelectorAll(".task-cycle-btn").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.taskCycle === activeCyc);
@@ -13011,6 +13241,7 @@ window.MatesLab = window.MatesLab || {};
       b.onclick = () => {
         if (ML.stopSpeaking) ML.stopSpeaking();
         ML.activeTierIdx[tab] = i;
+        ML.levelProgress[tab].currentSolved = false;
         ML.hintLevel[tab] = 0;
         ML.renderChallenges();
       };
@@ -13111,15 +13342,8 @@ window.MatesLab = window.MatesLab || {};
       });
     });
 
-    document.getElementById("challengeHintBtn").addEventListener("click", () => {
-      const task = ML.LTHC_TASKS[ML.activeTab];
-      const tier = task.tiers[ML.activeTierIdx[ML.activeTab] || 0];
-      const cur = ML.hintLevel[ML.activeTab] || 0;
-      if (cur < tier.hints.length) {
-        ML.hintLevel[ML.activeTab] = cur + 1;
-        renderHints(tier);
-      }
-    });
+    document.getElementById("challengeHintBtn").addEventListener("click", revealNextHint);
+    document.getElementById("quickHintBtn").addEventListener("click", revealNextHint);
 
     document.getElementById("saveFindingBtn").addEventListener("click", () => {
       const task = ML.LTHC_TASKS[ML.activeTab];
@@ -13197,8 +13421,10 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("genApplyBtn").addEventListener("click", applyGeneratedActivity);
     document.getElementById("genExportBtn").addEventListener("click", exportGeneratedActivity);
 
-    // Student Mode helpers: Answer Validation, Conjecture verdict, Catalan TTS & Export
+    // Student Mode helpers: Answer Validation, Automatic Level Advancement, Catalan TTS & Export
     document.getElementById("checkAnswerBtn").addEventListener("click", runAnswerCheck);
+    document.getElementById("nextStepBtn").addEventListener("click", advanceStudentStep);
+    document.getElementById("celebrateExportBtn").addEventListener("click", exportStudentWork);
     document.querySelectorAll(".conj-choice-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const tab = ML.activeTab;
