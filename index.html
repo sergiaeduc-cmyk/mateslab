@@ -2141,11 +2141,24 @@ html, body {
   gap: 6px;
 }
 
+.guide-active-pill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+  font-size: 12px;
+  color: var(--text);
+}
 
-
-
-
-
+.guide-block.stage-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 14%, transparent);
+}
 
   </style>
 </head>
@@ -3013,6 +3026,12 @@ html, body {
           <button id="closeGuideDrawerBtn" type="button" class="btn btn-sm btn-soft" title="Tanca guia docent">✕</button>
         </div>
 
+        <div id="guideActiveActivityBar" class="guide-active-pill">
+          <span>🎯 Activitat activa:</span>
+          <strong id="guideActiveActivityTitle">Els murs del 10</strong>
+          <span id="guideActiveCycleText" class="pill" style="font-size:11px;padding:1px 7px;">CI · 6–8 anys</span>
+        </div>
+
         <div class="toolbar-group" style="gap:6px;">
           <button id="copyStudentLinkBtn" type="button" class="btn btn-sm btn-soft" title="Copia enllaç en Mode Alumnat per a Classroom o Moodle">🔗 Enllaç alumnat</button>
           <button id="printGuideBtn" type="button" class="btn btn-sm btn-soft" title="Imprimeix o desa la fitxa docent en PDF">🖨️ Imprimeix fitxa PDF</button>
@@ -3041,16 +3060,16 @@ html, body {
 
         <!-- Subpanel 2: Progressió per etapes (CI → CM → CS) -->
         <div class="guide-subpanel stack hidden" data-guide-panel="etapes" style="gap:10px;">
-          <div class="guide-block">
-            <h3><span class="stage-badge">CI</span> Cicle Inicial (1r – 2n)</h3>
+          <div id="guideStageCardCI" class="guide-block">
+            <h3><span class="stage-badge">CI</span> Cicle Inicial (1r – 2n · 6–8 anys)</h3>
             <p id="guideProgCI"></p>
           </div>
-          <div class="guide-block">
-            <h3><span class="stage-badge">CM</span> Cicle Mitjà (3r – 4t)</h3>
+          <div id="guideStageCardCM" class="guide-block">
+            <h3><span class="stage-badge">CM</span> Cicle Mitjà (3r – 4t · 8–10 anys)</h3>
             <p id="guideProgCM"></p>
           </div>
-          <div class="guide-block">
-            <h3><span class="stage-badge">CS</span> Cicle Superior (5è – 6è)</h3>
+          <div id="guideStageCardCS" class="guide-block">
+            <h3><span class="stage-badge">CS</span> Cicle Superior (5è – 6è · 10–12 anys)</h3>
             <p id="guideProgCS"></p>
           </div>
         </div>
@@ -3140,7 +3159,7 @@ html, body {
 
         <div class="conv-prompt-strip">
           <strong class="xs primary-text">💬 Guia ràpida per conduir la posa en comú (bones preguntes):</strong>
-          <ul class="xs muted" style="margin:0;padding-left:18px;">
+          <ul id="compareConvPrompts" class="xs muted" style="margin:0;padding-left:18px;">
             <li>«En què s'assemblen aquestes dues estratègies i en què es diferencien?»</li>
             <li>«Algú pot explicar amb les seves paraules què ha fet aquesta parella?»</li>
             <li>«Quina d'aquestes estratègies funcionaria millor si els nombres fossin més grans? Per què?»</li>
@@ -4495,6 +4514,1328 @@ window.MatesLab = window.MatesLab || {};
           check: () => ML.getFindings("estadistica").length >= 2
         }
       ]
+    }
+  };
+})(window.MatesLab);
+
+
+/* === js/didactics.js === */
+/* ==========================================================================
+   MatesLab — Didàctica i Pistes per a l'Alumnat sincronitzades per Edat
+   (15 Materials × 3 Cicles: CI 6–8 anys · CM 8–10 anys · CS 10–12 anys)
+   ========================================================================== */
+
+window.MatesLab = window.MatesLab || {};
+
+(function (ML) {
+  "use strict";
+
+  /* Prompts ràpids per conduir la «Posa en comú» segons l'edat */
+  ML.COMPARE_PROMPTS_BY_CYCLE = {
+    CI: [
+      "«Què tenen igual aquestes dues construccions i què tenen diferent?»",
+      "«Algú pot explicar amb les seves paraules com ho ha fet aquesta parella?»",
+      "«Ens ho podeu ensenyar movent les peces perquè tothom ho vegi bé?»"
+    ],
+    CM: [
+      "«En què s'assemblen aquestes dues estratègies i en què es diferencien?»",
+      "«Algú pot explicar amb les seves paraules el truc que ha fet aquesta parella?»",
+      "«Quina estratègia seria més ràpida si els nombres fossin més grans? Per què?»"
+    ],
+    CS: [
+      "«Quines propietats matemàtiques es mantenen invariants entre totes aquestes estratègies?»",
+      "«Quin model o representació permet generalitzar millor el problema per a qualsevol cas?»",
+      "«Hi esteu d'acord amb aquesta justificació o podeu proposar un contraexemple?»"
+    ]
+  };
+
+  /* Pistes per a l'alumnat adaptades al format d'activitat i a l'edat */
+  ML.ARCHETYPE_STUDENT_HINTS = {
+    sameDiff: {
+      CI: {
+        entry: "Construeix primer una de les dues idees i després posa-hi l'altra al costat per mirar-les bé.",
+        investigate: "Fixa't primer en el que NO canvia (el total o la mida) i després en el que sí que ha canviat (colors, forma o peces).",
+        extend: "Explica en veu alta què li diries a un amic perquè vegi que valen el mateix."
+      },
+      CM: {
+        entry: "Construeix les dues opcions i fes servir «📸 Captura estratègia» per comparar-les costat per costat.",
+        investigate: "Distingeix el que és només visual (color, ordre) del que és matemàtic (valor, àrea, perímetre o fracció).",
+        extend: "Pensa quina de les dues maneres et seria més útil en un problema més gran."
+      },
+      CS: {
+        entry: "Representa tots dos models amb precisió i captura'ls a «Posa en comú» per analitzar-los en paral·lel.",
+        investigate: "Identifica la magnitud invariant (allò que es conserva) i la variable que canvia entre ambdues representacions.",
+        extend: "Expressa la relació entre les dues mirades amb una fracció, un percentatge o una regla general."
+      }
+    },
+    alwaysNever: {
+      CI: {
+        entry: "Abans de dir «sempre» o «mai», prova-ho al tauler amb un exemple petitó!",
+        investigate: "Ara intenta fer TRAMPA a la frase: pots trobar un exemple on NO passi el que diu?",
+        extend: "Si has trobat un exemple on passa i un altre on no passa, llavors és «DE VEGADES»!"
+      },
+      CM: {
+        entry: "Anota a «Abans pensava» la teva primera aposta i posa-la a prova amb 2 exemples diferents al tauler.",
+        investigate: "Cerca expressament un CONTRAEXEMPLE (un cas on la frase falli): amb un sol contraexemple ja no pot ser «sempre»!",
+        extend: "Escriu a «Ara penso» si és sempre, de vegades o mai i dona l'exemple que ho demostra."
+      },
+      CS: {
+        entry: "Posa a prova la conjectura amb casos extrems (el zero, números grans, decimals o figures inclinades).",
+        investigate: "Recorda: un sol contraexemple tomba un «sempre», però per demostrar un «sempre» necessites una raó general.",
+        extend: "Si la resposta és «de vegades», concreta quina condició exacta fa que l'afirmació sigui certa."
+      }
+    },
+    pairGame: {
+      CI: {
+        entry: "Feu una ronda de prova lenta explicant en veu alta què feu abans de jugar de debò.",
+        investigate: "Comproveu junts cada jugada al tauler i celebreu quan trobeu una bona idea!",
+        extend: "Penseu quin truc us ha anat millor per encertar-ho més vegades."
+      },
+      CM: {
+        entry: "Abans de fer cada jugada, explica a la teva parella per què tries aquesta peça o número.",
+        investigate: "Fixeu-vos si hi ha una estratègia que fa guanyar més sovint o si depèn només de la sort.",
+        extend: "Penseu com podríeu canviar una regla perquè el joc sigui just o encara més interessant."
+      },
+      CS: {
+        entry: "Registreu les jugades i analitzeu si tots dos jugadors tenen les mateixes possibilitats reals.",
+        investigate: "Calculeu els casos favorables o l'estratègia òptima abans de fer la jugada definitiva.",
+        extend: "Comproveu si la vostra estratègia funciona sempre o si l'altre jugador la pot bloquejar."
+      }
+    }
+  };
+
+  /* ========================================================================
+     45 PERFILS DIDÀCTICS I DE PISTES (15 MATERIALS × 3 CICLES)
+     ======================================================================== */
+  ML.CYCLE_DIDACTICS = {
+    /* -------------------- 1. REGLETS -------------------- */
+    reglets: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), els reglets ajuden a passar del recompte d'un en un a la descomposició additiva (amics del 6, 8 i 10), la propietat commutativa visual (3+5 = 5+3) i la noció de doble sense necessitat de memorització mecànica.",
+        institutionalization: "Un mateix nombre es pot formar amb parelles i grups diferents de reglets que fan exactament la mateixa llargada.",
+        misconception: "Pensar que 3+5 i 5+3 són solucions «iguals» o, al contrari, no reconèixer que tenen la mateixa longitud sense tornar a comptar les unitats.",
+        dua: "Mantenir activats «Mostra nombres» i «Divisions unitat» al principi per donar suport visual al valor de cada color i retirar-los progressivament.",
+        extension: "«Quants murs diferents podem fer per al 10? I si només podem fer servir 2 colors?»",
+        questions: [
+          "Si poses el reglet de 3 i el de 5, quin reglet sencer fa la mateixa llargada?",
+          "Com podem ordenar les files del mur perquè es vegi clar que no ens en deixem cap?",
+          "Si girem els dos reglets de lloc (de 3+5 a 5+3), canvia la llargada total?"
+        ],
+        hints: {
+          entry: [
+            "Clica primer el reglet gran a la paleta superior i arrossega'l al tauler com a guia.",
+            "Ara tria un reglet més curt, posa'l just a sota i busca quin altre reglet omple el tros que falta!"
+          ],
+          investigate: [
+            "Prova de començar amb el reglet blanc (1), després el vermell (2), després el verd clar (3)… així no te'n deixaràs cap!",
+            "Quan una fila encaixi exactament amb la llargada, prem «📌 Guarda troballa» per col·leccionar-la."
+          ],
+          extend: [
+            "Prova de canviar un dels teus reglets per dos reglets més petits que sumin el mateix.",
+            "Compara les llargades sense mirar els números: la vista ja et diu si empaten!"
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), els reglets connecten l'estructura additiva amb la multiplicativa (trens d'un sol color com a suma repetida) i ajuden a explorar la paritat i la descomposició de nombres majors que 10.",
+        institutionalization: "Els trens d'un sol color representen multiplicacions exactes; a més, la suma de dos nombres senars és sempre parella perquè els dos «sobrants» d'1 s'emparellen.",
+        misconception: "Confondre el nombre de reglets (quantitat de peces) amb el valor total del tren (longitud sumada).",
+        dua: "Treballar primer amb el tren guia a la fila superior perquè l'alumnat pugui comparar visualment per alineació directa.",
+        extension: "«Quins nombres entre 11 i 20 NO es poden construir amb un tren d'un sol color (sense usar l'1)? (Nombres primers!)»",
+        questions: [
+          "Quin tren del tauler es pot escriure de manera més curta amb una multiplicació?",
+          "Si un tren de 3 reglets iguals arriba al 12, quant val cada reglet?",
+          "Per què dos reglets senars junts sempre es poden cobrir exactament amb reglets de 2?"
+        ],
+        hints: {
+          entry: [
+            "Construeix primer el valor objectiu a la fila de dalt (per exemple, un reglet de 10 i un altre al costat).",
+            "A sota, prova de fer la mateixa llargada amb 2 o 3 reglets diferents."
+          ],
+          investigate: [
+            "Per fer un tren d'un sol color, prova amb reglets del 2 (vermells), del 3 (verds clars) o del 4 (roses) i mira si encaixen exactes.",
+            "Guarda cada construcció diferent amb «📌 Guarda troballa» per comparar-les després."
+          ],
+          extend: [
+            "Fes una llista ordenada provant cada color de l'1 al 10 per comprovar quins encaixen sense sobrar ni faltar cap quadret.",
+            "Pensa en les taules de multiplicar: quin número multiplicat per un altre dona exactament el teu tren?"
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), els reglets esdevenen un model potent de divisibilitat (divisors i m.c.m. mitjançant trens d'un sol color) i de raonament proporcional i fraccions a través del canvi d'unitat.",
+        institutionalization: "Un reglet mesura exactament un tren si el seu valor n'és un divisor; a més, el valor d'un reglet és relatiu i depèn de quin reglet escollim com a unitat «1».",
+        misconception: "Creure que el reglet blanc val sempre «1» de manera fixa, bloquejant la comprensió relativa de les fraccions i la proporcionalitat.",
+        dua: "Desactivar «Mostra nombres» només després d'haver acordat explícitament al tauler quin color pren el rol d'unitat «1».",
+        extension: "«Si el reglet blau (9) val 3/2, quin reglet representa la unitat 1?»",
+        questions: [
+          "Com es relaciona el nombre de trens d'un sol color amb el conjunt de divisors del nombre?",
+          "Si canviem el valor del reglet unitat, quina relació de proporcionalitat es manté intacta entre dos reglets?",
+          "Quin és el tren més curt que es pot cobrir exactament tant amb reglets de 4 com amb reglets de 6?"
+        ],
+        hints: {
+          entry: [
+            "Construeix el tren base a dalt i prova sistemàticament reglets del 2, 3, 4, 5, 6… per trobar tots els trens d'un sol color.",
+            "Si treballes amb canvi d'unitat, amaga «Mostra nombres» i posa el reglet «1» a dalt com a referència."
+          ],
+          investigate: [
+            "Si un tren es pot cobrir amb k reglets iguals, cada peça representa la fracció 1/k del tren!",
+            "Guarda cada divisor o equivalència trobada amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Comprova si els divisors sempre apareixen en parelles (per exemple, 3 reglets de 8 i 8 reglets de 3 per al 24).",
+            "Redueix les fraccions trobades comparant-les amb el reglet que fa d'unitat."
+          ]
+        }
+      }
+    },
+
+    /* -------------------- 2. BLOCS BASE 10 -------------------- */
+    base10: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), els blocs Base 10 construeixen el sistema decimal: entendre que 10 unitats s'agrupen en 1 desena (barra) i que la posició d'una xifra canvia completament el seu valor (24 ≠ 42).",
+        institutionalization: "Deu cubs petits (unitats) sempre equivalen a una barra llarga (1 desena), i el lloc que ocupa cada xifra determina quant val.",
+        misconception: "Tractar una barra de 10 com si valgués «1» peça més en lloc de 10 unitats, o invertir desenes i unitats (confondre 24 amb 42).",
+        dua: "Fer clic sobre una barra de 10 per veure en directe com es trenca en 10 cubs i utilitzar el botó «Reagrupa» per comprovar el camí invers.",
+        extension: "«Quants nombres diferents de 2 xifres podem construir fent servir exactament 5 peces (entre barres i cubs)?»",
+        questions: [
+          "Si trenquem una barra de 10 en 10 cubs petits, tenim més quantitat o la mateixa?",
+          "En el 24 i el 42 fem servir el 2 i el 4: per què el 42 té molts més cubs en total?",
+          "Quants cubs et falten per poder fer una barra nova de 10?"
+        ],
+        hints: {
+          entry: [
+            "Fes servir el botó «+10» per posar les barres de desenes i «+1» per posar els cubs d'unitats.",
+            "Comprova el número gran que apareix a dalt per assegurar-te que coincideix amb el repte!"
+          ],
+          investigate: [
+            "Fes clic directament sobre una barra blava de 10 per desfer-la en 10 cubs petits: mira que el número total NO canvia!",
+            "Prem «📌 Guarda troballa» per conservar cada representació que hagis descobert."
+          ],
+          extend: [
+            "Prem «Reagrupa» i observa com 10 cubs petits s'ajunten automàticament en 1 sola barra de 10.",
+            "Prova de canviar 1 barra per 1 cub (o a l'inrevés) per veure com salta el número de 9 en 9!"
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), el focus passa a la flexibilitat del valor posicional fins a 999: entendre les representacions no canòniques (140 = 1C+4D = 14D) com a fonament real de la resta amb desagrupació i el càlcul mental.",
+        institutionalization: "Un mateix nombre té una única representació canònica (mínim de peces), però múltiples representacions equivalents quan desagrupem centenes en desenes o desenes en unitats.",
+        misconception: "Respondre que el nombre 234 només té «3 desenes» en lloc de reconèixer que conté 23 desenes senceres.",
+        dua: "Relacionar visualment la columna de plaques (C) amb la de barres (D) desagrupant una sola placa cada vegada i llegint l'expressió dinàmica.",
+        extension: "«Com ens ajuda saber que 200 = 1C + 9D + 10U per calcular mentalment 200 − 47?»",
+        questions: [
+          "Quantes desenes SENCERES hi caben dins del teu nombre si desagrupes totes les centenes?",
+          "Per què 100 només necessita 1 peça mentre que 99 en necessita 18?",
+          "Quan desagrupes una centena en 10 desenes, quantes peces més tens al tauler?"
+        ],
+        hints: {
+          entry: [
+            "Afegeix centenes (+100), desenes (+10) i unitats (+1) fins a formar exactament el nombre del repte.",
+            "Llegeix en veu alta el nom del nombre en català que apareix sota el número."
+          ],
+          investigate: [
+            "Fes clic sobre una placa verda (100) per transformar-la en 10 barres (10), o sobre una barra per fer-ne 10 cubs!",
+            "Guarda cada forma diferent del mateix nombre amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Observa quantes peces tens abans i després de desagrupar una peça: sempre en tens 9 més (−1 peça gran + 10 peces petites = +9)!",
+            "Compta totes les barres que obtens quan desfàs les plaques de 100."
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), els blocs Base 10 serveixen per generalitzar l'estructura de potències de 10 (invariant +9 en cada desagrupació, criteri de divisibilitat per 3/9) i fer el salt al sistema decimal reescalant la placa de 100 a la unitat «1».",
+        institutionalization: "El sistema de numeració decimal segueix la mateixa llei de base 10 tant en nombres enters com en decimals: cada ordre equival a 10 vegades l'ordre immediatament inferior.",
+        misconception: "Tractar la part decimal com un «segon nombre enter separat per una coma» (pensar que 3,06 > 3,4 perquè 6 > 4 o que 3,20 > 3,2).",
+        dua: "Escriure explícitament la nova llegenda al tauler (Placa = 1, Barra = 0,1, Cub = 0,01) perquè el pont enter→decimal sigui visualment transparent.",
+        extension: "«Per què la suma de les xifres d'un nombre en base 10 conserva el mateix residu en dividir per 9 encara que desagrupem peces?»",
+        questions: [
+          "Per què cada desagrupació incrementa el total de peces exactament en +9 i manté invariant el residu en dividir per 9?",
+          "Si la placa de 100 passa a valer 1 unitat, quant valen 14 barres i 5 cubs?",
+          "Per què tots els nombres canònics de 12 peces són sempre múltiples de 3?"
+        ],
+        hints: {
+          entry: [
+            "Construeix el nombre exacte i fixa't en la suma de les seves xifres comparada amb el total de peces.",
+            "Si treballes amb decimals, imagina que cada placa verda és 1 unitat sencera (1,00), cada barra és 0,10 i cada cub és 0,01."
+          ],
+          investigate: [
+            "Desagrupa 1, 2 o 3 vegades i anota en cada pas quantes peces totals tens: descobreixes el salt de +9?",
+            "Guarda almenys 2 o 3 descomposicions equivalents amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Recorda el criteri del 3: un nombre és múltiple de 3 si la suma de les seves xifres és múltiple de 3.",
+            "Compara el paper del 0 en nombres com 306 vs. 360: què passa a la columna buida?"
+          ]
+        }
+      }
+    },
+
+    /* -------------------- 3. MUR DE FRACCIONS -------------------- */
+    fraccions: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), les fraccions s'introdueixen de manera manipulativa i quotidiana (unitat sencera, meitats 1/2 i quarts 1/4), descobrint que partir un pastís en més trossos fa que cada tros sigui més petit.",
+        institutionalization: "Dues meitats (1/2 + 1/2) o quatre quarts (4 vegades 1/4) formen sempre una unitat sencera, i dos quarts equivalen exactament a una meitat.",
+        misconception: "Pensar que 1/4 és més gran que 1/2 només perquè el nombre 4 és més gran que el 2.",
+        dua: "Desactivar «Decimals i %» perquè l'atenció es centri únicament en la comparació visual de les barres i els pastissos circulars.",
+        extension: "«Si repartim 1 pizza entre 4 amics i una altra igual entre 2 amics, qui menja un tros més gran?»",
+        questions: [
+          "Si posem 1/2 a dalt i 1/4 a sota, quin tros és més llarg? Per què?",
+          "Quants trossos d'1/4 necessites per tapar exactament mig pastís (1/2)?",
+          "Pots omplir un pastís sencer barrejant un tros d'1/2 amb trossos d'1/4?"
+        ],
+        hints: {
+          entry: [
+            "Selecciona «Fila A» o «Fila B» a dalt i fes clic sobre les peces d'1, 1/2 o 1/4 del mur inferior per posar-les.",
+            "Mira els dos pastissos circulars de sota per veure si ocupen exactament el mateix tros!"
+          ],
+          investigate: [
+            "Per treure una peça que no vulguis, només has de fer clic a sobre seu dins la fila.",
+            "Quan la Fila A i la Fila B tinguin la mateixa llargada, prem «📌 Guarda troballa»!"
+          ],
+          extend: [
+            "Prova de posar 1/2 i mira quants trossos petits (1/4 o 1/8) omplen exactament el tros buit que falta per arribar a 1.",
+            "Compara sempre el pastís sencer (1) amb el que ja has pintat."
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), el mur de fraccions permet construir el concepte d'equivalència (1/2 = 2/4 = 3/6 = 4/8) a partir de la doble representació (barra lineal + cercle) i entendre la relació inversa entre denominador i mida de la part.",
+        institutionalization: "Dues fraccions són equivalents quan representen la mateixa part de la unitat encara que estiguin dividides en un nombre diferent de parts iguals.",
+        misconception: "Comparar fraccions mirant només els denominadors (sense tenir en compte el numerador) o creure que 2/4 és «més» que 1/2 perquè té més peces.",
+        dua: "Confirmar sempre les hipòtesis amb la insígnia verda d'equivalència i l'alineació vertical exacta entre Fila A i Fila B.",
+        extension: "«Quina regla numèrica permet trobar fraccions equivalents a 2/3 que no surten al mur (com 6/9 o 10/15)?»",
+        questions: [
+          "Quin patró veus en els numeradors i denominadors de 1/2, 2/4, 3/6, 4/8 i 5/10?",
+          "Per què podem construir 3/4 amb vuitens (6/8) i dotzens (9/12), però no només amb sisens?",
+          "Quan funciona la regla «denominador més gran = quantitat més petita» i quan falla?"
+        ],
+        hints: {
+          entry: [
+            "Construeix la fracció objectiu a la Fila A i després canvia el selector a «Fila B» per buscar una combinació igual de llarga.",
+            "Quan tots dos valors empatin exactament, la insígnia superior es posarà verda!"
+          ],
+          investigate: [
+            "Prova denominadors múltiples del teu (per exemple, si tens quarts, prova amb 8 i 12; si tens terços, prova amb 6 i 12).",
+            "També pots barrejar colors diferents a la Fila B (com 1/2 + 1/4 = 3/4) i guardar cada troballa!"
+          ],
+          extend: [
+            "Mira en quantes parts més petites es pot partir cada peça: si parteixes cada tros per la meitat, el nombre de trossos es duplica!",
+            "Compara 1/2 amb 5/8 al mur per comprovar què passa quan els numeradors són diferents."
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), el mur articula els tres registres del nombre racional (fracció, decimal i percentatge) i fa evident visualment la suma de fraccions amb denominadors diferents mitjançant la reducció a denominador comú.",
+        institutionalization: "Qualsevol fracció expressa un quocient (decimal) i una proporció sobre 100 (%); per sumar fraccions heterogènies cal expressar-les en una mateixa unitat fraccionària (denominador comú).",
+        misconception: "Sumar fraccions sumant numeradors i denominadors per separat (1/2 + 1/4 = 2/6) sense adonar-se que 2/6 és menor que 1/2.",
+        dua: "Activar «Decimals i %» perquè l'alumnat verifiqui immediatament la coherència de la suma en els tres llenguatges numèrics.",
+        extension: "«Per què 1/2, 1/4, 1/5, 1/8 i 1/10 donen decimals exactes mentre que 1/3, 1/6 i 1/12 són periòdics? (Factors primers del 10: 2 i 5!)»",
+        questions: [
+          "Per què és impossible que 1/2 + 1/4 sigui 2/6? Com ho demostres al mur?",
+          "Quin denominador comú del mur permet mesurar alhora 1/2, 1/3 i 1/4 (12)?",
+          "Quines fraccions del mur equivalen a percentatges enters exactes i quines no?"
+        ],
+        hints: {
+          entry: [
+            "Activa «Decimals i %» a la barra superior per veure el valor exacte de la Fila A i la Fila B alhora.",
+            "Construeix la fracció objectiu a la Fila A i cerca combinacions de denominadors diferents a la Fila B."
+          ],
+          investigate: [
+            "Pensa quin denominador comú divideix tots els teus trossos (per exemple, el 12 serveix per a 2, 3, 4 i 6!).",
+            "Guarda cada suma equivalent aconseguida amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Comprova el percentatge total: arribar a 1 unitat sencera vol dir sumar exactament 100% (1,00).",
+            "Observa quins denominadors tenen factors 3 (3, 6, 12) i mira què passa amb el seu nombre decimal!"
+          ]
+        }
+      }
+    },
+
+    /* -------------------- 4. BALANÇA -------------------- */
+    balanca: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), la balança construeix el significat relacional del signe «=» (equilibri entre dues expressions, no «aquí ve el resultat») a través de composicions i descomposicions additives concretes.",
+        institutionalization: "El signe igual (=) vol dir que els dos costats tenen exactament el mateix valor, encara que tinguin peces diferents.",
+        misconception: "Pensar que guanya el plat que té més peces (sense mirar el valor escrit a cada pesa) o interpretar «=» només com a resultat d'una operació.",
+        dua: "Mantenir el «Mode àlgebra» desactivat a CI i verbalitzar cada equilibri com «pesa el mateix que…».",
+        extension: "«Si tenim 10 a un plat, quina és la manera d'equilibrar-lo amb més peses (de 1, 2 i 5)? I amb menys?»",
+        questions: [
+          "Per què aquest plat baixa més encara que tingui menys peces que l'altre?",
+          "Si afegeixo una pesa de 2 al plat esquerre, què he de fer al plat dret perquè torni a quedar recta?",
+          "Com podem llegir en veu alta aquesta igualtat que surt a dalt?"
+        ],
+        hints: {
+          entry: [
+            "Fes clic als botons «+1», «+2», «+5» o «+10» del Plat Esquerre i del Plat Dret per posar-hi peses.",
+            "Si et passes, fes clic sobre qualsevol etiqueta de pesa del plat per treure-la!"
+          ],
+          investigate: [
+            "Recorda que una pesa de 5 val el mateix que 2 + 2 + 1 (o cinc peses d'1)!",
+            "Quan la balança quedi completament horitzontal (✅ En equilibri), prem «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Prova de canviar una pesa gran per diverses peses petites al mateix plat: veuràs que no perd l'equilibri!",
+            "Fixa't en l'equació que apareix a sobre de la balança."
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), la balança fa el pont entre l'aritmètica i el pensament prealgebraic: descomposicions equivalents i primeres incògnites («caixa misteriosa x») deduïdes mantenint l'equilibri.",
+        institutionalization: "Si afegim o traiem exactament el mateix valor dels dos plats d'una balança equilibrada, l'equilibri es manté intacte i ens permet descobrir el pes ocult.",
+        misconception: "Intentar trobar x sumant els dos costats en lloc de restar les peses que acompanyen la caixa misteriosa.",
+        dua: "Començar equilibrant sense revelar x i animar l'alumnat a retirar mentalment (o físicament) peses iguals dels dos costats.",
+        extension: "«Si al plat esquerre tenim x + 4 i al dret tenim 10 + 2, quant val x sense provar números a l'atzar?»",
+        questions: [
+          "Quines peses podem treure alhora dels dos plats sense que la balança es mogui?",
+          "Com has deduït el valor de la caixa x abans de clicar «Descobreix x»?",
+          "Per què 5 + 3 = 6 + 2 és una igualtat tan vàlida com 5 + 3 = 8?"
+        ],
+        hints: {
+          entry: [
+            "En mode normal, afegeix peses als dos plats fins que la barra quedi ben recta.",
+            "En «Mode àlgebra», ves afegint peses al plat que està més amunt fins a aconseguir equilibrar la caixa x!"
+          ],
+          investigate: [
+            "Un cop equilibrada, resta mentalment les peses que acompanyen la caixa x del total de l'altre plat.",
+            "Guarda l'equilibri o la solució trobada amb «📌 Guarda troballa» abans de canviar d'equació."
+          ],
+          extend: [
+            "Prova de treure la mateixa pesa (ex. una de 2) de tots dos plats alhora: l'equació queda molt més senzilla!",
+            "Comprova el teu resultat clicant «Descobreix x» només quan ja n'estiguis segur."
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), la balança fonamenta formalment la resolució d'equacions lineals (propietats aditiva i multiplicativa de la igualtat: conservar l'equivalència en sumar, restar, multiplicar o dividir tots dos membres pel mateix nombre).",
+        institutionalization: "Resoldre una equació consisteix a transformar-la en equacions equivalents cada cop més simples aplicant la mateixa operació als dos membres fins a aïllar la incògnita.",
+        misconception: "Aplicar regles mecàniques sense comprensió («el que suma passa restant») que fallen quan apareixen coeficients o signes negatius.",
+        dua: "Tradueix cada acció manipulativa (retirar peses iguals) a un pas escrit d'equació (x + 5 = 12 → x = 12 − 5 → x = 7).",
+        extension: "«Com representaries i resoldries 2x + 3 = 15 en una balança de dos plats?»",
+        questions: [
+          "Quina operació inversa has aplicat als dos membres per aïllar la incògnita x?",
+          "Per què duplicar el contingut dels dos plats conserva sempre la solució de l'equació?",
+          "Quina situació real es podria modelitzar amb l'equació que tens ara al tauler?"
+        ],
+        hints: {
+          entry: [
+            "Activa «Mode àlgebra» i equilibra la balança afegint peses al plat necessari; llegeix l'equació simbòlica superior.",
+            "Aplica la mateixa resta mental als dos membres de l'equació per deixar sola la x."
+          ],
+          investigate: [
+            "Resol l'equació pas a pas en veu alta abans de prémer «Descobreix x», i prem «Nova equació» per encadenar-ne diverses.",
+            "Guarda cada equació resolta amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Comprova que si dupliques totes les peses d'ambdós plats, l'equilibri i la igualtat es mantenen exactament iguals.",
+            "Pensa com dividiries per 2 si tinguessis dues caixes x iguals al plat esquerre!"
+          ]
+        }
+      }
+    },
+
+    /* -------------------- 5. GEOPLÀ -------------------- */
+    geopla: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), el geoplà desenvolupa el sentit espacial (nivells 0–1 de Van Hiele): construir polígons tancats (triangles, quadrats, rectangles), comptar costats i vèrtexs i reconèixer formes malgrat els girs.",
+        institutionalization: "Un polígon es reconeix pel nombre de costats rectes i vèrtexs (3 = triangle, 4 = quadrilàter), i no canvia de nom encara que el girem o el fem més gran.",
+        misconception: "Creure que un triangle girat cap per avall o un quadrat de punta deixen de ser un triangle o un quadrat.",
+        dua: "Fer servir gomes de colors diferents per a cada figura i els presets «Triangle» o «Rectangle» com a model inicial.",
+        extension: "«Quants triangles de formes diferents pots dibuixar al mateix geoplà sense que s'assemblin?»",
+        questions: [
+          "Quants costats rectes i quantes puntes (vèrtexs) té la figura que has dibuixat?",
+          "En què s'assemblen aquest quadrat i aquest rectangle, i en què es diferencien?",
+          "Si dibuixem un triangle amb la punta mirant cap avall, continua sent un triangle?"
+        ],
+        hints: {
+          entry: [
+            "Fes clic en 3 claus diferents del geoplà i torna a clicar el PRIMER clau (o prem «Tanca polígon») per tancar el triangle!",
+            "Si t'equivoques d'un clau, prem «↩ Desfés»."
+          ],
+          investigate: [
+            "Tria un altre color de goma a dalt per construir una figura nova sense esborrar la primera!",
+            "Per fer un quadrat, compta que tots 4 costats tinguin exactament els mateixos espais entre claus, i prem «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Prova de fer triangles allargats, molt grans o mirant de costat: fixa't en l'etiqueta «Figura activa»!",
+            "Compta quants vèrtexs tens per descobrir el nom de figures de 5 o 6 costats."
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), el geoplà permet dissociar clarament Àrea (superfície interior en quadradets u²) i Perímetre (longitud del contorn en unitats u), superant la confusió intuïtiva que creixen sempre alhora.",
+        institutionalization: "Figures de formes molt diferents poden tenir exactament la mateixa àrea però perímetres diferents (i a l'inrevés).",
+        misconception: "Pensar que dues figures amb la mateixa àrea tenen el mateix perímetre, o comptar els claus de la vora en lloc dels segments del perímetre.",
+        dua: "Deixar marcada la «Quadrícula d'àrea» per comptar visualment els quadradets sencers i els mig quadrats (triangles).",
+        extension: "«De totes les figures d'àrea 6 u² (o 8 u²), quina forma necessita menys tanca (perímetre mínim)?»",
+        questions: [
+          "Com podem tenir la mateixa àrea (els mateixos quadradets a dins) però un perímetre molt més llarg?",
+          "Quina diferència hi ha entre mesurar l'àrea i mesurar el perímetre en una pista esportiva?",
+          "Com calcules l'àrea d'un triangle rectangle dibuixat al geoplà? (Meitat del rectangle!)"
+        ],
+        hints: {
+          entry: [
+            "Activa «Quadrícula d'àrea» i dibuixa primer un rectangle comptant els quadradets de dins (ex. 3×2 = 6 u²).",
+            "Tanca el polígon clicant el primer clau i comprova el número d'Àrea al panell dret."
+          ],
+          investigate: [
+            "Per fer una figura nova amb la MATEIXA àrea, imagina que retalles un quadradet d'una cantonada i l'enganxes a un altre costat!",
+            "Guarda cada figura d'àrea equivalent amb «📌 Guarda troballa» i compara'n els perímetres."
+          ],
+          extend: [
+            "Fixa't: les figures més compactes (prop del quadrat) tenen perímetre petit, i les més allargades o en forma de L tenen perímetre gran!",
+            "Prova de fer un rectangle ben estret (ex. 6×1) per disparar el perímetre mantenint l'àrea."
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), el geoplà aborda el càlcul d'àrees de polígons no ortogonals (per descomposició o emmarcament), l'aparició de longituds irracionals (diagonals √2, √5), l'optimització isoperimètrica i la relació de Pick (A = I + V/2 − 1).",
+        institutionalization: "L'àrea de qualsevol polígon del geoplà es pot calcular exactament per descomposició o pel Teorema de Pick, i les figures més compactes minimitzen el perímetre per a una àrea donada.",
+        misconception: "Creure que la diagonal d'un quadradet 1×1 mesura 1 unitat (en lloc de √2 ≈ 1,41 u) o que no es pot construir un quadrat d'àrea 2 u² o 5 u².",
+        dua: "Emprar colors diferents per dibuixar el rectangle contenidor al voltant d'una figura inclinada i restar els triangles rectangles exteriors.",
+        extension: "«Quines àrees enteres de quadrats (1, 2, 4, 5, 8, 9, 10…) es poden construir al geoplà 7×7? Per què el 3 i el 7 no surten? (Sumes de dos quadrats a²+b²!)»",
+        questions: [
+          "Com demostres sense fórmula màgica que el quadrat girat de 45° té àrea 2 u² exactes?",
+          "Per què la diagonal d'1×1 és més llarga que el costat d'1 unitat?",
+          "Es compleix A = I + V/2 − 1 en tots els polígons que has dibuixat al geoplà?"
+        ],
+        hints: {
+          entry: [
+            "Per fer un quadrat girat 45°, marca un vèrtex a dalt, un a la dreta, un a baix i un a l'esquerra a la mateixa distància del centre!",
+            "Observa l'àrea exacta i el perímetre decimal (amb diagonals) al panell dret."
+          ],
+          investigate: [
+            "Per calcular mentalment una àrea inclinada, emmarca la figura en un rectangle recte i resta-li els triangles sobrants de les cantonades.",
+            "Guarda 3 figures diferents amb «📌 Guarda troballa» per comparar perímetre mínim i màxim."
+          ],
+          extend: [
+            "Per construir un quadrat inclinat d'àrea 5 u², cada costat ha de fer un salt de «2 en una direcció i 1 en la perpendicular» (com el cavall d'escacs)!",
+            "Compta els claus interiors (I) i els de la vora (V) i calcula I + V/2 − 1."
+          ]
+        }
+      }
+    },
+
+    /* -------------------- 6. RELLOTGE -------------------- */
+    rellotge: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), el rellotge analògic desenvolupa la lectura d'hores en punt, mitges hores («dos quarts») i primers quarts, vinculant el moviment continu de l'agulla de les hores amb la volta completa del minutero.",
+        institutionalization: "Quan l'agulla llarga fa mitja volta (fins al 6) ha passat mitja hora (dos quarts) i l'agulla curta ja està a mig camí de l'hora següent.",
+        misconception: "Llegir el 6 com «i sis minuts» en lloc de 30 minuts, o pensar que l'agulla de les hores salta de cop al final de l'hora.",
+        dua: "Mantenir visibles «Franges de quarts» i «Minuts exteriors» i avançar amb el botó «+15 min (1 quart)» per veure les 4 parts del cercle.",
+        extension: "«Si comencem a jugar a les 11 en punt i juguem mitja hora, on quedaran les dues agulles en acabar?»",
+        questions: [
+          "On apunta l'agulla blava quan és una hora en punt? I quan són dos quarts?",
+          "Per què a les 03:30 l'agulla vermella no està sobre el 3 sinó al mig del 3 i del 4?",
+          "Quants salts de «+15 min» calen per donar una volta sencera al rellotge?"
+        ],
+        hints: {
+          entry: [
+            "Arrossega l'agulla blava o fes servir els botons «+15 min (1 quart)» i «+1 h» fins a arribar a l'hora demanada.",
+            "Fixa't en el text gran de colors per comprovar com es llegeix en català!"
+          ],
+          investigate: [
+            "Fes clic 4 vegades a «+15 min (1 quart)» mirant com s'omplen les 4 franges de colors de l'esfera.",
+            "Guarda cada hora aconseguida amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Treu el tic de «Mostra lectura» un moment, posa una hora en punt o dos quarts i comprova si l'encertes!",
+            "Recorda: «dos quarts de quatre» vol dir que ja hem passat les tres i anem cap a les quatre (03:30)."
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), el rellotge consolida el sistema català de quarts (en punt, un quart, dos quarts, tres quarts i ±5 minuts), la seva traducció bidireccional al format digital i el càlcul d'intervals temporals.",
+        institutionalization: "El sistema català expressa la fracció d'hora ja transcorreguda cap a l'hora següent (ex. 03:45 = tres quarts de quatre), i 4 quarts completen sempre 60 minuts.",
+        misconception: "Traduint «tres quarts de quatre» com 04:45 en lloc de 03:45 per interferència amb la lectura digital («les quatre i…»).",
+        dua: "Comparar sistemàticament les dues frases del panell («Sistema català de quarts» vs. «Lectura digital») abans d'amagar la lectura.",
+        extension: "«Quina hora era fa 1 hora i 3 quarts abans de les 10:15?»",
+        questions: [
+          "Per què en català anomenem l'hora següent («de quatre») quan el rellotge digital marca les 03:15?",
+          "Quants minuts falten per a l'hora en punt quan són tres quarts? I quan són tres quarts i cinc?",
+          "Quin camí mental fas servir per sumar +45 minuts a una hora?"
+        ],
+        hints: {
+          entry: [
+            "Recorda el truc del català: «de quatre» vol dir que estem caminant DES DE les 3 CAP A les 4 (03:xx)!",
+            "Fes servir els botons «+15 min» i «+5 min» per ajustar els minuts amb precisió."
+          ],
+          investigate: [
+            "Prem «+15 min» tres vegades (+45 min) o «+1 h» + «+15 min» dues vegades (+90 min) i guarda cada parada amb «📌 Guarda troballa».",
+            "Amaga «Mostra lectura» per posar-te a prova abans de comprovar-ho!"
+          ],
+          extend: [
+            "Per sumar +35 minuts mentalment, pots sumar primer +30 min (mitja volta!) i després +5 min.",
+            "Prem «Matí / Tarda (+12h)» per veure com canvien les hores de la tarda (13:00–23:00)."
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), el rellotge integra el sistema sexagesimal (base 60), la conversió 12h/24h, el càlcul de durades complexes que travessen la mitjanit i la mesura d'angles a l'esfera (360°/12 = 30° per hora, 360°/60 = 6° per minut).",
+        institutionalization: "L'esfera del rellotge és una circumferència de 360° en base sexagesimal: cada minut equival a 6° del minutero i a 0,5° de l'agulla horària.",
+        misconception: "Sumar hores i minuts en base 100 (pensar que 1,45 h + 0,35 h = 1,80 h) o oblidar que l'agulla horària es desplaça 15° en mitja hora (fent que a les 12:30 l'angle sigui 165° i no 180°).",
+        dua: "Representar els intervals llargs com salts en una línia del temps (fins a l'hora en punt següent + hores senceres + minuts finals).",
+        extension: "«Quants graus exactes formen les dues agulles a les 02:30? (105°!) I a les 03:15? (7,5°, no 0°!)»",
+        questions: [
+          "Per què a les 12:30 les dues agulles NO formen un angle pla de 180° exactes?",
+          "Quants graus gira l'agulla dels minuts en un quart d'hora (90°)? I en 5 minuts (30°)?",
+          "Com calcules mentalment una durada que passa de les 22:35 a les 02:25 de l'endemà?"
+        ],
+        hints: {
+          entry: [
+            "Ajusta l'hora exacta amb els botons «+1 min» i «+5 min» i comprova tant el format 24h com el sistema català.",
+            "Recorda que entre dos números seguits de l'esfera (5 minuts) sempre hi ha 360° ÷ 12 = 30°!"
+          ],
+          investigate: [
+            "Per sumar 1 h 47 min, suma primer 1 h (o 2 h i resta 13 min!) i guarda cada hora amb «📌 Guarda troballa».",
+            "Fixa't bé on és l'agulla vermella a les 12:30: ja ha fet mig camí entre el 12 i l'1 (15°)."
+          ],
+          extend: [
+            "Multiplica els minuts per 6° per saber la posició del minutero, i les hores per 30° (+ 0,5° per minut) per la de les hores!",
+            "Alterna «Matí / Tarda (+12h)» per practicar la conversió instantània a horaris de 24 hores."
+          ]
+        }
+      }
+    },
+
+    /* -------------------- 7. CAIXA D'EUROS -------------------- */
+    euros: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), la caixa d'euros treballa el valor de les monedes i bitllets bàsics (1 €, 2 €, 5 €, 10 €, 50c), l'equivalència (50c + 50c = 1 €) i la diferència entre quantitat de monedes i valor econòmic.",
+        institutionalization: "El valor dels diners no depèn de quantes monedes tenim a la mà, sinó de quant val cada moneda; dues monedes de 50 cèntims sempre valen 1 euro.",
+        misconception: "Creure que 5 monedes de 10 cèntims valen més que 1 moneda de 2 € perquè hi ha «més peces».",
+        dua: "Començar amb preus d'euros sencers o acabats en ,50 € abans d'introduir cèntims més petits.",
+        extension: "«Si tens un bitllet de 5 € i compres un berenar de 3 €, quantes monedes et poden tornar de canvi?»",
+        questions: [
+          "Quantes monedes de 50 cèntims necessites per canviar-les per 1 moneda d'1 €?",
+          "Per què 1 sola moneda de 2 € val més que 5 monedes de 10 cèntims?",
+          "De quantes maneres diferents pots pagar exactament 4 €?"
+        ],
+        hints: {
+          entry: [
+            "Fes clic sobre les monedes d'1 €, 2 € o 50c a la caixa inferior per col·locar-les al taulell.",
+            "Si en poses de més, clica sobre la moneda del taulell per retirar-la!"
+          ],
+          investigate: [
+            "Recorda el canvi màgic: pots substituir 1 € per dues monedes de 50c, o 2 € per dues monedes d'1 €!",
+            "Quan tinguis l'import exacte al taulell, prem «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Per trobar el valor màxim amb 2 monedes, tria dues vegades la moneda de més valor (2 € + 2 €)!",
+            "Prova el «Mode Botiga» i fixa't si et falten diners o et sobra canvi."
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), els euros connecten el sistema monetari (1 € = 100 cèntims) amb l'optimització de peces (algorisme voraç) i el càlcul mental del canvi mitjançant l'estratègia additiva del botiguer (completar fins al bitllet).",
+        institutionalization: "1 euro equival a 100 cèntims; per calcular el canvi ràpidament podem comptar des del preu fins a completar l'euro següent i després fins al bitllet lliurat.",
+        misconception: "Equivocar-se en passar de cèntims a euros (escriure 5 cèntims com 0,5 € en lloc de 0,05 €) o fer restes escrites feixugues amb molts zeros (10,00 − 6,75).",
+        dua: "L'estratègia del botiguer (6,75 → +25c = 7,00 → +3 € = 10,00 → canvi 3,25 €) elimina les restes portant-ne i reforça el complement a 100.",
+        extension: "«Si pagues un producte de 6,75 € amb 10 €, quines monedes i bitllets mínims hauria de tornar el botiguer?»",
+        questions: [
+          "Com saps segur que no pots pagar aquest import amb menys monedes i bitllets?",
+          "Quin camí fas per anar des de 6,75 € fins a 10 € sense fer una resta vertical?",
+          "Per què 0,50 € i 0,05 € no valen el mateix?"
+        ],
+        hints: {
+          entry: [
+            "Comença pels bitllets i monedes més grans que no passin del preu, i completa al final els cèntims!",
+            "Observa el desglossament («X euros i Y cèntims») sota el total per no confondre cèntims."
+          ],
+          investigate: [
+            "Per aconseguir el MÍNIM de peces, canvia sempre peces petites per una de més gran (ex. 20c+20c+10c → 50c).",
+            "Guarda les dues maneres de pagar amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Per calcular el canvi de cap (estratègia del botiguer): completa primer els cèntims fins a l'euro sencer següent, i després suma fins al bitllet!",
+            "En «Mode Botiga», prem «🛒 Nou producte» per practicar amb 3 preus diferents."
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), el sistema monetari serveix com a model tangible dels nombres decimals fins a la centèsima, la propietat d'invariància de la diferència (donar cèntims extres per obtenir un canvi rodó) i els percentatges de descompte.",
+        institutionalization: "Els cèntims representen centèsimes d'euro (0,01 €), i afegir la mateixa quantitat al preu i al pagament conserva exactament el canvi ((P+c) − (A+c) = P − A).",
+        misconception: "Confondre dècimes i centèsimes (2,05 € vs. 2,50 €) o no entendre per què donar 10,45 € per pagar 7,45 € simplifica el canvi a 3,00 € exactes.",
+        dua: "Relacionar els descomptes habituals amb fraccions simples (50% = meitat, 25% = quarta part, 10% = dividir per 10).",
+        extension: "«Si un article de 20 € té un 15% de descompte, com ho calcules mentalment combinant el 10% i el 5%?»",
+        questions: [
+          "Per què donar 20,45 € per pagar un preu de 13,45 € ens assegura un canvi sense cèntims?",
+          "Quantes centèsimes de diferència hi ha entre 2,05 € i 2,50 €?",
+          "Com calcules mentalment un 20% de descompte sobre una compra de 20 €?"
+        ],
+        hints: {
+          entry: [
+            "Combina bitllets i monedes buscant el mínim absolut de peces i comprova les centèsimes al marcador.",
+            "Fixa't en el lloc dels cèntims: la primera xifra després de la coma són grups de 10c (dècimes) i la segona són monedes d'1c (centèsimes)!"
+          ],
+          investigate: [
+            "En «Mode Botiga», prova de pagar amb un bitllet gran MÉS exactament els cèntims del preu i observa el canvi rodó que surt!",
+            "Guarda 2 estratègies de pagament amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Recorda: el 10% d'una quantitat és dividir per 10 (moure la coma un lloc), i el 20% és el doble del 10%!",
+            "Justifica per què (20,45 − 13,45) dona exactament el mateix que (20 − 13)."
+          ]
+        }
+      }
+    },
+
+    /* -------------------- 8. RECTA NUMÈRICA -------------------- */
+    recta: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), la recta numèrica (0–20) fa visible la suma i la resta com a desplaçaments i introdueix l'estratègia clau de càlcul mental del «pont del 10» (ex. 6 + 9 = 6 + 4 + 5).",
+        institutionalization: "Sumar és saltar cap a la dreta i restar és saltar cap a l'esquerra; fer una parada al 10 facilita enormement el càlcul mental.",
+        misconception: "Comptar la marca de sortida com «1» (obtenir 8+2 = 9) en lloc de comptar els intervals/salts.",
+        dua: "Emprar els arcs de colors (blau cap a la dreta, taronja cap a l'esquerra) per reforçar visualment el sentit de cada operació.",
+        extension: "«Si saps anar del 6 al 15 en 2 salts, pots anar del 15 al 6 fent els mateixos salts al revés?»",
+        questions: [
+          "Per què fer una parada al 10 ens ajuda a sumar 6 + 9 més ràpidament?",
+          "Quina diferència hi ha entre els salts blaus (+) i els salts taronja (−)?",
+          "Si fas +5 i després −5, on tornes a arribar?"
+        ],
+        hints: {
+          entry: [
+            "Selecciona el rang «0 a 20», tria el punt de sortida clicant a la recta i prem els botons de salt (+1, +2, +5…).",
+            "Observa l'equació que es va escrivint automàticament sota la recta!"
+          ],
+          investigate: [
+            "Per fer el «pont del 10», calcula primer quant falta des del teu número fins al 10, fes aquest salt i després la resta!",
+            "Prem «📌 Guarda troballa» després de cada camí diferent que trobis."
+          ],
+          extend: [
+            "Prova de fer un salt gran (+10) i un salt petit enrere (−1) per veure que és el mateix que sumar +9!",
+            "Compara els arcs de sumar (dretes) i restar (esquerres) entre els mateixos dos números."
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), la recta numèrica (0–100) desenvolupa estratègies flexibles de càlcul mental: descomposició per desenes, ponts per múltiples de 10, compensació (+20 − 1 per sumar +19) i invariància de la distància en la resta.",
+        institutionalization: "Una mateixa suma o resta es pot calcular per múltiples camins a la recta; saltar per desenes o compensar (+20 − 1) és molt més eficient que comptar d'un en un.",
+        misconception: "Pensar que només existeix un camí vàlid o compensar en el sentit equivocat (fer +20 + 1 en lloc de +20 − 1 per sumar +19).",
+        dua: "Captura dues estratègies diferents per a la mateixa operació i compara els seus arcs a «Posa en comú».",
+        extension: "«Com faries mentalment 73 − 28 traslladant tots dos punts +2 a la dreta (75 − 30)?»",
+        questions: [
+          "Quin camí de salts t'ha semblat més fàcil de fer de cap sense paper?",
+          "Per què sumar +19 és exactament igual a fer +20 i després −1?",
+          "Per què la distància de 28 a 53 és idèntica a la de 30 a 55?"
+        ],
+        hints: {
+          entry: [
+            "Selecciona el rang «0 a 100», fixa el punt de sortida i fes salts combinant +10, +5 i +1 (o negatius).",
+            "Vigila el desplaçament total que indica l'equació superior!"
+          ],
+          investigate: [
+            "Prova un camí saltant fins a la desena següent (ex. 27 → +3 → 30 → +10…) i un altre saltant +10 primer!",
+            "Guarda cada camí diferent amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Per a l'estratègia de compensació, fes un salt rodó una mica més gran (+20) i torna enrere la diferència (−1)!",
+            "Compara les dues captures a «Posa en comú» per veure quin camí té menys salts."
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), la mateixa recta numèrica s'estén als nombres enters (−10 a 10) i als nombres decimals (0 a 2), demostrant la continuïtat del model (ordre cap a la dreta, pont pel 0 o per l'1, i densitat dels decimals).",
+        institutionalization: "En qualsevol conjunt numèric (naturals, enters o decimals), un nombre situat més a la dreta a la recta és sempre més gran, i entre dos decimals qualssevol n'hi ha infinits més.",
+        misconception: "Aplicar l'ordre dels naturals als negatius (creure que −7 > −2) o calcular la distància de −4 a +5 restant 5 − 4 = 1 en lloc de passar pel 0 (+4 + 5 = 9).",
+        dua: "Recolzar-se en el context del termòmetre (temperatures sota zero) per als enters i en el metre/euros per als decimals.",
+        extension: "«Quin nombre està exactament a mig camí entre −6 i +4? I entre 0,4 i 0,5?»",
+        questions: [
+          "Per què la distància entre −4 i +5 és 9 i no 1?",
+          "Com demostra la recta numèrica que −2 és més gran que −7?",
+          "Quants nombres decimals existeixen entre 0,4 i 0,5?"
+        ],
+        hints: {
+          entry: [
+            "Canvia el selector superior a «−10 a 10 (enters)» o «0 a 2 (decimals)» segons el pas del repte.",
+            "En enters, fes primer el salt fins al 0 i després el salt des del 0 fins al destí!"
+          ],
+          investigate: [
+            "En decimals (0 a 2), pots fer pont per la unitat 1 (ex. 0,7 + 0,3 = 1,0 → +0,4 = 1,4) igual que el pont del 10!",
+            "Guarda cada camí amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Imagina un termòmetre: fa més calor a −2 °C o a −7 °C? El que està més a la dreta sempre és més gran!",
+            "Prova de combinar un salt positiu i un de negatiu en decimals per aconseguir un resultat net exacte."
+          ]
+        }
+      }
+    },
+
+    /* -------------------- 9. AMPOLLA (ATZAR) -------------------- */
+    ampolla: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), l'ampolla oculta (Fase 1: 2 colors) introdueix el vocabulari bàsic de l'atzar (segur, possible, impossible, més fàcil que surti) i comença a desmontar la idea que l'atzar «té memòria».",
+        institutionalization: "En un joc d'atzar hi ha resultats segurs, possibles i impossibles; com més boles té un color dins l'ampolla, més vegades sol sortir, però mai no sabem amb seguretat què sortirà a la tirada següent.",
+        misconception: "Creure que si han sortit 3 grogues seguides ara «toca» que surti verda, o pensar que si un color no ha sortit encara no pot sortir mai.",
+        dua: "Desactivar «Mostra %» i treballar només en Fase 1 (2 colors) observant directament l'alçada de les dues barres.",
+        extension: "«Si totes 5 boles fossin grogues, podria sortir mai una bola verda? Com en diem d'això?»",
+        questions: [
+          "Quin color ha sortit més vegades fins ara? Creus que n'hi ha més boles d'aquest color?",
+          "Podria sortir una bola blava d'aquesta ampolla de Fase 1? Per què és impossible?",
+          "Si surt groga dues vegades seguides, vol dir que la tercera serà segur verda?"
+        ],
+        hints: {
+          entry: [
+            "Assegura't que estàs a la «Fase 1 (5 boles · 2 colors)» i fes clic a «+1» o «+10» per agitar l'ampolla!",
+            "Mira quina barra de color puja més amunt."
+          ],
+          investigate: [
+            "Fes 10 tirades més (fins a 20 o 30) per tenir més pistes abans de decidir la teva hipòtesi.",
+            "Ajusta la teva hipòtesi de boles i prem «📌 Guarda troballa» abans d'obrir l'ampolla!"
+          ],
+          extend: [
+            "Quan obris l'ampolla al final, compara el que hi havia dins amb el que havies pensat.",
+            "Recorda: cada vegada que agites l'ampolla, totes les boles tornen a barrejar-se igual!"
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), la situació oficial del Programa Florence (Fase 1: 5 boles, 2 colors) introdueix la inferència estadística: recollir dades, formular hipòtesis revisables i comprovar que mostres més grans (60–100 tirades) són molt més fiables que mostres petites (10 tirades).",
+        institutionalization: "Augmentar el nombre de tirades fa que les proporcions observades s'apropin cada cop més a la composició real de l'ampolla, tot i que sempre hi ha un marge d'incertesa.",
+        misconception: "Creure que 10 tirades ja basten per saber amb certesa el contingut, o descartar un color només perquè no ha sortit en les 5 primeres tirades.",
+        dua: "Comparar les captures de 10 tirades vs. 100 tirades a «Posa en comú» i anotar el canvi de pensament a «Abans pensava | Ara penso».",
+        extension: "«Si en 50 tirades han sortit 28 grogues i 22 verdes, quina composició sobre 5 boles és la més coherent? (3 i 2!)»",
+        questions: [
+          "Per què no convé obrir l'ampolla després de fer només 10 tirades?",
+          "Si en 50 tirades han sortit 40 grogues i 10 verdes, quantes de les 5 boles creus que són grogues?",
+          "Quina diferència hi ha entre un resultat «poc probable» i un resultat «impossible»?"
+        ],
+        hints: {
+          entry: [
+            "Comença fent 20 tirades (+10 dues vegades) en Fase 1 i mira la proporció entre les dues barres.",
+            "Escriu la teva primera hipòtesi (recorda que les boles han de sumar 5!)."
+          ],
+          investigate: [
+            "Amplia fins a 60 o 100 tirades (+50) i fixa't si les barres s'estabilitzen prop de 20%, 40%, 60% o 80% (1/5, 2/5, 3/5, 4/5).",
+            "Guarda la teva hipòtesi amb «📌 Guarda troballa» abans d'obrir l'ampolla!"
+          ],
+          extend: [
+            "Cada bola de 5 representa aproximadament un 20% (10 de cada 50 tirades): divideix les tirades per 10 per estimar les boles!",
+            "Si compares 10 vs. 100 tirades, captura el tauler en els dos moments amb «📸 Captura estratègia»."
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), la Fase 2 (10 boles · 4 colors) aprofundeix en la Llei dels Grans Nombres, la connexió entre freqüència relativa (fracció, decimal, %) i probabilitat teòrica, i l'anàlisi de la variabilitat mostral.",
+        institutionalization: "Per la Llei dels Grans Nombres, a mesura que creix la mida de la mostra la freqüència relativa convergeix cap a la probabilitat real, però la variabilitat aleatòria impedeix que coincideixin exactament sempre.",
+        misconception: "Esperar una correspondència exacta (creure que un 40% teòric ha de donar exactament 40 sortides de 100) o confondre freqüència absoluta amb relativa.",
+        dua: "Activar «Mostra %» perquè l'alumnat relacioni directament cada 10% observat amb 1 bola de les 10 de l'ampolla.",
+        extension: "«Calcula l'error absolut entre el % observat en 200 tirades i la probabilitat real després d'obrir l'ampolla.»",
+        questions: [
+          "Per què les freqüències absolutes creixen sense límit mentre que els percentatges tendeixen a estabilitzar-se?",
+          "Si una bola de 10 representa un 10%, com arrodoniries uns percentatges de 38%, 31%, 19% i 12%?",
+          "Per què dues parelles amb la mateixa ampolla obtenen percentatges lleugerament diferents en 100 tirades?"
+        ],
+        hints: {
+          entry: [
+            "Canvia a «Fase 2 (10 boles · 4 colors)» i assegura't que «Mostra %» està activat.",
+            "Cada bola de les 10 equival a un 10% teòric: fes 50 tirades per tenir una primera aproximació."
+          ],
+          investigate: [
+            "Arriba a 200 tirades (+50 diverses vegades) i ajusta la hipòtesi arrodonint els percentatges a múltiples de 10% (que sumin 10 boles!).",
+            "Guarda la teva hipòtesi amb «📌 Guarda troballa» abans d'obrir l'ampolla."
+          ],
+          extend: [
+            "Un cop oberta l'ampolla, compara el % teòric real (boles × 10%) amb el % experimental que havies obtingut.",
+            "Fes una nova ampolla o més tirades per comprovar com es redueix la diferència en mostres més grans!"
+          ]
+        }
+      }
+    },
+
+    /* -------------------- 10. TANGRAM -------------------- */
+    tangram: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), el Tangram desenvolupa la percepció espacial, la classificació de figures bàsiques (5 triangles, 1 quadrat, 1 romboide), les composicions amb 2–3 peces i la conservació de la forma en girar-la.",
+        institutionalization: "Les figures geomètriques es poden girar i encaixar per formar figures noves més grans, i no canvien de nom encara que les girem 45°.",
+        misconception: "Pensar que el quadrat girat 45° ja no és un quadrat o que un triangle gran i un de petit no són de la mateixa família.",
+        dua: "Desactivar les àrees (Tp) i utilitzar el gir discret de 45° perquè l'encaix sigui fàcil i sense frustració motriu.",
+        extension: "«Quantes figures diferents (un quadrat, un triangle, una casa…) pots formar fent servir només els 2 triangles petits?»",
+        questions: [
+          "Quants triangles hi ha en total dins del Tangram? I quines dues peces NO són triangles?",
+          "Quants triangles petits necessites per tapar exactament el quadrat?",
+          "Si girem el quadrat 45° perquè quedi de punta, continuen sent iguals els seus 4 costats?"
+        ],
+        hints: {
+          entry: [
+            "Arrossega les peces amb el ratolí o el dit per agrupar tots els triangles junts i veure quines dues peces queden.",
+            "Clica una peça per seleccionar-la i prem «↻ Gira 45°» per orientar-la com vulguis!"
+          ],
+          investigate: [
+            "Agafa els 2 triangles petits (Tp) i ajunta'ls pels seus costats llargs per formar el quadrat (Q), o pels costats curts per formar el triangle mitjà (Tm)!",
+            "Prem «📌 Guarda troballa» quan tinguis la teva figura muntada."
+          ],
+          extend: [
+            "Prova una silueta guia («Casa» o «Quadrat») i comença col·locant sempre primer els 2 triangles més grans!",
+            "Si una peça no encaixa girant-la, prova el botó «⇄ Volteja» (és especial per al romboide!)."
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), el Tangram (Guia Florence) treballa l'equivalència d'àrees prenent el triangle petit (Tp) com a unitat de mesura (Tp=1, Q=Tm=R=2, Tg=4; Total=16 Tp) i demostra la conservació de l'àrea davant el canvi de perímetre.",
+        institutionalization: "Totes les figures construïdes amb les mateixes 7 peces tenen exactament la mateixa superfície (16 Tp), però el seu perímetre pot ser molt diferent.",
+        misconception: "Creure que una silueta allargada (com una casa o un triangle gran) té més àrea que el quadrat compacte fet amb les mateixes 7 peces.",
+        dua: "Activar «Mostra àrees (Tp)» per fer explícita la relació entera entre totes les peces (1, 2 i 4 Tp).",
+        extension: "«Pots construir un rectangle fent servir exactament 3 peces (ex. Q + 2 Tp)? Quina àrea té en Tp?»",
+        questions: [
+          "Com demostres superposant peces que Q, R i Tm tenen exactament la mateixa àrea (2 Tp)?",
+          "Per què el quadrat i la casa tenen la mateixa àrea (16 Tp) però perímetres diferents?",
+          "Per què el romboide (R) és l'única peça que de vegades necessita el botó «Volteja»?"
+        ],
+        hints: {
+          entry: [
+            "Activa «Mostra àrees (Tp)» per veure quant val cada peça (Tp=1, Q=2, Tm=2, R=2, Tg=4).",
+            "Suma els valors de totes 7 peces: comprovaràs que sempre sumen 16 Tp!"
+          ],
+          investigate: [
+            "Compara dos presets (com «Quadrat» i «Casa») o munta la silueta començant pels 2 triangles grans (Tg).",
+            "Guarda cada construcció o equivalència descoberta amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Posa els 2 triangles petits (Tp) a sobre del quadrat (Q), del romboide (R) i del triangle mitjà (Tm): cobreixen tots tres exactament!",
+            "Si el romboide no encaixa malgrat girar-lo, selecciona'l i prem «⇄ Volteja»."
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), el Tangram connecta geometria i nombres racionals (Tg = 1/4, Q = Tm = R = 1/8, Tp = 1/16; suma = 1), simetria axial vs. simetria central (quiralitat del romboide) i classificació de polígons convexos.",
+        institutionalization: "Cada peça del Tangram representa una fracció exacta del quadrat total (1/16, 1/8 o 1/4), i el romboide necessita reflexió perquè manca d'eix de simetria axial.",
+        misconception: "Pensar que el romboide té eixos de simetria (confonent-lo amb un rectangle o rombe) o creure que només existeixen 3 polígons convexos amb les 7 peces.",
+        dua: "Fer servir la taula d'equivalències en setzens (1/4 = 4/16, 1/8 = 2/16, 1/16 = 1/16) per sumar fraccions visualment.",
+        extension: "«Quina fracció del quadrat total representen els 2 triangles grans junts amb el romboide? (1/4 + 1/4 + 1/8 = 5/8 = 62,5%!)»",
+        questions: [
+          "Quina fracció irreduïble i quin percentatge del quadrat gran representa cada peça?",
+          "Per què el romboide és l'única peça sense eix de simetria axial però amb simetria central de 180°?",
+          "Quins polígons convexos diferents del quadrat i del triangle pots construir amb les 7 peces?"
+        ],
+        hints: {
+          entry: [
+            "Pren el quadrat complet (16 Tp) com la unitat 1: llavors Tp = 1/16, Q/Tm/R = 2/16 = 1/8 i Tg = 4/16 = 1/4!",
+            "Comprova que 2×(1/4) + 3×(1/8) + 2×(1/16) suma exactament 16/16 = 1."
+          ],
+          investigate: [
+            "Per construir una fracció com 5/8 (= 10/16 = 10 Tp), combina peces les àrees de les quals sumin 10 Tp (ex. 2 Tg + Q)!",
+            "Guarda les teves descomposicions amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Per trobar un polígon convex nou (com un trapezi o paral·lelogram), assegura't que cap angle interior «entri cap endins» (> 180°).",
+            "Imagina doblegar cada peça per la meitat: en totes encaixen les dues meitats excepte en el romboide (R)!"
+          ]
+        }
+      }
+    },
+
+    /* -------------------- 11. A COP D'ULL -------------------- */
+    copdull: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), «A cop d'ull» entrena la subitització perceptiva i conceptual fins a 12 (marcs de 5/10, patrons de dau, dobles), ajudant l'alumnat a superar el recompte lent d'un en un.",
+        institutionalization: "Podem saber quants punts hi ha sense comptar d'un en un si els agrupem en petits grups que ja reconeixem (com els del dau o el 5).",
+        misconception: "Intentar comptar els punts ràpidament «1, 2, 3, 4…» durant el flash i frustrar-se quan desapareix la imatge.",
+        dua: "Ampliar el temporitzador a 5 segons (o deixar-lo visible en el segon intent) perquè tothom pugui participar en la pintura dels grups.",
+        extension: "«Quina suma diferent escriuries si pintessis els mateixos punts en 2 colors diferents?»",
+        questions: [
+          "Quin grupet de punts has vist primer quan s'ha encès la imatge?",
+          "Algú ha vist exactament el mateix total de punts però agrupant-los d'una altra manera?",
+          "Quina de les dues sumes et resulta més fàcil de calcular de cap?"
+        ],
+        hints: {
+          entry: [
+            "Tria una imatge de «CI» (Dau doble o Marc de 10), prem «⚡ Mostra a cop d'ull!» i busca grupets de 2, 3, 4 o 5 punts!",
+            "No intentis comptar d'un en un: fes una «foto mental» dels grups."
+          ],
+          investigate: [
+            "Quan la imatge torni a ser visible, tria un color de pinzell i pinta cada grupet que has vist!",
+            "Escriu la suma (ex. 5 + 3 o 4 + 4) i prem «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Neteja els colors i intenta mirar la MATEIXA imatge d'una manera nova (per exemple, per files en lloc de per columnes).",
+            "Comprova que totes les sumes que trobes donen exactament el mateix total!"
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), «A cop d'ull» (Number Talks / Programa Florence) connecta les configuracions visuals amb l'estructura multiplicativa (matrius), la propietat commutativa i l'estratègia de resta per excés (el quadrat sencer menys el buit).",
+        institutionalization: "Una mateixa imatge admet múltiples descomposicions visuals que generen expressions aritmètiques diferents però equivalents.",
+        misconception: "Creure que només hi ha una «expressió correcta» per a una figura, o comptar dues vegades les 4 cantonades del quadrat buit (4×4 = 16 en lloc de 12).",
+        dua: "Associar un color de pinzell a cada terme de l'expressió escrita (ex. 4 grups de 3 en 4 colors = 4×3) per fer visible el significat de la multiplicació.",
+        extension: "«Si el quadrat buit tingués 5 punts per costat en lloc de 4, quina de les teves expressions et seria més fàcil d'adaptar?»",
+        questions: [
+          "Per què 4×3, 4×4 − 4 i 4+4+2+2 donen totes exactament 12 punts?",
+          "Qui ha comptat dues vegades les cantonades i com ho podem arreglar (restant 4)?",
+          "Com es veu la propietat commutativa (3×4 = 4×3) a la matriu?"
+        ],
+        hints: {
+          entry: [
+            "Tria una imatge de «CM» (Matriu 3×4 o Quadrat buit 4×4) i prem «⚡ Mostra a cop d'ull!».",
+            "Busca grups iguals (multiplicacions!) o simetries abans de pintar-los."
+          ],
+          investigate: [
+            "Pinta cada grup d'un color diferent (ex. 4 grups de 3 = 4×3) i escriu l'expressió per guardar-la amb «📌 Guarda troballa»!",
+            "Ara pensa una segona mirada completament diferent: per exemple, imagina el quadrat ple (4×4) i resta els 4 punts del mig!"
+          ],
+          extend: [
+            "Si dues mirades donen el mateix total, prova de capturar-les totes dues a «Posa en comú».",
+            "Pensa com canviaria cada número de la teva expressió si cada costat tingués 1 punt més!"
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), «A cop d'ull» fa el salt a la generalització algebraica visual: traduir estructures geomètriques a expressions equivalents per a qualsevol mida n (ex. 4n − 4 = 4(n−1) = 2n + 2(n−2) i nombres triangulars n(n+1)/2).",
+        institutionalization: "Dues expressions algebraiques diferents són equivalents quan representen dues maneres vàlides de comptar la mateixa estructura per a qualsevol mida n.",
+        misconception: "Generalitzar proporcionalment de manera errònia (pensar que si un quadrat buit 4×4 té 12 punts, un 8×8 n'ha de tenir el doble = 24, quan en realitat en té 28).",
+        dua: "Construir una petita taula de casos (n=3 → 8, n=4 → 12, n=5 → 16) vinculant cada fórmula directament als colors pintats.",
+        extension: "«Quants punts tindria una creu simètrica de 10×10? I un quadrat buit de 100×100?»",
+        questions: [
+          "Com demostres visualment (sense desenvolupar parèntesis) que 4n − 4 i 4(n − 1) compten exactament els mateixos punts?",
+          "Per què un quadrat buit de 8×8 té 28 punts i NO el doble que el de 4×4?",
+          "Com es forma un rectangle de 5×6 en ajuntar dues escales triangulars de 5 files?"
+        ],
+        hints: {
+          entry: [
+            "Tria una figura de «CS» (Creu simètrica o Escala triangular) i fes el flash de 2s buscant l'estructura global.",
+            "Pinta la figura amb colors per mostrar la teva descomposició (per exemple, un quadrat gran menys les cantonades!)."
+          ],
+          investigate: [
+            "Escriu i guarda 3 expressions equivalents diferents (ex. 5×5 − 4, 4×4 + 5, 3×5 + 6) amb «📌 Guarda troballa».",
+            "Observa com cada color del dibuix correspon exactament a una part de la teva fórmula!"
+          ],
+          extend: [
+            "Substitueix el costat concret (ex. 4 o 5) per «n» a les teves expressions: donen el mateix resultat si proves n = 10?",
+            "A l'Escala triangular, imagina girar-ne una còpia cap per avall i enganxar-la a sobre: quin rectangle es forma?"
+          ]
+        }
+      }
+    },
+
+    /* -------------------- 12. TAULA PITAGÒRICA -------------------- */
+    pitagorica: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), la taula pitagòrica s'utilitza com a tauler de patrons numèrics senzills: comptar de 2 en 2 (dobles), de 5 en 5 i de 10 en 10, descobrint regularitats en l'última xifra.",
+        institutionalization: "Els salts regulars de 2 en 2, de 5 en 5 i de 10 en 10 segueixen patrons predictibles que es repeteixen sempre a l'última xifra.",
+        misconception: "Creure que cal saber totes les taules de memòria per utilitzar la taula pitagòrica en lloc d'explorar-hi les sèries bàsiques.",
+        dua: "Treballar només les files del 2, 5 i 10 clicant directament sobre les capçaleres de fila per pintar-les d'un sol cop.",
+        extension: "«Si continuéssim la fila del 5 més enllà del 50, en quines dues xifres acabarien sempre tots els números?»",
+        questions: [
+          "En quines xifres acaben tots els números de la fila del 2? I els de la fila del 5?",
+          "Quina relació veus entre la fila del 5 i la fila del 10?",
+          "Què passa si canviem l'ordre a 2×5 i 5×2?"
+        ],
+        hints: {
+          entry: [
+            "Fes clic directament sobre el número «2» de l'esquerra per pintar tota la fila del 2 de cop!",
+            "Llegeix els números pintats en veu alta saltant de 2 en 2."
+          ],
+          investigate: [
+            "Canvia de color de pinzell i clica sobre el «5» i després sobre el «10» per comparar en què acaben!",
+            "Guarda els patrons que descobreixis amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Activa «Amaga productes» i clica una casella de la fila del 2, del 5 o del 10 per comprovar si l'endevines abans que surti!",
+            "Prem «Diagonal» per veure on s'ajunten els números iguals (1×1, 2×2, 3×3…)."
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), la taula pitagòrica (Guia Florence) transforma les taules de multiplicar en una xarxa de relacions: simetria commutativa (reduint a la meitat els productes), dobles (×2→×4→×8, ×3→×6) i distributivitat (fila del 7 = fila del 5 + fila del 2).",
+        institutionalization: "No cal memoritzar 100 productes aïllats: la propietat commutativa (simetria) i la distributivitat (sumar files o duplicar) permeten deduir qualsevol producte.",
+        misconception: "Haver de recitar una taula sencera des del ×1 per arribar a 7×8, sense adonar-se que 7×8 = 8×7 = 7×4×2 = 5×8 + 2×8.",
+        dua: "El ressaltat automàtic del simètric i el mode «Amaga productes» donen suport visual a l'alumnat amb dificultats de memòria verbal.",
+        extension: "«Com dedueixes 9×7 fent servir la fila del 10 menys la fila de l'1?»",
+        questions: [
+          "Quantes caselles de les 100 ens estalviem de memoritzar gràcies a la simetria respecte a la diagonal?",
+          "Si sumes cada número de la fila del 2 amb el de la fila del 5, quina fila apareix?",
+          "Com has deduït aquesta casella oculta sense començar a recitar des del ×1?"
+        ],
+        hints: {
+          entry: [
+            "Tria un color de pinzell i pinta totes les caselles on surt el 12 (o el 24): mira com fan un mirall respecte a la diagonal!",
+            "Passa el ratolí per sobre d'una casella per veure'n el bessó simètric."
+          ],
+          investigate: [
+            "Pinta la fila del 3 d'un color i la del 6 d'un altre (o la del 2 i la del 4): compara columna per columna!",
+            "Guarda les regularitats descobertes amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "En mode «Amaga productes», dedueix una casella difícil (com 7×8) partint d'una de fàcil que ja saps (5×8 = 40, i hi sumes 2×8 = 16)!",
+            "Prova el truc de multiplicar per 10 i restar una vegada per deduir tota la fila del 9."
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), la taula pitagòrica es converteix en un laboratori de teoria de nombres: múltiples comuns, divisors (freqüència d'aparició), quadrats perfectes (únics nombres que apareixen un nombre senar de vegades i diferències consecutives senars), paritat (75% parells) i propietat dels rectangles 2×2.",
+        institutionalization: "Només el producte de dos senars dona senar (25% de la taula); els quadrats perfectes són els únics nombres amb un nombre senar de divisors i creixen sumant nombres senars consecutius (+3, +5, +7…).",
+        misconception: "Pensar que la meitat de la taula són parells i la meitat senars (50% / 50%), quan en realitat el 75% dels productes són parells.",
+        dua: "Utilitzar els botons «Parells / Senars» i «Diagonal» per fer visible immediatament la proporció 3/4 vs. 1/4.",
+        extension: "«Demostra per què en qualsevol rectangle de 2×2 de la taula el producte de les diagonals en creu és sempre idèntic.»",
+        questions: [
+          "Per què exactament 75 caselles de la taula són parells i només 25 són senars?",
+          "Quins nombres apareixen un nombre SENAR de vegades a la taula, i per què coincideixen exactament amb la diagonal?",
+          "Com demostres que (a×c)·(b×d) = (a×d)·(b×c) en qualsevol rectangle 2×2 de la taula?"
+        ],
+        hints: {
+          entry: [
+            "Clica la fila del 2 i la del 3 amb dos colors (o revisa on coincideixen) per veure els múltiples comuns (×6).",
+            "Prem «Parells / Senars» o «Diagonal» per revelar patrons globals de tota la taula 10×10!"
+          ],
+          investigate: [
+            "Compta quantes vegades surt el 12 (4 cops), el 16 (3 cops!), el 25 (1 cop!) i fixa't quins tenen recompte senar.",
+            "Guarda les teves conjectures amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "A la diagonal (1, 4, 9, 16, 25…), resta cada quadrat de l'anterior: 4−1=3, 9−4=5, 16−9=7… veus el patró?",
+            "En un rectangle 2×2 de la taula, descompon cada casella com a fila×columna i veuràs per què els dos productes creuats tenen exactament els mateixos 4 factors!"
+          ]
+        }
+      }
+    },
+
+    /* -------------------- 13. LABORATORI DE DAUS -------------------- */
+    daus: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), el laboratori amb 1 dau treballa la recollida de dades en barres i la idea d'equiprobabilitat: totes 6 cares d'un dau just tenen les mateixes oportunitats de sortir (el 6 no és «més difícil» que l'1).",
+        institutionalization: "En un dau normal, totes les cares (1, 2, 3, 4, 5 i 6) tenen les mateixes oportunitats; amb poques tirades pot guanyar qualsevol, però amb moltes tirades les barres s'igualen.",
+        misconception: "Creure que el 6 costa més de treure (biaix del parxís) o esperar que en 6 tirades surti exactament un cop cada cara.",
+        dua: "Treballar en mode «1 dau» amb «Taula 6×6» i «% teòric» desactivats, i fer clic directament sobre el dau per fer l'experiència molt vivencial.",
+        extension: "«Si juguem amb 2 daus i els sumem, quin número és IMPOSSIBLE que surti mai? (L'1!)»",
+        questions: [
+          "Després de 50 tirades amb 1 dau, quin número ha guanyat? I si tornem a començar, guanyarà el mateix?",
+          "Per què al parxís ens sembla que el 6 costa tant de sortir si té les mateixes oportunitats que l'1?",
+          "Amb 1 dau, quin repartiment de cares faries perquè un joc entre dos amics sigui just?"
+        ],
+        hints: {
+          entry: [
+            "Tria «1 dau» a la barra superior i fes clic directament sobre el dau (o prem «🎲 Tira 1 vegada») per veure'l rodar!",
+            "Mira quina barra de l'histograma puja cada vegada."
+          ],
+          investigate: [
+            "Prem «+50» per fer moltes tirades ràpides i observa com totes 6 barres comencen a quedar semblants!",
+            "Guarda el resultat del teu experiment amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Compara com queda el gràfic després de 10 tirades (molt desigual!) amb com queda després de 100 tirades.",
+            "Per fer un joc just per a 2 jugadors amb 1 dau, dóna 3 cares a cada jugador (ex. 1,2,3 vs. 4,5,6)!"
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), contrastar 1 dau (gràfic pla) amb la suma de 2 daus (gràfic en forma de muntanya centrat al 7) desmunta el biaix d'equiprobabilitat i introdueix l'espai mostral ordenat (Taula 6×6).",
+        institutionalization: "Amb 2 daus, els números centrals (6, 7, 8) surten molt més sovint que els extrems (2 i 12) perquè hi ha moltes més combinacions possibles que els sumen.",
+        misconception: "Pensar que com que totes les sumes del 2 al 12 són possibles, totes tenen la mateixa probabilitat de sortir.",
+        dua: "Obrir la «Taula 6×6» només DESPRÉS de fer 50–200 tirades perquè la taula expliqui un fenomen que l'alumnat ja ha descobert empíricament.",
+        extension: "«Si només pugues triar 1 número per guanyar la cursa de cavalls amb 2 daus, quin triaries i per què?»",
+        questions: [
+          "Per què el gràfic d'1 dau queda pla mentre que el de 2 daus fa una muntanya al mig?",
+          "De quantes maneres diferents pot sortir suma 7 a la Taula 6×6? I suma 12?",
+          "És just un joc on un jugador guanya amb {5, 6, 7, 8} i l'altre amb la resta de 7 números?"
+        ],
+        hints: {
+          entry: [
+            "Selecciona «2 daus (suma)» i prem «+50» per veure quins números guanyen la cursa!",
+            "Fes clic a «+200» per veure clarament la forma de muntanya que dibuixa l'histograma."
+          ],
+          investigate: [
+            "Obre la «Taula 6×6» i compta quantes caselles sumen 7 (tota la diagonal!) comparat amb les que sumen 2 o 12.",
+            "Guarda les teves observacions amb «📌 Guarda troballa» o compara 1 dau vs. 2 daus a «Posa en comú»!"
+          ],
+          extend: [
+            "Fixa't en la simetria de la muntanya: el 6 i el 8 tenen exactament les mateixes combinacions (5), el 5 i el 9 (4), etc.!",
+            "Per comprovar si un joc és just, compta quantes de les 36 caselles de la Taula 6×6 guanya cada jugador."
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), el laboratori quantifica la probabilitat teòrica sobre els 36 casos equiprobables ({1..6}×{1..6}), verifica la convergència experimental cap al % teòric i aplica la combinatòria al disseny de jocs estrictament justos (18/36 = 50%).",
+        institutionalization: "Els 36 parells ordenats de 2 daus són equiprobables (P = 1/36), cosa que genera una distribució triangular de sumes (P(7) = 6/36 = 16,7%, P(2) = P(12) = 1/36 ≈ 2,8%).",
+        misconception: "Tractar {3,4} i {4,3} com un sol cas (creure que només hi ha 21 combinacions en lloc de 36 parells ordenats).",
+        dua: "Activar simultàniament «Taula 6×6» i «% teòric» per visualitzar la correspondència exacta entre casos favorables/36 i les marques teòriques sobre les barres.",
+        extension: "«I si multipliquéssim els dos daus en lloc de sumar-los, quina probabilitat tindria obtenir un producte parell? (27/36 = 75%!)»",
+        questions: [
+          "Per què (3, 4) i (4, 3) compten com 2 casos diferents a la Taula 6×6?",
+          "Com demostres que P(suma parella) = P(suma senar) = 18/36 = 50%?",
+          "Com has repartit les sumes perquè el teu joc per a 2 (o 3) jugadors sigui exactament just?"
+        ],
+        hints: {
+          entry: [
+            "Activa «2 daus», «Taula 6×6» i «% teòric», i fes 50 tirades per comparar les barres amb la línia teòrica.",
+            "Prem «+200» dues vegades per observar la convergència cap al model teòric!"
+          ],
+          investigate: [
+            "Calcula la fracció de cada suma dividint les seves caselles de la Taula 6×6 per 36 (ex. 6/36 = 1/6 ≈ 16,7%).",
+            "Guarda les teves captures (50 vs. 400 tirades) amb «📌 Guarda troballa» o «📸 Captura estratègia»."
+          ],
+          extend: [
+            "Per dissenyar un joc 100% just per a 2 jugadors, agrupa sumes les caselles de les quals sumin exactament 18 (ex. 6+7+8+2+12 = 5+6+5+1+1 = 18/36)!",
+            "Per a 3 jugadors justos, busca tres grups de sumes que sumin 12 caselles cadascun!"
+          ]
+        }
+      }
+    },
+
+    /* -------------------- 14. RULETA D'ATZAR -------------------- */
+    ruleta: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), la ruleta manipula directament l'atzar visual: més trossos d'un color significa que és més fàcil que guanyi, mateixos trossos significa joc just, i zero trossos significa impossible.",
+        institutionalization: "A la ruleta, com més sectors pintem d'un color, més fàcil és que surti; una ruleta és justa quan cada jugador té exactament els mateixos sectors.",
+        misconception: "Creure que el color que ocupa més sectors guanyarà SEMPRE (confondre «molt probable» amb «segur»).",
+        dua: "Treballar amb 4 o 6 sectors i sense mostrar percentatges perquè la comparació sigui purament visual.",
+        extension: "«Com pintaries una ruleta de 6 sectors perquè fos justa per a 3 amics?»",
+        questions: [
+          "Si pintem 3 trossos blaus i 1 de groc, pot sortir el groc o és impossible?",
+          "Com sabem només mirant la ruleta si aquest joc és just per a tots dos jugadors?",
+          "Quin color has de treure del tot perquè sigui IMPOSSIBLE que surti?"
+        ],
+        hints: {
+          entry: [
+            "Tria 4 sectors, selecciona un color a la paleta i clica els trossos de la ruleta per pintar-los!",
+            "Després prem «🎡 Gira 1 vegada» o «+10» per veure quin color surt més."
+          ],
+          investigate: [
+            "Si vols fer-la justa per a 2 colors, pinta exactament el mateix nombre de trossos de cada color (2 i 2!).",
+            "Guarda la teva ruleta amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Gira la ruleta 10 vegades d'una en una per comprovar que fins i tot el color petit surt de vegades!",
+            "Per fer una ruleta justa per a 3 jugadors, tria 6 sectors i pinta'n 2 de cada color."
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), la ruleta connecta directament la probabilitat amb les fraccions equivalents (2/4 = 4/8 = 1/2) i demostra que només importa la proporció d'àrea de cada color, no si els sectors estan junts o alternats.",
+        institutionalization: "La probabilitat d'un color a la ruleta depèn de la fracció del cercle que ocupa, independentment de com estiguin repartits els sectors.",
+        misconception: "Pensar que 4 sectors blaus de 8 tenen més probabilitat que 2 sectors blaus de 4, o que 4 girs en una ruleta de 4 colors han de donar 1 de cada color.",
+        dua: "Activar «Mostra probabilitat teòrica» després de dissenyar la ruleta per comprovar si la fracció coincideix amb la consigna.",
+        extension: "«Si els 4 sectors blaus d'una ruleta de 8 estan alternats en lloc d'estar junts, canvia la fracció de blau?»",
+        questions: [
+          "Quina fracció de la ruleta ocupa cada color en el teu disseny?",
+          "Per què 2 blaus de 4 i 4 blaus de 8 tenen exactament la mateixa probabilitat (1/2)?",
+          "Per què en girar 4 vegades una ruleta de 4 colors gairebé mai surt exactament 1 vegada cada color?"
+        ],
+        hints: {
+          entry: [
+            "Tria 6 o 8 sectors a dalt i clica cada sector per pintar-lo segons la fracció o el doble demanat!",
+            "Activa «Mostra probabilitat teòrica» per comprovar les fraccions del teu disseny."
+          ],
+          investigate: [
+            "Prem «+50» girs i compara si les barres experimentals s'acosten a les proporcions que has dissenyat.",
+            "Guarda cada disseny de ruleta amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Prova de posar els sectors del mateix color separats (alternats) i comprova que la fracció teòrica no canvia gens!",
+            "Per aconseguir 1/2, 1/4 i 1/4, pinta la meitat d'un color i reparteix l'altra meitat a parts iguals."
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), la ruleta treballa el disseny probabilístic en fraccions, decimals i percentatges, les restriccions de divisibilitat dels sectors (8 vs. 10 sectors) i la noció d'esperança matemàtica en jocs de punts asimètrics.",
+        institutionalization: "Una ruleta de n sectors només permet construir probabilitats múltiples exactes d'1/n; un joc asimètric pot ser matemàticament just si compensa la menor probabilitat amb una puntuació proporcionalment més alta.",
+        misconception: "Intentar construir exactament un 25% en una ruleta de 10 sectors sencers o creure que un joc amb sectors desiguals mai no pot ser just encara que s'ajustin els punts.",
+        dua: "Tradueix primer els percentatges a fraccions sobre 10 (50% = 5/10, 30% = 3/10, 20% = 2/10) o sobre 8 (12,5% per sector).",
+        extension: "«Si el blau té 6 sectors (1 punt) i el groc 2 sectors (3 punts), quin és el guany esperat de cada jugador en 8 girs? (6 punts cadascú = joc 100% just!)»",
+        questions: [
+          "Per què podem construir exactament 25% en 4 i 8 sectors, però NO en 6 ni en 10 sectors sencers?",
+          "Quants sectors necessites com a mínim per dissenyar una ruleta amb 1/2, 1/3 i 1/6?",
+          "Com podem fer just un joc en una ruleta carregada (6 blaus vs. 2 grocs) assignant punts diferents?"
+        ],
+        hints: {
+          entry: [
+            "Per a percentatges múltiples de 10% (50%, 30%, 20%), tria 10 sectors (cada sector = 10%); per a quarts o vuitens (25%, 12,5%), tria 8 sectors!",
+            "Activa «Mostra probabilitat teòrica» per verificar fraccions i percentatges."
+          ],
+          investigate: [
+            "Fes 100 girs (+50 dues vegades) i compara el % observat amb el % teòric; guarda el resultat amb «📌 Guarda troballa».",
+            "Observa quant varia el resultat si repeteixes l'experiment 3 vegades seguides!"
+          ],
+          extend: [
+            "Per trobar el mínim de sectors per a 1/2, 1/3 i 1/6, busca el mínim comú múltiple dels denominadors (m.c.m.(2,3,6) = 6)!",
+            "Per equilibrar un joc de punts, multiplica sectors × punts de cada color: si empaten, el joc és 100% just!"
+          ]
+        }
+      }
+    },
+
+    /* -------------------- 15. GRÀFICS I MITJANA -------------------- */
+    estadistica: {
+      CI: {
+        foundation: "A Cicle Inicial (6–8 anys), el gràfic de torres treballa la lectura directa de dades (màxim, mínim, diferència entre torres, total) i la intuïció concreta de «repartiment a parts iguals» (llavor de la mitjana) movent blocs d'una torre alta a una de baixa.",
+        institutionalization: "Si passem blocs d'una torre alta a una torre baixa, el total de blocs no canvia i totes les torres es poden anivellar a la mateixa alçada.",
+        misconception: "Pensar que en moure blocs d'una torre a una altra canvia la quantitat total de blocs del gràfic.",
+        dua: "Centrar la conversa en l'alçada visual de les torres i el botó «⚖️ Anivella les torres», sense exigir encara les paraules «mediana» o «rang».",
+        extension: "«Si totes 5 torres tenen exactament 3 blocs, quants blocs hi ha en total?»",
+        questions: [
+          "Quina torre és la més alta i quina és la més baixa? Quants blocs es porten de diferència?",
+          "Si treus 1 bloc de la torre més alta i el poses a la més baixa, canvia el total de blocs?",
+          "Què fa el botó «⚖️ Anivella les torres» amb els blocs que sobren dalt de tot?"
+        ],
+        hints: {
+          entry: [
+            "Mira l'alçada de cada torre i compta quants blocs té cadascuna (el número apareix a sobre!).",
+            "Fes clic als botons «+» i «−» sota cada torre per pujar-la o baixar-la."
+          ],
+          investigate: [
+            "Per posar totes les torres iguals sense canviar el total, treu (−) un bloc d'una torre alta i posa'l (+) en una torre baixa!",
+            "Quan ho aconsegueixis, prem «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Prem «⚖️ Anivella les torres» i mira a quina alçada exacta queden totes 5 torres!",
+            "Comprova el total de blocs sumant les 5 torres abans i després de moure blocs."
+          ]
+        }
+      },
+      CM: {
+        foundation: "A Cicle Mitjà (8–10 anys), el gràfic construeix el concepte visual i significatiu de Mitjana aritmètica com a «repartiment just / punt d'equilibri» (molt abans de reduir-la a la fórmula suma ÷ N), mostrant que conjunts molt diferents poden compartir la mateixa mitjana.",
+        institutionalization: "La mitjana és el valor que tindria cada dada si repartíssim el total a parts iguals; dues classes amb la mateixa mitjana poden tenir distribucions (i rangs) molt diferents.",
+        misconception: "Pensar que la mitjana ha de coincidir sempre amb alguna de les torres existents, o que tots els grups amb mitjana 4 s'assemblen molt.",
+        dua: "Usar la línia horitzontal de la mitjana i el botó «⚖️ Anivella les torres» per verificar que els blocs per sobre de la línia compensen exactament els buits per sota.",
+        extension: "«Com pots modificar 3 torres alhora mantenint exactament intacta la línia de la mitjana?»",
+        questions: [
+          "Per què dues distribucions tan diferents com (4,4,4,4,4) i (1,2,4,6,7) tenen exactament la mateixa mitjana?",
+          "Si puges una torre en +2, què has de fer en una altra torre perquè la mitjana no es mogui?",
+          "Pot ser mai la mitjana més alta que la torre més alta? Per què?"
+        ],
+        hints: {
+          entry: [
+            "Prem «⚖️ Anivella les torres» per veure visualment com es reparteixen els blocs fins a la línia de la mitjana!",
+            "Per aconseguir Mitjana = 4 amb 5 torres, assegura't que el total de blocs de les 5 torres sumi 4 × 5 = 20."
+          ],
+          investigate: [
+            "Un cop tinguis Mitjana = 4, puja una torre (+1 o +2) i baixa una altra exactament igual (−1 o −2): la mitjana NO es mourà!",
+            "Guarda cada conjunt diferent amb «📌 Guarda troballa»."
+          ],
+          extend: [
+            "Per aconseguir un Rang molt gran amb la mateixa mitjana, fes una torre ben baixa (1) i una torre molt alta!",
+            "Fixa't si la mitjana surt decimal (ex. 3,8): això demostra que la mitjana no té per què coincidir amb cap torre!"
+          ]
+        }
+      },
+      CS: {
+        foundation: "A Cicle Superior (10–12 anys), el gràfic contrasta críticament les mesures de tendència central (Mitjana, Mediana, Moda) i dispersió (Rang), analitzant la sensibilitat de la mitjana davant valors extrems (outliers), l'efecte de transformacions (+k, ×k) i la diferència entre variables quantitatives i qualitatives.",
+        institutionalization: "La mitjana és molt sensible als valors extrems (outliers) mentre que la mediana és robusta; a més, en variables qualitatives (com el transport) només té sentit la moda i no la mitjana.",
+        misconception: "Aplicar mecànicament la mitjana a qualsevol gràfic (fins i tot en variables qualitatives) o confiar cegament en la mitjana quan hi ha un valor extrem que la distorsiona.",
+        dua: "Observar els 4 indicadors en temps real mentre es puja una sola torre de 4 fins a 12, comparant quins canvien i quins es mantenen immòbils.",
+        extension: "«Construeix 5 torres amb Mitjana = 5, Mediana = 4 i Moda = 4. Quantes solucions enteres existeixen?»",
+        questions: [
+          "Per què en disparar una sola torre fins a 12 la Mitjana puja molt però la Mediana no es mou gens?",
+          "En quina situació real (sous, preus d'habitatge) informa millor la Mediana que la Mitjana?",
+          "Per què en el conjunt «🚲 Transport» té sentit la Moda però NO té sentit calcular una Mitjana?"
+        ],
+        hints: {
+          entry: [
+            "Construeix 4 torres baixes i 1 torre molt alta (10–12) amb «+» i «−» i mira alhora els quadres de Mitjana, Mediana i Moda.",
+            "Fixa't en el valor central quan ordenes les 5 torres de menor a major: aquesta és la Mediana!"
+          ],
+          investigate: [
+            "Mou només la torre més alta i observa què passa amb la Mitjana vs. la Mediana; guarda les dues situacions amb «📌 Guarda troballa» o «📸 Captura estratègia».",
+            "Canvia al conjunt «🚲 Transport» per reflexionar sobre dades qualitatives (categories, no números!)."
+          ],
+          extend: [
+            "Per a l'enginyeria inversa (Mitjana = 5, Mediana = 4, Moda = 4): posa tres torres a 4 (així assegures Mediana=4 i Moda=4!), una a 3 i l'altra fins a sumar 25 (= 10)!",
+            "Comprova què passa amb la Mitjana i el Rang si sumes +2 a totes 5 torres alhora."
+          ]
+        }
+      }
     }
   };
 })(window.MatesLab);
@@ -5979,16 +7320,65 @@ window.MatesLab = window.MatesLab || {};
 
   function generateActivity(materialId, cycle, archetypeKey) {
     const safeCycle = (cycle === "CI" || cycle === "CM" || cycle === "CS") ? cycle : "CM";
+    const safeArch = ARCHETYPES[archetypeKey] ? archetypeKey : "lthc";
     const g = ML.GUIDES[materialId] || ML.GUIDES.reglets;
-    const arch = ARCHETYPES[archetypeKey] || ARCHETYPES.lthc;
+    const arch = ARCHETYPES[safeArch];
     const allTemplates = buildMaterialTemplates(safeCycle);
 
     const matBlock = allTemplates[materialId] || allTemplates.reglets;
     const cycBlock = matBlock[safeCycle] || matBlock.CM;
-    const spec = cycBlock[archetypeKey] || cycBlock.lthc;
+    const spec = cycBlock[safeArch] || cycBlock.lthc;
     const convByCycle = arch.conv[safeCycle] || arch.conv.CM;
     const qBank = ML.GOOD_QUESTIONS_BY_CYCLE[safeCycle] || ML.GOOD_QUESTIONS_BY_CYCLE.CM;
     const cycleMeta = ML.CYCLE_META[safeCycle];
+
+    const didMat = (ML.CYCLE_DIDACTICS && ML.CYCLE_DIDACTICS[materialId]) || null;
+    const did = (didMat && (didMat[safeCycle] || didMat.CM)) || null;
+    const archHints = (ML.ARCHETYPE_STUDENT_HINTS && ML.ARCHETYPE_STUDENT_HINTS[safeArch] && ML.ARCHETYPE_STUDENT_HINTS[safeArch][safeCycle]) || null;
+
+    // Student-facing progressive hints matched to BOTH manipulative/age AND active archetype
+    const baseHints = (did && did.hints) || {
+      entry: ["Comença provant un cas senzill al tauler.", "Observa què canvia quan mous o afegeixes una peça."],
+      investigate: ["Prova una segona estratègia diferent i compara-les.", "Guarda cada troballa amb «📌 Guarda troballa»."],
+      extend: ["Pensa si el que has descobert funciona sempre.", "Anota la teva conclusió a «📝 Abans pensava | Ara penso»."]
+    };
+
+    const hints = {
+      entry: archHints ? [baseHints.entry[0], archHints.entry] : baseHints.entry.slice(),
+      investigate: archHints ? [baseHints.investigate[0], archHints.investigate] : baseHints.investigate.slice(),
+      extend: archHints ? [baseHints.extend[0], archHints.extend] : baseHints.extend.slice()
+    };
+
+    // Exercise-synchronized teacher questions (3 specific to material+age + 2 from cycle conversation bank)
+    const specificQs = (did && did.questions) ? did.questions.slice(0, 3) : g.questions.slice(0, 3);
+    const extraQs = safeArch === "alwaysNever"
+      ? [pick(qBank.conjectures), pick(qBank.justificacio)]
+      : safeArch === "sameDiff"
+        ? [pick(qBank.llancament), pick(qBank.justificacio)]
+        : safeArch === "pairGame"
+          ? [pick(qBank.desbloqueig), pick(qBank.extensio)]
+          : [pick(qBank.desbloqueig), pick(qBank.extensio)];
+    const syncedQuestions = [...specificQs, ...extraQs];
+
+    // Full exercise-synchronized Teacher Guide
+    const guide = {
+      activeTitle: spec.title,
+      cycle: safeCycle,
+      cycleLabel: cycleMeta.label,
+      ageLabel: cycleMeta.age,
+      archetypeName: arch.name,
+      foundation: did ? did.foundation : g.foundation,
+      sessionFlow: {
+        q0: `Activitat «${spec.title}» (${safeCycle} · ${cycleMeta.age}): ${convByCycle.launch}`,
+        exploration: `Consigna central: «${spec.investigate}» — ${convByCycle.explore}`,
+        conversation: `${convByCycle.share} Aprofundeix amb el sostre alt: «${spec.extend}»`,
+        institutionalization: did ? did.institutionalization : g.sessionFlow.institutionalization
+      },
+      questions: syncedQuestions,
+      misconception: did ? did.misconception : g.misconception,
+      dua: did ? did.dua : g.dua,
+      extension: did ? did.extension : g.extension
+    };
 
     return {
       materialId,
@@ -5996,23 +7386,19 @@ window.MatesLab = window.MatesLab || {};
       cycle: safeCycle,
       cycleLabel: cycleMeta.label,
       ageLabel: cycleMeta.age,
-      archetypeKey: archetypeKey || "lthc",
+      archetypeKey: safeArch,
       archetypeName: arch.name,
       title: spec.title,
       entry: spec.entry,
       investigate: spec.investigate,
       extend: spec.extend,
+      hints,
+      guide,
       conversation: {
-        launch: convByCycle.launch,
+        launch: guide.sessionFlow.q0,
         explore: convByCycle.explore,
         share: convByCycle.share,
-        questions: [
-          pick(qBank.llancament),
-          pick(qBank.desbloqueig),
-          pick(qBank.conjectures),
-          pick(qBank.justificacio),
-          pick(qBank.extensio)
-        ]
+        questions: syncedQuestions
       }
     };
   }
@@ -9256,8 +10642,7 @@ window.MatesLab = window.MatesLab || {};
   ML.classConclusion = {};
 
   ALL_TABS.forEach(t => {
-    const meta = ML.CATALOG && ML.CATALOG[t];
-    ML.activeCycle[t] = (meta && meta.cycles && meta.cycles[0]) || "CM";
+    ML.activeCycle[t] = t === "reglets" ? "CI" : "CM";
     ML.customCycleLoaded[t] = false;
     ML.activeTierIdx[t] = 0;
     ML.hintLevel[t] = 0;
@@ -9478,12 +10863,20 @@ window.MatesLab = window.MatesLab || {};
   }
 
   ML.renderGuide = function () {
-    const g = ML.GUIDES[ML.activeTab];
+    const tab = ML.activeTab;
+    const g = ML.GUIDES[tab];
+    const task = ML.LTHC_TASKS[tab];
     if (!g) return;
+
+    const activeCyc = ML.activeCycle[tab] || "CM";
+    const metaCyc = ML.CYCLE_META && ML.CYCLE_META[activeCyc];
 
     document.getElementById("guideTitle").textContent = g.title;
     document.getElementById("guideCycles").textContent = g.cycles;
     document.getElementById("guideSense").textContent = g.sense;
+
+    document.getElementById("guideActiveActivityTitle").textContent = task ? task.title : g.title;
+    document.getElementById("guideActiveCycleText").textContent = metaCyc ? `${activeCyc} · ${metaCyc.age}` : activeCyc;
 
     document.getElementById("guideFoundation").textContent = g.foundation;
     document.getElementById("guideCompetencies").innerHTML = g.competencies.map(c => `<span class="ce-tag">${c}</span>`).join("");
@@ -9491,12 +10884,15 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("guideProgCI").textContent = g.progression.ci;
     document.getElementById("guideProgCM").textContent = g.progression.cm;
     document.getElementById("guideProgCS").textContent = g.progression.cs;
+    document.getElementById("guideStageCardCI").classList.toggle("stage-active", activeCyc === "CI");
+    document.getElementById("guideStageCardCM").classList.toggle("stage-active", activeCyc === "CM");
+    document.getElementById("guideStageCardCS").classList.toggle("stage-active", activeCyc === "CS");
 
     document.getElementById("guidePhaseQ0").textContent = g.sessionFlow.q0;
     document.getElementById("guidePhaseExp").textContent = g.sessionFlow.exploration;
     document.getElementById("guidePhaseConv").textContent = g.sessionFlow.conversation;
     document.getElementById("guidePhaseInst").textContent = g.sessionFlow.institutionalization;
-    document.getElementById("guideQuestions").innerHTML = g.questions.map(q => `<li>${q}</li>`).join("");
+    document.getElementById("guideQuestions").innerHTML = g.questions.map(q => `<li>${escapeHtml(q)}</li>`).join("");
 
     document.getElementById("guideVariables").innerHTML = g.variables.map(v => `
       <div class="var-item">
@@ -9510,7 +10906,7 @@ window.MatesLab = window.MatesLab || {};
     document.getElementById("guideExtension").textContent = g.extension;
 
     renderTalkMoves();
-    renderGoodQuestions(ML.activeQuestionCat);
+    renderGoodQuestions(ML.activeQuestionCat, activeCyc);
     updatePrintSummary();
   };
 
@@ -9594,30 +10990,40 @@ window.MatesLab = window.MatesLab || {};
     if (task && task.tiers && task.tiers.length >= 3) {
       task.title = act.title;
       task.cycle = `${act.cycle} · ${act.ageLabel}`;
+
       task.tiers[0].prompt = act.entry;
-      task.tiers[0].hints = [
-        "Comença provant un cas senzill al tauler i prem «📌 Guarda troballa» quan trobis la primera solució.",
-        act.conversation.launch
-      ];
+      task.tiers[0].hints = (act.hints && act.hints.entry)
+        ? act.hints.entry.slice()
+        : ["Comença provant un cas senzill al tauler i guarda la primera solució."];
       task.tiers[0].check = () => ML.getFindings(act.materialId).length >= 1;
 
       task.tiers[1].prompt = act.investigate;
-      task.tiers[1].hints = [
-        "Compara dues estratègies diferents i guarda almenys 2 troballes per buscar patrons.",
-        act.conversation.explore
-      ];
+      task.tiers[1].hints = (act.hints && act.hints.investigate)
+        ? act.hints.investigate.slice()
+        : ["Prova una segona estratègia diferent i guarda almenys 2 troballes."];
       task.tiers[1].check = () => ML.getFindings(act.materialId).length >= 2;
 
       task.tiers[2].prompt = act.extend;
-      task.tiers[2].hints = [
-        "Anota la teva hipòtesi a «📝 Abans pensava | Ara penso» i comprova-la amb exemples i contraexemples.",
-        act.conversation.share
-      ];
+      task.tiers[2].hints = (act.hints && act.hints.extend)
+        ? act.hints.extend.slice()
+        : ["Anota la teva conclusió a «📝 Abans pensava | Ara penso» i comprova-la al tauler."];
       task.tiers[2].check = () => ML.getFindings(act.materialId).length >= 3;
     }
 
-    if (ML.GUIDES[act.materialId] && act.conversation && act.conversation.questions) {
-      ML.GUIDES[act.materialId].questions = act.conversation.questions.slice();
+    // Synchronize ALL sections of the Teacher Guide with the active exercise and age
+    const g = ML.GUIDES[act.materialId];
+    if (g && act.guide) {
+      g.foundation = act.guide.foundation;
+      g.sessionFlow = {
+        q0: act.guide.sessionFlow.q0,
+        exploration: act.guide.sessionFlow.exploration,
+        conversation: act.guide.sessionFlow.conversation,
+        institutionalization: act.guide.sessionFlow.institutionalization
+      };
+      g.questions = act.guide.questions.slice();
+      g.misconception = act.guide.misconception;
+      g.dua = act.guide.dua;
+      g.extension = act.guide.extension;
     }
 
     ML.activeCycle[act.materialId] = act.cycle;
@@ -9649,9 +11055,11 @@ window.MatesLab = window.MatesLab || {};
   function exportGeneratedActivity() {
     if (!currentGenerated) return;
     const act = currentGenerated;
+    const g = act.guide || {};
+    const h = act.hints || { entry: [], investigate: [], extend: [] };
     const lines = [
-      `MATESLAB · ACTIVITAT RICA PER EDAT I GUIA DE CONVERSA`,
-      `=====================================================`,
+      `MATESLAB · ACTIVITAT RICA PER EDAT, PISTES I GUIA DOCENT`,
+      `========================================================`,
       `Material: ${act.materialName}`,
       `Etapa / Edat: ${act.cycleLabel}`,
       `Format: ${act.archetypeName}`,
@@ -9659,13 +11067,24 @@ window.MatesLab = window.MatesLab || {};
       ``,
       `ACTIVITAT PER A L'ALUMNAT (LLINDAR BAIX, SOSTRE ALT):`,
       `  ★ Entrada: ${act.entry}`,
+      ...h.entry.map((x, i) => `     · Pista ${i + 1}: ${x}`),
       `  ★★ Investigació: ${act.investigate}`,
+      ...h.investigate.map((x, i) => `     · Pista ${i + 1}: ${x}`),
       `  ★★★ Sostre alt: ${act.extend}`,
+      ...h.extend.map((x, i) => `     · Pista ${i + 1}: ${x}`),
       ``,
-      `GUIA DE CONVERSA PER AL PROFESSORAT (${act.cycle} · ${act.ageLabel}):`,
+      `FONAMENT MATEMÀTIC (${act.cycle} · ${act.ageLabel}):`,
+      `  ${g.foundation || ""}`,
+      ``,
+      `GUIA DE CONVERSA PER AL PROFESSORAT:`,
       `  1. Llançament (Q0): ${act.conversation.launch}`,
       `  2. Durant l'exploració: ${act.conversation.explore}`,
       `  3. Posa en comú i tancament: ${act.conversation.share}`,
+      `  4. Institucionalització: ${(g.sessionFlow && g.sessionFlow.institutionalization) || ""}`,
+      ``,
+      `OBSTACLES FREQÜENTS I DUA:`,
+      `  · Obstacle: ${g.misconception || ""}`,
+      `  · Adaptació DUA: ${g.dua || ""}`,
       ``,
       `BONES PREGUNTES PER A AQUESTA ACTIVITAT:`,
       ...act.conversation.questions.map((q, i) => `  ${i + 1}. ${q}`),
@@ -9731,8 +11150,16 @@ window.MatesLab = window.MatesLab || {};
   function renderCompareModal() {
     const tab = ML.activeTab;
     const list = ML.snapshots[tab] || [];
-    document.getElementById("compareModalTitle").textContent = `Posa en comú · ${ML.GUIDES[tab].title}`;
+    const activeCyc = ML.activeCycle[tab] || "CM";
+    const task = ML.LTHC_TASKS[tab];
+    document.getElementById("compareModalTitle").textContent = `Posa en comú (${activeCyc}) · ${task ? task.title : ML.GUIDES[tab].title}`;
     document.getElementById("classConclusionInput").value = ML.classConclusion[tab] || "";
+
+    const promptList = document.getElementById("compareConvPrompts");
+    const prompts = (ML.COMPARE_PROMPTS_BY_CYCLE && ML.COMPARE_PROMPTS_BY_CYCLE[activeCyc]) || [];
+    if (promptList && prompts.length) {
+      promptList.innerHTML = prompts.map(p => `<li>${escapeHtml(p)}</li>`).join("");
+    }
 
     const grid = document.getElementById("compareGrid");
     grid.innerHTML = "";
